@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
     loaderFile: "./lib/imageLoader.ts",
     remotePatterns: [
       // OnBase-hosted product imagery (catalogue photos + swatches)
+      { protocol: "https", hostname: "hq.onwoodtiles.com.au" },
       { protocol: "https", hostname: "onbasehq.com.au" },
       { protocol: "https", hostname: "*.onbasehq.com.au" },
       // Supabase / Vercel Blob storage (OnBase media)

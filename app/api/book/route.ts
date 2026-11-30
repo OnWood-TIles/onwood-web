@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 // the customer a designed confirmation email, and records the visit on the
 // OnBase calendar. Each channel fails-open; we only error if everything fails.
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-const ONBASE_API_URL = process.env.ONBASE_API_URL || "https://onbasehq.com.au";
+const ONBASE_API_URL = process.env.ONBASE_API_URL || "https://hq.onwoodtiles.com.au";
 const ONBASE_API_KEY = process.env.ONBASE_API_KEY;
 const ZOHO_USER = process.env.ZOHO_SMTP_USER || "sales@onwoodtiles.com.au";
 const ZOHO_PASS = process.env.ZOHO_SMTP_PASS;

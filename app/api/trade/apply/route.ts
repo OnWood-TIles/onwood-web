@@ -10,7 +10,7 @@ export const runtime = "nodejs";
 // other forms: captured either way, only subscribed to marketing if they tick the
 // box (business addresses aren't exempt under the Spam Act). Fails open.
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-const ONBASE_API_URL = process.env.ONBASE_API_URL || "https://onbasehq.com.au";
+const ONBASE_API_URL = process.env.ONBASE_API_URL || "https://hq.onwoodtiles.com.au";
 const ONBASE_API_KEY = process.env.ONBASE_API_KEY;
 const ZOHO_USER = process.env.ZOHO_SMTP_USER || "sales@onwoodtiles.com.au";
 const ZOHO_PASS = process.env.ZOHO_SMTP_PASS;

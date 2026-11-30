@@ -6,7 +6,7 @@
 // reports only show junk, flip to "enforce". Started 2026-11-06.
 export const CSP_MODE: "report-only" | "enforce" = "report-only";
 
-const REPORT_URL = "https://onbasehq.com.au/api/csp-report?site=onwood";
+const REPORT_URL = "https://hq.onwoodtiles.com.au/api/csp-report?site=onwood";
 
 const directives: Record<string, string[]> = {
   "default-src": ["'self'"],

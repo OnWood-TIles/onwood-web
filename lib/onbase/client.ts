@@ -13,7 +13,7 @@ import { unstable_cache } from "next/cache";
 import type { ProductOptions } from "../options";
 import { SPECIALS_ENABLED } from "../flags";
 
-const BASE = process.env.ONBASE_API_URL || "https://onbasehq.com.au";
+const BASE = process.env.ONBASE_API_URL || "https://hq.onwoodtiles.com.au";
 const KEY = process.env.ONBASE_API_KEY;
 
 // Cache windows (seconds). Tuned up 2026-09 to cut Supabase egress: the public

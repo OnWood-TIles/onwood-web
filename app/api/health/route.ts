@@ -8,7 +8,7 @@ import { NextResponse } from "next/server";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const BASE = process.env.ONBASE_API_URL || "https://onbasehq.com.au";
+const BASE = process.env.ONBASE_API_URL || "https://hq.onwoodtiles.com.au";
 const KEY = process.env.ONBASE_API_KEY;
 
 export async function GET() {

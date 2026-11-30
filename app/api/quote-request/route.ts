@@ -9,7 +9,7 @@ export const runtime = "nodejs";
 // emails from its editable templates); this route spam-checks and forwards. NO quote is
 // sent automatically - staff check the job sheet and send it.
 
-const ONBASE_API_URL = process.env.ONBASE_API_URL || "https://onbasehq.com.au";
+const ONBASE_API_URL = process.env.ONBASE_API_URL || "https://hq.onwoodtiles.com.au";
 const ONBASE_API_KEY = process.env.ONBASE_API_KEY;
 
 const str = line;

@@ -14,7 +14,7 @@ import "server-only";
 import { cookies, headers } from "next/headers";
 import type { Availability, WebsiteRange } from "./client";
 
-const BASE = process.env.ONBASE_API_URL || "https://onbasehq.com.au";
+const BASE = process.env.ONBASE_API_URL || "https://hq.onwoodtiles.com.au";
 const KEY = process.env.ONBASE_API_KEY;
 
 export const TRADE_COOKIE = "ow_trade";

@@ -9,7 +9,7 @@ export const maxDuration = 60;
 // customer match / create, enquiry with the vanity + renders, history, staff bell, and the
 // two automatic emails from its editable templates); this route spam-checks and forwards.
 
-const ONBASE_API_URL = process.env.ONBASE_API_URL || "https://onbasehq.com.au";
+const ONBASE_API_URL = process.env.ONBASE_API_URL || "https://hq.onwoodtiles.com.au";
 const ONBASE_API_KEY = process.env.ONBASE_API_KEY;
 const FAIL = "We could not send that just now. Please try again, or call us.";
 

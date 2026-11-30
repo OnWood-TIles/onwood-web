@@ -8,7 +8,7 @@ export const runtime = "nodejs";
 // bell + staff email with Reply-To the customer, and the "we'll pass it on" email from its editable
 // template); this route spam-checks and forwards. The trade's own contact details are never sent here.
 
-const ONBASE_API_URL = process.env.ONBASE_API_URL || "https://onbasehq.com.au";
+const ONBASE_API_URL = process.env.ONBASE_API_URL || "https://hq.onwoodtiles.com.au";
 const ONBASE_API_KEY = process.env.ONBASE_API_KEY;
 // No ? & # % < > " so the address can't smuggle extra headers into a mailto link in OnBase.
 const EMAIL_RE = /^[^@\s?&#%<>"]+@[^@\s?&#%<>"]+\.[^@\s?&#%<>"]+$/;

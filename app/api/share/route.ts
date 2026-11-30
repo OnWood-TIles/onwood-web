@@ -19,7 +19,7 @@ export const dynamic = "force-dynamic";
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 // OnBase / OnConnect (same tenant + key as the coming-soon signup form).
-const ONBASE_API_URL = process.env.ONBASE_API_URL || "https://onbasehq.com.au";
+const ONBASE_API_URL = process.env.ONBASE_API_URL || "https://hq.onwoodtiles.com.au";
 const ONBASE_API_KEY = process.env.ONBASE_API_KEY;
 const VISION_TAG = process.env.ONBASE_VISION_TAG || "Vision Board";
 const ONBASE_NOTE = "Customer created a Vision Board on the website.";

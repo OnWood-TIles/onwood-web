@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
-const BASE = process.env.ONBASE_API_URL || "https://onbasehq.com.au";
+const BASE = process.env.ONBASE_API_URL || "https://hq.onwoodtiles.com.au";
 const KEY = process.env.ONBASE_API_KEY;
 
 // Keep-warm ping (Vercel Cron, every 5 min). On a low-traffic site the serverless
