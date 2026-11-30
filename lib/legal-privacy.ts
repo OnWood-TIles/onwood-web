@@ -89,7 +89,7 @@ export const PRIVACY_POLICY: LegalDoc = {
         { type: "list", items: [
           "Suppliers and manufacturers, where needed to source product, place a special or indent order, or make a warranty claim on your behalf",
           "Freight carriers and couriers, to arrange and complete delivery - this necessarily includes your name, delivery address and contact number",
-          "Our IT and software providers, including OnBase HQ (the platform we use to manage quotes, order requests, orders, invoicing and customer records), our website host Vercel, and our email provider Zoho",
+          "Our IT and software providers, including the services behind OnWood HQ, our own system for quotes, order requests, orders, invoicing and customer records (our database host Supabase and our website and system host Vercel), and our email providers Resend (which sends our quote, invoice and order emails) and Zoho",
           "Payment terminal providers and our bank, to process card and EFTPOS payments",
           "Our accountant, bookkeeper and professional advisers",
           "Insurers and legal advisers, where necessary",
@@ -116,7 +116,7 @@ export const PRIVACY_POLICY: LegalDoc = {
       id: "overseas-disclosure",
       heading: "Overseas disclosure",
       blocks: [
-        { type: "p", text: "Some of the service providers we use may store or process data outside Australia. Our customer, quote and order records are held in OnBase HQ, which is hosted in Australia. Our website hosting and content delivery is provided by Vercel, which is based in the United States and operates a global network, and our email is provided by Zoho. Where a provider stores or processes data overseas, this may include the United States and other countries where their infrastructure is located." },
+        { type: "p", text: "Some of the service providers we use may store or process data outside Australia. Our customer, quote and order records are held in OnWood HQ, our own business system, in a database hosted in Australia (Sydney). Our website and OnWood HQ run on Vercel, which is based in the United States and operates a global network; our quote, invoice and order emails are sent through Resend (United States); and our mailbox is provided by Zoho. Where a provider stores or processes data overseas, this may include the United States and other countries where their infrastructure is located." },
         { type: "p", text: "Where we disclose personal information overseas, we take reasonable steps to ensure the recipient handles it in a way consistent with the Australian Privacy Principles." },
       ],
     },
@@ -136,7 +136,7 @@ export const PRIVACY_POLICY: LegalDoc = {
       blocks: [
         { type: "p", text: "We take reasonable steps to protect personal information from misuse, interference, loss, and unauthorised access, modification or disclosure. These include:" },
         { type: "list", items: [
-          "customer, quote and order records are held in OnBase HQ, our business management platform, in a secured database with restricted access",
+          "customer, quote and order records are held in OnWood HQ, our own business system, in a secured database with restricted access",
           "password protection and access controls on our systems and trade portal",
           "limiting staff access to what each person needs to do their job",
           "keeping physical records secure at our premises",
