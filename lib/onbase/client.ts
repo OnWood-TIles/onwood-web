@@ -586,3 +586,9 @@ export const getBusiness = unstable_cache(
   { revalidate: TTL_CATALOGUE, tags: ["business"] },
 );
 
+
+/** Admin -> Shop: products to suggest in the cart for each website department (feed range ids). */
+export function getShopSuggestions(): Promise<Record<string, string[]>> {
+  return onbaseGet<{ suggestions?: Record<string, string[]> }>(`/api/v1/website/shop`, { revalidate: 300, tags: ["ranges"] }, {})
+    .then((d) => (d && typeof d.suggestions === "object" && d.suggestions ? d.suggestions : {}));
+}

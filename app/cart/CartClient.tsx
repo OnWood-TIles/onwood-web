@@ -7,6 +7,7 @@ import { coveragePerUnit, hasBoxes, roundUpToBox, stepQty, unitLabel, unitsForAr
 import MarketingConsent, { MARKETING_CONSENT_TEXT } from "../components/marketing/MarketingConsent";
 import DeliveryEstimate, { bestDelivery, type DeliveryType, type FreightResult } from "../components/shop/DeliveryEstimate";
 import { loadDraft, saveDraft } from "../../lib/checkoutDraft";
+import CartSuggestions from "../components/shop/CartSuggestions";
 
 // The cart: quantities (by m² + waste for tiles), a delivery estimate from the postcode, then Checkout.
 // Anything priced on request (or a customer who'd rather talk first) can still go as a quote request.
@@ -25,7 +26,7 @@ function Line({ it }: { it: QuoteItem }) {
   const waste = it.wastePct ?? 10;
   const applyArea = (a: number, w: number) => {
     const q = unitsForArea(a * (1 + w / 100), it.unit, it.coverageM2, it.boxQuantity);
-    if (q) updateQuote(it.id, { quantity: q, areaM2: a, wastePct: w });
+    if (q) updateQuote(it.id, { quantity: q, areaM2: a, wastePct: w, spareAdded: false });
   };
   const unit = unitLabel(it.unit, it.quantity);
   const boxes = hasBoxes(it.boxQuantity) ? boxesFor(it.quantity, it.boxQuantity) : null;
@@ -81,6 +82,17 @@ function Line({ it }: { it: QuoteItem }) {
           </p>
         )}
         {it.kind === "options" && <Link href={it.href} style={{ display: "inline-block", marginTop: 8, fontSize: 13.5, fontWeight: 700, color: "var(--accent)" }}>Change this build</Link>}
+        {it.kind === "standard" && /^m2$|^m²$/i.test(it.unit) && hasBoxes(it.boxQuantity) && it.unitPrice != null && (
+          it.spareAdded
+            ? <p style={{ margin: "10px 0 0", fontSize: 13.5, fontWeight: 700, color: "#2f6b3a" }}>✓ Spare box added for future repairs</p>
+            : (
+              <button type="button" onClick={() => updateQuote(it.id, { quantity: roundUpToBox(it.quantity + it.boxQuantity, it.boxQuantity), spareAdded: true, areaM2: it.areaM2 })}
+                style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 12, width: "100%", textAlign: "left", padding: "10px 12px", borderRadius: 12, border: "1px dashed var(--line)", background: "var(--bg)", cursor: "pointer", fontFamily: "inherit", color: "var(--ink)" }}>
+                <span aria-hidden="true" style={{ width: 26, height: 26, borderRadius: 99, background: "var(--accent)", color: "#fff6ee", display: "inline-flex", alignItems: "center", justifyContent: "center", fontWeight: 900, flex: "none" }}>+</span>
+                <span style={{ fontSize: 13.5, lineHeight: 1.45 }}><strong>Add a spare box ({fmt(it.unitPrice * it.boxQuantity)})</strong><br /><span style={{ color: "#5a6067" }}>Batches change, so a matching box is hard to find later for repairs.</span></span>
+              </button>
+            )
+        )}
       </div>
     </div>
   );
@@ -116,6 +128,7 @@ export default function CartClient({ pickupAddress }: { pickupAddress: string })
     <section style={{ padding: "26px 24px 90px" }}>
       <div style={{ maxWidth: 1100, margin: "0 auto", display: "grid", gap: 14 }}>
         {items.map((it) => <Line key={it.id} it={it} />)}
+        <CartSuggestions items={items} />
 
         <div style={{ ...card, display: "grid", gap: 16 }}>
           <h2 style={{ fontFamily: "var(--font-archivo)", fontWeight: 900, fontSize: 22, margin: 0 }}>Delivery estimate</h2>

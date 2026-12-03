@@ -7,6 +7,7 @@ import { roundUpToBox } from "../../lib/boxQty";
 import { loadDraft, saveDraft, type CheckoutDraft, EMPTY_DRAFT } from "../../lib/checkoutDraft";
 import MarketingConsent, { MARKETING_CONSENT_TEXT } from "../components/marketing/MarketingConsent";
 import type { DeliveryType } from "../components/shop/DeliveryEstimate";
+import CartSuggestions from "../components/shop/CartSuggestions";
 
 // Checkout: 1 your details, 2 pickup or delivery, 3 review and pay. The order summary on the right is
 // priced by OnBase (/api/checkout preview) - the same prices and delivery the customer is charged - and
@@ -258,6 +259,7 @@ export default function CheckoutClient({ pickupAddress, cancelled }: { pickupAdd
               </div>
             </div>
           </div>
+          <CartSuggestions items={items} compact max={2} />
           <div style={{ ...card, display: "grid", gap: 10, fontSize: 14, lineHeight: 1.55, color: "#3a444a" }}>
             <strong style={{ fontSize: 15 }}>What happens next</strong>
             <span><b>1.</b> You&apos;ll get an email receipt straight away.</span>

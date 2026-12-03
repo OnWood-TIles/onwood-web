@@ -24,6 +24,7 @@ export type QuoteItem = {
   wastePct?: number | null;
   options?: OptionSelection | null; // options products: the chosen build
   spec?: string[];
+  spareAdded?: boolean; // the cart's "Add a spare box" was used on this line
 };
 
 const KEY = "ow_quote_v1";
