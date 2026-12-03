@@ -17,6 +17,8 @@ type Preview = { lines: { title: string; qty: string; totalInc: number | null }[
 const STATES = ["QLD", "NSW", "VIC", "ACT", "SA", "WA", "TAS", "NT"];
 const DELIVERY_LABELS: Record<DeliveryType, string> = { home: "A home", business: "A business with a forklift", business_tailgate: "A building site or business without a forklift" };
 const fmt = (n: number) => `$${n.toLocaleString("en-AU", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+/** YYYY-MM-DD in Brisbane, n days from today (date picker limits). */
+const dayFromNow = (n: number) => new Date(Date.now() + n * 86400000).toLocaleDateString("en-CA", { timeZone: "Australia/Brisbane" });
 const lbl: React.CSSProperties = { fontSize: 12.5, fontWeight: 800, letterSpacing: ".04em", textTransform: "uppercase", color: "var(--muted, #6a7075)", display: "block", marginBottom: 6 };
 const fld: React.CSSProperties = { width: "100%", padding: "12px 14px", borderRadius: 10, border: "1px solid var(--line)", background: "#fff", fontSize: 15.5, fontWeight: 600, color: "var(--ink)", fontFamily: "inherit", boxSizing: "border-box" };
 const card: React.CSSProperties = { background: "var(--surface, #fff)", border: "1px solid var(--line)", borderRadius: 18, padding: "clamp(18px,3vw,28px)" };
@@ -102,6 +104,7 @@ export default function CheckoutClient({ pickupAddress, cancelled }: { pickupAdd
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email.trim())) return fail("Please add a valid email address.");
     if (d.phone.replace(/\D/g, "").length < 8) return fail("Please add a phone number, so we can reach you about your order.");
     if (delivering && (!d.street.trim() || !d.suburb.trim() || pc.length !== 4)) return fail("Please add your full delivery address, or choose pickup.");
+    if (d.when === "date" && (!d.neededBy || d.neededBy < dayFromNow(0) || d.neededBy > dayFromNow(56))) return fail("Please pick the date you want it, within the next 8 weeks.");
     if (!preview) return fail(previewErr || "We're still working out your total. Please try again in a moment.");
     if (!agree) return fail("Please tick to agree to our Terms of Sale.");
     setPaying(true);
@@ -111,7 +114,7 @@ export default function CheckoutClient({ pickupAddress, cancelled }: { pickupAdd
         body: JSON.stringify({
           name: d.name, email: d.email, phone: d.phone, company: d.company, company2: hp, marketingConsent: consent, consentText: MARKETING_CONSENT_TEXT,
           fulfilment: d.fulfilment, address: delivering ? { street: d.street, suburb: d.suburb, state: d.state, postcode: pc } : null, delivery: d.delivery,
-          instructions: delivering ? d.instructions : "", neededBy: d.neededBy, notes: d.notes, items: cartItems,
+          instructions: delivering ? d.instructions : "", when: d.when, neededBy: d.when === "date" ? d.neededBy : "", notes: d.notes, items: cartItems,
         }),
       });
       const j = await r.json().catch(() => null);
@@ -196,8 +199,19 @@ export default function CheckoutClient({ pickupAddress, cancelled }: { pickupAdd
             ) : (
               <p style={{ margin: 0, fontSize: 14.5, lineHeight: 1.6, color: "#3a444a" }}>We will let you know as soon as your order is ready to collect. Please bring your order number.</p>
             )}
-            <div className="co-two">
-              <label><span style={lbl}>Needed by (optional)</span><input style={fld} type="date" value={d.neededBy} onChange={txt("neededBy")} /></label>
+            <div style={{ display: "grid", gap: 10 }}>
+              <span style={{ ...lbl, marginBottom: 0 }}>When do you want it?</span>
+              <div role="radiogroup" aria-label="When do you want it?" style={{ display: "grid", gap: 10 }}>
+                <Choice on={d.when !== "date"} onPick={() => set("when", "asap")} title="As soon as it's ready" sub={delivering ? "We send it once stock is confirmed and packed." : "We let you know as soon as it's ready to collect."} right="" />
+                <Choice on={d.when === "date"} onPick={() => set("when", "date")} title="Not before a date" sub="Site not ready yet? We hold your order until then." right="" />
+              </div>
+              {d.when === "date" && (
+                <label style={{ display: "grid", gap: 4 }}>
+                  <span style={lbl}>{delivering ? "Deliver on or after" : "Ready to collect on or after"}</span>
+                  <input style={{ ...fld, maxWidth: 260 }} type="date" min={dayFromNow(1)} max={dayFromNow(56)} value={d.neededBy} onChange={txt("neededBy")} />
+                  <span style={{ fontSize: 13, color: "#5a6067" }}>Any date in the next 8 weeks. Need longer? Call us and we&apos;ll sort something out.</span>
+                </label>
+              )}
             </div>
           </Step>
 

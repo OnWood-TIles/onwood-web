@@ -36,7 +36,8 @@ export async function POST(request: Request) {
     : {
         name: line(b.name, 120), email: line(b.email, 160), phone: line(b.phone, 40), company: line(b.company, 120),
         marketingConsent: b.marketingConsent === true, fulfilment: b.fulfilment, address, delivery: b.delivery,
-        instructions: typeof b.instructions === "string" ? b.instructions.trim().slice(0, 600) : "", neededBy: line(b.neededBy, 40),
+        instructions: typeof b.instructions === "string" ? b.instructions.trim().slice(0, 600) : "",
+        when: b.when === "date" ? "date" : "asap", neededBy: b.when === "date" ? line(b.neededBy, 10) : "",
         notes: typeof b.notes === "string" ? b.notes.trim().slice(0, 2000) : "", items: items.map(mapItem), siteUrl,
       };
   try {

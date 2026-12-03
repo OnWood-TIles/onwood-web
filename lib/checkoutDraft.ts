@@ -11,13 +11,15 @@ export type CheckoutDraft = {
   delivery: DeliveryType;
   name: string; email: string; phone: string; company: string;
   street: string; suburb: string; state: string; postcode: string;
-  instructions: string; neededBy: string; notes: string;
+  instructions: string; notes: string;
+  when: "asap" | "date"; // "When do you want it?"
+  neededBy: string; // the "not before" date (YYYY-MM-DD) when when = "date"
 };
 
 const KEY = "ow_checkout_v1";
 export const EMPTY_DRAFT: CheckoutDraft = {
   fulfilment: "DELIVERY", delivery: "home", name: "", email: "", phone: "", company: "",
-  street: "", suburb: "", state: "QLD", postcode: "", instructions: "", neededBy: "", notes: "",
+  street: "", suburb: "", state: "QLD", postcode: "", instructions: "", notes: "", when: "asap", neededBy: "",
 };
 
 export function loadDraft(): CheckoutDraft {
@@ -36,5 +38,5 @@ export function saveDraft(patch: Partial<CheckoutDraft>): void {
 
 export function clearDraftOrder(): void {
   // keep contact + address for next time, forget this order's notes
-  saveDraft({ notes: "", neededBy: "", instructions: "" });
+  saveDraft({ notes: "", neededBy: "", when: "asap", instructions: "" });
 }
