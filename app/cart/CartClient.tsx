@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useQuoteCart, updateQuote, removeQuote, clearQuote, type QuoteItem } from "../../lib/quoteCart";
+import { useQuoteCart, updateQuote, removeQuote, clearQuote, replaceQuote, type QuoteItem } from "../../lib/quoteCart";
+import { adoptCartSession } from "../../lib/cartTracking";
 import { coveragePerUnit, hasBoxes, roundUpToBox, stepQty, unitLabel, unitsForArea, boxesFor } from "../../lib/boxQty";
 import MarketingConsent, { MARKETING_CONSENT_TEXT } from "../components/marketing/MarketingConsent";
 import DeliveryEstimate, { bestDelivery, type DeliveryType, type FreightResult } from "../components/shop/DeliveryEstimate";
@@ -105,6 +106,18 @@ export default function CartClient({ pickupAddress }: { pickupAddress: string })
   const [freight, setFreight] = useState<FreightResult | null>(null);
   const [showQuote, setShowQuote] = useState(false);
   useEffect(() => { const d = loadDraft(); setPostcode(d.postcode); setDelivery(d.delivery); }, []);
+  // "Return to your cart" from a reminder email: /cart?restore=<token> rebuilds the saved cart
+  const [restored, setRestored] = useState<"" | "ok" | "paid" | "fail">("");
+  useEffect(() => {
+    const token = new URLSearchParams(window.location.search).get("restore");
+    if (!token) return;
+    fetch(`/api/cart-event?token=${encodeURIComponent(token)}`).then((r) => (r.ok ? r.json() : null)).then((d) => {
+      if (d?.paid) setRestored("paid");
+      else if (Array.isArray(d?.items) && d.items.length) { replaceQuote(d.items); adoptCartSession(d.sessionKey); setRestored("ok"); }
+      else setRestored("fail");
+    }).catch(() => setRestored("fail")).finally(() => window.history.replaceState(null, "", "/cart"));
+  }, []);
+  const restoreNote = restored === "ok" ? "Welcome back! Your saved cart is ready." : restored === "paid" ? "Good news: that order has already been paid. Thank you!" : restored === "fail" ? "We couldn't find that saved cart. It may have expired." : "";
 
   const priced = items.filter((i) => i.unitPrice != null);
   const total = priced.reduce((s, i) => s + (i.unitPrice ?? 0) * i.quantity, 0);
@@ -117,6 +130,7 @@ export default function CartClient({ pickupAddress }: { pickupAddress: string })
     return (
       <section style={{ padding: "26px 24px 90px" }}>
         <div style={{ maxWidth: 760, margin: "0 auto", ...card, textAlign: "center" }}>
+          {restoreNote && <p style={{ fontSize: 15, fontWeight: 700, color: "#5a4a26" }}>{restoreNote}</p>}
           <p style={{ fontSize: 16, color: "#3a444a" }}>Your cart is empty. Tap <strong>Add to cart</strong> on any product to start.</p>
           <Link href="/shop" style={{ fontWeight: 700, color: "var(--accent)" }}>Browse the shop</Link>
         </div>
@@ -127,6 +141,7 @@ export default function CartClient({ pickupAddress }: { pickupAddress: string })
   return (
     <section style={{ padding: "26px 24px 90px" }}>
       <div style={{ maxWidth: 1100, margin: "0 auto", display: "grid", gap: 14 }}>
+        {restoreNote && <div style={{ ...card, background: "#f1f8f2", borderColor: "#cfe5d3", padding: "14px 18px", fontSize: 15, fontWeight: 700, color: "#2f6b3a" }}>{restoreNote}</div>}
         {items.map((it) => <Line key={it.id} it={it} />)}
         <CartSuggestions items={items} />
 

@@ -38,7 +38,7 @@ export async function POST(request: Request) {
         marketingConsent: b.marketingConsent === true, fulfilment: b.fulfilment, address, delivery: b.delivery,
         instructions: typeof b.instructions === "string" ? b.instructions.trim().slice(0, 600) : "",
         when: b.when === "date" ? "date" : "asap", neededBy: b.when === "date" ? line(b.neededBy, 10) : "",
-        notes: typeof b.notes === "string" ? b.notes.trim().slice(0, 2000) : "", items: items.map(mapItem), siteUrl,
+        notes: typeof b.notes === "string" ? b.notes.trim().slice(0, 2000) : "", items: items.map(mapItem), siteUrl, cartSession: line(b.cartSession, 64),
       };
   try {
     const res = await fetch(`${ONBASE_API_URL}/api/v1/website/checkout`, {

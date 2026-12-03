@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import type { OptionSelection } from "./options";
+import { cartChanged } from "./cartTracking";
 
 // Browser-only "quote list" (the cart for "Send me a quote"). Lives in localStorage
 // like the wishlist - no account needed. Prices are ESTIMATES (GST-incl, as shown on
@@ -49,6 +50,12 @@ function write(items: QuoteItem[]) {
   cache = items;
   try { window.localStorage.setItem(KEY, JSON.stringify(items)); } catch { /* private mode / quota */ }
   listeners.forEach((l) => l());
+  cartChanged(items); // Reports -> Online shop (lib/cartTracking.ts)
+}
+
+/** Replace the whole cart (a saved cart restored from a reminder email). */
+export function replaceQuote(items: Omit<QuoteItem, "id">[]): void {
+  write(items.map((it) => ({ ...it, id: newId() })));
 }
 
 const newId = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);

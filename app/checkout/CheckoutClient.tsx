@@ -8,6 +8,7 @@ import { loadDraft, saveDraft, type CheckoutDraft, EMPTY_DRAFT } from "../../lib
 import MarketingConsent, { MARKETING_CONSENT_TEXT } from "../components/marketing/MarketingConsent";
 import type { DeliveryType } from "../components/shop/DeliveryEstimate";
 import CartSuggestions from "../components/shop/CartSuggestions";
+import { cartSessionKey, trackCart } from "../../lib/cartTracking";
 
 // Checkout: 1 your details, 2 pickup or delivery, 3 review and pay. The order summary on the right is
 // priced by OnBase (/api/checkout preview) - the same prices and delivery the customer is charged - and
@@ -98,6 +99,22 @@ export default function CheckoutClient({ pickupAddress, cancelled }: { pickupAdd
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ask, ready, onRequest]);
 
+  // ── progress for Reports -> Online shop + abandoned cart reminders (lib/cartTracking.ts) ──
+  const sentCheckout = useRef(false);
+  useEffect(() => { if (ready && items.length && !sentCheckout.current) { sentCheckout.current = true; trackCart("CHECKOUT", { items }); } }, [ready, items]);
+  const validEmail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email.trim());
+  useEffect(() => {
+    if (!ready || !validEmail || !items.length) return;
+    const t = setTimeout(() => trackCart("DETAILS", { email: d.email.trim(), name: d.name.trim(), phone: d.phone.trim(), items }), 1500);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready, validEmail, d.email, d.name, d.phone]);
+  useEffect(() => {
+    if (!preview || (delivering && !preview.freight)) return;
+    trackCart("DELIVERY", { fulfilment: d.fulfilment, postcode: delivering ? pc : undefined, delivery: delivering ? d.delivery : undefined, freightInc: preview.freightInc, items });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [preview]);
+
   async function pay() {
     setErr("");
     const fail = (m: string) => { setErr(m); setTimeout(() => errRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }), 0); };
@@ -109,13 +126,14 @@ export default function CheckoutClient({ pickupAddress, cancelled }: { pickupAdd
     if (!preview) return fail(previewErr || "We're still working out your total. Please try again in a moment.");
     if (!agree) return fail("Please tick to agree to our Terms of Sale.");
     setPaying(true);
+    trackCart("PAY", { email: d.email.trim(), name: d.name.trim(), phone: d.phone.trim(), items });
     try {
       const r = await fetch("/api/checkout", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: d.name, email: d.email, phone: d.phone, company: d.company, company2: hp, marketingConsent: consent, consentText: MARKETING_CONSENT_TEXT,
           fulfilment: d.fulfilment, address: delivering ? { street: d.street, suburb: d.suburb, state: d.state, postcode: pc } : null, delivery: d.delivery,
-          instructions: delivering ? d.instructions : "", when: d.when, neededBy: d.when === "date" ? d.neededBy : "", notes: d.notes, items: cartItems,
+          instructions: delivering ? d.instructions : "", when: d.when, neededBy: d.when === "date" ? d.neededBy : "", notes: d.notes, items: cartItems, cartSession: cartSessionKey(),
         }),
       });
       const j = await r.json().catch(() => null);
@@ -168,7 +186,7 @@ export default function CheckoutClient({ pickupAddress, cancelled }: { pickupAdd
               <label><span style={lbl}>Email</span><input style={fld} type="email" value={d.email} onChange={txt("email")} autoComplete="email" /></label>
               <label><span style={lbl}>Business name (optional)</span><input style={fld} value={d.company} onChange={txt("company")} autoComplete="organization" /></label>
             </div>
-            <p style={{ margin: 0, fontSize: 13, color: "#5a6067" }}>Your receipt and order updates go to this email.</p>
+            <p style={{ margin: 0, fontSize: 13, color: "#5a6067" }}>Your receipt and order updates go to this email. If you don&apos;t finish checking out, we&apos;ll email you a link back to your cart.</p>
           </Step>
 
           <Step n={2} title="Pickup or delivery" done={d.fulfilment === "PICKUP" || !!preview?.freight}>

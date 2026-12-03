@@ -108,6 +108,8 @@ export const PRIVACY_POLICY: LegalDoc = {
           "Essential cookies keep the site working - for example, keeping you logged in to the trade portal. This is the only category of cookie we currently use.",
         ] },
         { type: "p", text: "We do not currently use analytics cookies, advertising or remarketing cookies, or third-party tracking pixels - such as Google Analytics, the Meta (Facebook and Instagram) pixel, or Google Ads tags - on this site." },
+        { type: "p", text: "Your cart and the details you type at checkout are saved in your browser (local storage, not a cookie) so they are still there when you come back. While you shop, we also record what is in your cart and how far you get through checkout, against a random cart number rather than your name, so we can see where our checkout could be easier." },
+        { type: "p", text: "If you enter your email address at checkout and do not finish your order, we save your cart against it and may send you up to two reminder emails with a link back to your cart. Each reminder has a link to stop them, and you are not added to our marketing list unless you choose to subscribe." },
         { type: "p", text: "You can block or delete cookies through your browser settings. If you block essential cookies, parts of the site - including the trade portal - may not work." },
         { type: "p", text: "Because we do not currently use advertising or non-essential analytics cookies, we do not display a cookie consent banner. If we add such cookies in future, we will update this policy and add a banner that lets you accept or decline non-essential cookies before they load." },
       ],
