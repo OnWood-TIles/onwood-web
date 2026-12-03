@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useQuoteCart, updateQuote, removeQuote, clearQuote, type QuoteItem } from "../../lib/quoteCart";
 import { coveragePerUnit, hasBoxes, roundUpToBox, stepQty, unitLabel, unitsForArea, boxesFor } from "../../lib/boxQty";
 import MarketingConsent, { MARKETING_CONSENT_TEXT } from "../components/marketing/MarketingConsent";
+import DeliveryEstimate, { bestDelivery, type DeliveryType, type FreightResult } from "../components/shop/DeliveryEstimate";
 
 const card: React.CSSProperties = { background: "var(--surface, #fff)", border: "1px solid var(--line)", borderRadius: 18, padding: "clamp(16px,3vw,24px)" };
 const label: React.CSSProperties = { fontSize: 12.5, fontWeight: 800, letterSpacing: ".04em", textTransform: "uppercase", color: "var(--muted, #6a7075)", display: "block", marginBottom: 6 };
@@ -85,6 +86,8 @@ export default function QuoteClient({ pickupAddress }: { pickupAddress: string }
   const items = useQuoteCart();
   const [f, setF] = useState({ name: "", email: "", phone: "", street: "", suburb: "", state: "QLD", postcode: "", neededBy: "", notes: "", company: "" });
   const [pickup, setPickup] = useState(false);
+  const [delivery, setDelivery] = useState<DeliveryType>("home");
+  const [freight, setFreight] = useState<FreightResult | null>(null);
   const [consent, setConsent] = useState(false);
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState<string | null>(null);
@@ -94,6 +97,9 @@ export default function QuoteClient({ pickupAddress }: { pickupAddress: string }
   const priced = items.filter((i) => i.unitPrice != null);
   const total = priced.reduce((s, i) => s + (i.unitPrice ?? 0) * i.quantity, 0);
   const onRequest = items.length - priced.length;
+  const boxed = (i: QuoteItem) => (i.kind === "standard" ? roundUpToBox(i.quantity, i.boxQuantity) : i.quantity);
+  const freightItems = items.map((i) => ({ rangeId: i.rangeId, colour: i.colour, quantity: boxed(i) }));
+  const del = pickup ? null : bestDelivery(freight);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -102,14 +108,16 @@ export default function QuoteClient({ pickupAddress }: { pickupAddress: string }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email)) return setErr("Please enter a valid email address.");
     if (!pickup && (!f.street.trim() || !f.suburb.trim() || !f.postcode.trim())) return setErr("Please add the delivery address, or tick pick-up.");
     setSending(true);
+    // the delivery estimate the customer saw, for staff checking the request
+    const est = del ? `Website delivery estimate: ${del.label} ${fmt(del.priceInc)} incl. GST to ${f.postcode} (${delivery === "home" ? "home" : delivery === "business" ? "business with forklift" : "site / no forklift"}).` : "";
     try {
       const res = await fetch("/api/quote-request", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: f.name, email: f.email, phone: f.phone, company: f.company, pickup,
           address: pickup ? null : { street: f.street, suburb: f.suburb, state: f.state, postcode: f.postcode },
-          neededBy: f.neededBy, notes: f.notes, marketingConsent: consent, consentText: MARKETING_CONSENT_TEXT,
-          items: items.map((i) => ({ rangeId: i.rangeId, colour: i.colour, quantity: i.kind === "standard" ? roundUpToBox(i.quantity, i.boxQuantity) : i.quantity, areaM2: i.areaM2, wastePct: i.areaM2 ? i.wastePct : null, options: i.options, name: i.name, unit: i.unit, unitPrice: i.unitPrice, spec: i.spec })),
+          neededBy: f.neededBy, notes: [f.notes.trim(), est].filter(Boolean).join("\n\n"), marketingConsent: consent, consentText: MARKETING_CONSENT_TEXT,
+          items: items.map((i) => ({ rangeId: i.rangeId, colour: i.colour, quantity: boxed(i), areaM2: i.areaM2, wastePct: i.areaM2 ? i.wastePct : null, options: i.options, name: i.name, unit: i.unit, unitPrice: i.unitPrice, spec: i.spec })),
         }),
       });
       const j = await res.json().catch(() => null);
@@ -157,14 +165,19 @@ export default function QuoteClient({ pickupAddress }: { pickupAddress: string }
             {priced.length > 0 || !onRequest ? (<>
               <strong style={{ fontFamily: "var(--font-archivo)", fontSize: 30, fontWeight: 900 }}>{fmt(total)}</strong>
               <span style={{ fontSize: 13.5, color: "#5a6067", marginLeft: 8 }}>incl. GST{onRequest ? `, plus ${onRequest} item${onRequest === 1 ? "" : "s"} priced on request` : ""}</span>
+              {del && <span style={{ display: "block", fontSize: 14, color: "#3a444a", marginTop: 6 }}>Plus delivery {fmt(del.priceInc)} = <strong>{fmt(total + del.priceInc)}</strong> incl. GST</span>}
             </>) : (
               <strong style={{ fontFamily: "var(--font-archivo)", fontSize: 24, fontWeight: 900 }}>Price on request</strong>
             )}
           </div>
         </div>
+        <div style={{ ...card, display: "grid", gap: 12 }}>
+          <h2 style={{ fontFamily: "var(--font-archivo)", fontWeight: 900, fontSize: 22, margin: 0 }}>Delivery estimate</h2>
+          <DeliveryEstimate items={freightItems} postcode={f.postcode} onPostcode={(pc) => setF((x) => ({ ...x, postcode: pc }))} delivery={delivery} onDelivery={setDelivery} onResult={setFreight} pickup={pickup} />
+        </div>
         <div style={{ ...card, background: "#fff8ec", borderColor: "#f0d9a8" }}>
           <p style={{ margin: 0, fontSize: 15, lineHeight: 1.65, color: "#5a4a26" }}>
-            <strong>This is an estimate, not a final price.</strong> Freight charges may apply, whether your order is delivered to our Baringa store for collection or delivered direct to your site. Your quote will confirm freight, stock and batch before you commit to anything.
+            <strong>This is an estimate, not a final price.</strong> Delivery is estimated from your postcode and the shipping weight of each product. Your quote will confirm freight, stock and batch before you commit to anything.
           </p>
         </div>
 

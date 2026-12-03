@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCart } from "../CartProvider";
 import { boxesFor, hasBoxes, roundUpToBox, stepQty, unitLabel } from "../../../../lib/boxQty";
+import DeliveryEstimate, { bestDelivery, type DeliveryType, type FreightResult } from "../../../components/shop/DeliveryEstimate";
 
 function money(n: number): string {
   return `$${(n ?? 0).toLocaleString("en-AU", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -16,6 +17,9 @@ export default function CartView() {
   const [note, setNote] = useState("");
   const [poReference, setPoReference] = useState("");
   const [deliveryAddress, setDeliveryAddress] = useState("");
+  const [postcode, setPostcode] = useState("");
+  const [delivery, setDelivery] = useState<DeliveryType>("business_tailgate");
+  const [freight, setFreight] = useState<FreightResult | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -51,9 +55,13 @@ export default function CartView() {
 
   const subtotal = lines.reduce((sum, l) => sum + l.unitPrice * l.quantity, 0);
 
+  const del = bestDelivery(freight);
+
   async function submit() {
     setBusy(true);
     setError(null);
+    // the delivery estimate the partner saw, for staff checking the order
+    const est = del ? `Website delivery estimate: ${del.label} ${money(del.priceInc)} incl. GST to ${postcode} (${delivery === "home" ? "home" : delivery === "business" ? "business with forklift" : "site / no forklift"}).` : "";
     try {
       const res = await fetch("/api/trade/orders", {
         method: "POST",
@@ -65,7 +73,7 @@ export default function CartView() {
             ...(l.colour ? { colour: l.colour } : {}),
             ...(l.options ? { options: l.options } : {}),
           })),
-          note: note.trim() || undefined,
+          note: [note.trim(), est].filter(Boolean).join("\n\n") || undefined,
           poReference: poReference.trim() || undefined,
           deliveryAddress: deliveryAddress.trim() || undefined,
         }),
@@ -172,6 +180,13 @@ export default function CartView() {
             Delivery address (optional)
             <textarea value={deliveryAddress} onChange={(e) => setDeliveryAddress(e.target.value)} placeholder="Leave blank to pick up in Baringa" rows={2} style={{ ...fieldStyle, resize: "vertical" }} />
           </label>
+          <div style={{ borderTop: "1px solid var(--line)", paddingTop: 12 }}>
+            <p style={{ fontSize: 12.5, fontWeight: 700, color: "#5a6067", margin: "0 0 8px" }}>Delivery estimate</p>
+            <DeliveryEstimate
+              items={lines.map((l) => ({ productId: l.productId, colour: l.colour ?? null, quantity: l.quantity }))}
+              postcode={postcode} onPostcode={setPostcode} delivery={delivery} onDelivery={setDelivery} onResult={setFreight}
+            />
+          </div>
           <label style={{ fontSize: 12.5, fontWeight: 700, color: "#5a6067" }}>
             Note (optional)
             <textarea value={note} onChange={(e) => setNote(e.target.value)} placeholder="Anything we should know" rows={2} style={{ ...fieldStyle, resize: "vertical" }} />
