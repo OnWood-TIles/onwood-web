@@ -8,7 +8,7 @@ import { AvailabilityPill, Watermark, ColourwayCard, priceUnitSuffix } from "./s
 import SaveButton from "../wishlist/SaveButton";
 import AddToQuoteButton from "../quote/AddToQuoteButton";
 import { pairSwatch } from "../../../lib/pairs";
-import { familySlug } from "../../../lib/family";
+import { familySlug, type SizeItem } from "../../../lib/family";
 import { imageAlt } from "../../../lib/alt";
 import ProductDisclosure from "./ProductDisclosure";
 import AvailableSizes from "./AvailableSizes";
@@ -53,8 +53,8 @@ export default function ProductView({
   /** "Pairs well with" suggestions - rendered colour-aware (each card follows the
    *  selected colour) below the product. */
   pairs?: { range: WebsiteRange; reason: string }[];
-  /** "Available sizes": every size of this tile (lib/family.ts familySizes), largest first. */
-  sizes?: WebsiteRange[];
+  /** "Available sizes & finishes": every size of this tile, online and offline (lib/family.ts buildSizeItems). */
+  sizes?: SizeItem[];
   /** Technical specs / data sheet block. Rendered ABOVE "Pairs well with" - the
    *  technical information is more important, so it comes first. */
   specsSlot?: ReactNode;
@@ -357,7 +357,7 @@ export default function ProductView({
             {watermarked && <Watermark />}
           </div>
           {renderOptions(16, "ow-options-mobile")}
-          {sizes && <AvailableSizes sizes={sizes} currentId={range.id} productBase={productBase} marginTop={16} className="ow-options-mobile" />}
+          {sizes && <AvailableSizes items={sizes} marginTop={16} className="ow-options-mobile" />}
         </div>
 
         {/* identity + options */}
@@ -441,7 +441,7 @@ export default function ProductView({
 
           {/* Colours straight after name + price, so they're visible without scrolling. */}
           {renderOptions(22, "ow-options-desktop")}
-          {sizes && <AvailableSizes sizes={sizes} currentId={range.id} productBase={productBase} marginTop={20} className="ow-options-desktop" />}
+          {sizes && <AvailableSizes items={sizes} marginTop={20} className="ow-options-desktop" />}
 
           {range.description && (
             <p style={{ marginTop: 22, fontSize: 15.5, lineHeight: 1.7, color: "#3a4750" }}>{range.description}</p>

@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { getRange, getTaxonomy, listPairCandidates } from "../../../../../../lib/onbase/client";
 import { tradeRanges } from "../../../../../../lib/onbase/trade";
 import { pickPairs } from "../../../../../../lib/pairs";
+import { buildSizeItems } from "../../../../../../lib/family";
+import { gstLabel } from "../../../tradeUi";
 import { TechnicalSpecs } from "../../../../../components/shop/shared";
 import TradeProductView from "../../TradeProductView";
 import OptionsProductView from "../../../../../components/shop/OptionsProductView";
@@ -54,6 +56,18 @@ export default async function TradeProductPage({
     .map((cat) => dept?.categories.find((x) => x.slug === cat)?.label || cat)
     .filter(Boolean);
   const pairs = pickPairs(range, allRanges, dept?.label);
+  // "Available sizes & finishes": the same family as the public page, linked inside the portal and priced
+  // at this partner's trade price (their lowest colourway); unpriced or offline sizes say contact us.
+  const pricedBySlug = new Map(priced.map((r) => [r.slug, r]));
+  const sizes = buildSizeItems(range, allRanges, {
+    link: (r) => `/trade/catalogue/product/${r.slug}`,
+    price: (r) => {
+      const ts = (pricedBySlug.get(r.slug)?.swatches ?? []).map((s) => s.trade).filter((t): t is NonNullable<typeof t> => t?.tradePrice != null);
+      if (!ts.length) return { price: null };
+      const best = ts.reduce((a, b) => (b.tradePrice! < a.tradePrice! ? b : a));
+      return { price: best.tradePrice, unit: best.unit ?? r.unit, gst: gstLabel(best.priceDisplayGst) };
+    },
+  });
   const specs = (
     <TechnicalSpecs
       specs={range.specs}
@@ -80,6 +94,7 @@ export default async function TradeProductPage({
         catLabels={catLabels}
         initialColour={c ?? null}
         pairs={pairs}
+        sizes={sizes}
         specsSlot={specs}
       />
     </div>

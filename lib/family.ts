@@ -46,17 +46,52 @@ export function parseSize(size?: string | null): [number, number] | null {
 }
 
 // What tells a size apart, from its name: the words after the first, minus size tokens
-// ("Norcia 612 Matt" -> "Matt", "Norcia Subway" -> "Subway").
-export const sizeFinish = (name: string) => name.trim().split(/\s+/).slice(1).filter((w) => !/\d/.test(w)).join(" ");
+// ("Norcia 612 Matt" -> "Matt", "Norcia Subway" -> "Subway"); a repeated word ("Gloss Gloss") once.
+export const sizeFinish = (name: string) =>
+  name.trim().split(/\s+/).slice(1).filter((w) => !/\d/.test(w))
+    .filter((w, i, a) => i === 0 || w.toLowerCase() !== a[i - 1].toLowerCase())
+    .join(" ");
 
-/** "Available sizes" on a tile/paver page: every published standalone product in the same family
- *  (familySlug: first word of the name), largest first, the current one included so the list reads as
- *  the whole range. [] when it has no other sizes. Same grouping as the showroom family label. */
-export function familySizes(current: WebsiteRange, all: WebsiteRange[]): WebsiteRange[] {
+/** One card in "Available sizes & finishes". href null = this tile, or a size kept off the website
+ *  (shown without a link, "contact us for pricing"). price null = contact us. */
+export type SizeItem = {
+  key: string;
+  current: boolean;
+  href: string | null;
+  title: string;
+  size: string | null;
+  finish: string;
+  price: number | null;
+  unit?: string | null;
+  gst?: string; // trade: "ex GST" / "inc GST" after the price
+  offline?: boolean;
+};
+
+/** "Available sizes & finishes" on a tile/paver page: every standalone product in the same family
+ *  (familySlug: first word of the name; same grouping as the showroom family label), largest first,
+ *  the current one included so it reads as the whole range - plus the sizes kept off the website
+ *  (range.offlineSizes from OnBase), unlinked. `link` / `price` come from the page, so the trade
+ *  portal can show its own links and trade prices. [] when there are no other sizes. */
+export function buildSizeItems(
+  current: WebsiteRange,
+  all: WebsiteRange[],
+  opts: { link: (r: WebsiteRange) => string; price: (r: WebsiteRange) => { price: number | null; unit?: string | null; gst?: string } },
+): SizeItem[] {
   if (!current.department || !FIRST_WORD_DEPTS.has(current.department) || current.id.startsWith("rng_")) return [];
   const key = familySlug(current);
-  const others = all.filter((r) => r.id !== current.id && r.department === current.department && !r.id.startsWith("rng_") && familySlug(r) === key);
-  if (!others.length) return [];
-  const area = (r: WebsiteRange) => { const s = parseSize(r.size); return s ? s[0] * s[1] : 0; };
-  return [current, ...others].sort((a, b) => area(b) - area(a) || a.name.localeCompare(b.name));
+  const live = [current, ...all.filter((r) => r.id !== current.id && r.department === current.department && !r.id.startsWith("rng_") && familySlug(r) === key)];
+  const items: SizeItem[] = live.map((r) => ({
+    key: r.id, current: r.id === current.id, href: r.id === current.id ? null : opts.link(r), title: r.name,
+    size: r.size ?? null, finish: sizeFinish(r.name), ...opts.price(r),
+  }));
+  const same = (a: { size: string | null; finish: string }, b: { size: string | null; finish: string }) =>
+    `${parseSize(a.size)?.join("x") ?? a.size}|${a.finish}`.toLowerCase() === `${parseSize(b.size)?.join("x") ?? b.size}|${b.finish}`.toLowerCase();
+  const word = current.name.trim().split(/\s+/)[0] || "";
+  for (const [i, o] of (current.offlineSizes ?? []).entries()) {
+    if (items.some((it) => same(it, o))) continue; // already listed (online)
+    items.push({ key: `offline-${i}`, current: false, href: null, title: `${word} ${o.finish}`.trim(), size: o.size, finish: o.finish, price: null, offline: true });
+  }
+  if (items.length < 2) return [];
+  const area = (it: SizeItem) => { const s = parseSize(it.size); return s ? s[0] * s[1] : 0; };
+  return items.sort((a, b) => area(b) - area(a) || Number(!!a.offline) - Number(!!b.offline) || a.title.localeCompare(b.title));
 }

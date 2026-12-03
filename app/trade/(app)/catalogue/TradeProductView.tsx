@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import type { WebsiteRange } from "../../../../lib/onbase/client";
 import ProductView from "../../../components/shop/ProductView";
+import type { SizeItem } from "../../../../lib/family";
 import TradeProductActions from "./TradeProductActions";
 
 // The trade portal's product page body. It reuses the public ProductView whole
@@ -17,6 +18,7 @@ export default function TradeProductView({
   catLabels,
   initialColour,
   pairs,
+  sizes,
   specsSlot,
 }: {
   range: WebsiteRange;
@@ -25,6 +27,7 @@ export default function TradeProductView({
   catLabels: string[];
   initialColour?: string | null;
   pairs?: { range: WebsiteRange; reason: string }[];
+  sizes?: SizeItem[];
   specsSlot?: ReactNode;
 }) {
   return (
@@ -39,6 +42,7 @@ export default function TradeProductView({
       showAvailability
       hideSpecial
       pairs={pairs}
+      sizes={sizes}
       specsSlot={specsSlot}
       productBase="/trade/catalogue/product"
       renderActions={({ range: r, swatch }) => <TradeProductActions range={r} swatch={swatch} />}

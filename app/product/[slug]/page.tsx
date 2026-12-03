@@ -4,7 +4,7 @@ import MarketingNav from "../../components/marketing/MarketingNav";
 import MarketingFooter from "../../components/marketing/MarketingFooter";
 import { getRange, getReviews, getTaxonomy, listPairCandidates } from "../../../lib/onbase/client";
 import { pickPairs } from "../../../lib/pairs";
-import { familySizes } from "../../../lib/family";
+import { buildSizeItems } from "../../../lib/family";
 import ProductView from "../../components/shop/ProductView";
 import ProductReviews from "../../components/shop/ProductReviews";
 import OptionsProductView from "../../components/shop/OptionsProductView";
@@ -94,8 +94,12 @@ export default async function ProductPage({
     .map((c) => dept?.categories.find((x) => x.slug === c)?.label || c)
     .filter(Boolean);
   const pairs = pickPairs(range, allRanges, dept?.label);
-  // "Available sizes": the other sizes of this tile (same family as the showroom family label)
-  const sizes = familySizes(range, allRanges);
+  // "Available sizes & finishes": the other sizes of this tile, online (linked, retail price) and kept
+  // offline (contact us) - same family as the showroom family label
+  const sizes = buildSizeItems(range, allRanges, {
+    link: (r) => `/product/${r.slug}`,
+    price: (r) => ({ price: r.special?.price ?? r.price ?? null, unit: r.unit }),
+  });
 
   // schema.org/Product structured data (rich results). Emits an Offer when a price
   // is published (special price wins, else the standard "from" price) so search can
