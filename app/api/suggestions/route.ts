@@ -118,12 +118,52 @@ export async function POST(request: Request) {
     });
   }
 
+  // ── trims must match the tile thickness: picked trims switch to the right height ("10mm L Angle" -> the
+  //    smallest "<n>mm L Angle" at least as tall as the tiles), or become a general "choose your height"
+  //    card when the thickness isn't known (or the tiles differ) ──
+  const thicknessOf = (r: WebsiteRange): number | null => {
+    const t = spec(r, "Thickness").match(/(\d+(?:\.\d+)?)/);
+    if (t) return Number(t[1]);
+    const m = (r.size ?? "").match(/\d+(?:\.\d+)?\s*x\s*\d+(?:\.\d+)?\s*x\s*(\d+(?:\.\d+)?)/i); // "600 x 600 x 20mm"
+    return m ? Number(m[1]) : null;
+  };
+  const cartTiles = items.map((i) => byId.get(i.rangeId)).filter((r): r is WebsiteRange => !!r && ["tiles", "pavers", "stone-cladding"].includes(r.department ?? ""));
+  const thicknesses = [...new Set(cartTiles.map(thicknessOf))];
+  const tileMm = thicknesses.length === 1 ? thicknesses[0] : null;
+  const trimProfile = (name: string) => name.match(/^(\d+(?:\.\d+)?)\s*mm\s+(.+)$/i);
+  const trimFor = (r: WebsiteRange): WebsiteRange | null => {
+    const p = trimProfile(r.name);
+    if (!p || tileMm == null) return null;
+    const profile = p[2].toLowerCase();
+    return all.filter((x) => x.department === "trims").map((x) => ({ x, m: trimProfile(x.name) }))
+      .filter((c): c is { x: WebsiteRange; m: RegExpMatchArray } => !!c.m && c.m[2].toLowerCase() === profile && Number(c.m[1]) >= tileMm)
+      .sort((a, b) => Number(a.m[1]) - Number(b.m[1]))[0]?.x ?? null;
+  };
+
   // ── picked in OnBase for the departments in the cart ──
   const depts = [...new Set(items.map((i) => byId.get(i.rangeId)?.department).filter((d): d is string => !!d))];
   for (const d of depts) {
     for (const id of curated[d] ?? []) {
-      const r = byId.get(id);
-      if (!r || inCart.has(r.id) || out.some((o) => o.key === r.id)) continue;
+      let r = byId.get(id);
+      if (!r || inCart.has(r.id) || out.some((o) => o.key === r!.id)) continue;
+      if (r.department === "trims" && trimProfile(r.name)) {
+        const fit = trimFor(r);
+        if (!fit) {
+          if (!out.some((o) => o.key === "trims-choose")) out.push({
+            key: "trims-choose", title: "Tile trims", detail: "Pick the height that matches your tile thickness (most porcelain is 9 to 10 mm). Not sure? Ask us.",
+            reason: "A clean, protected edge where tiles finish.", image: r.heroImage ?? r.swatches[0]?.image ?? null, priceInc: null, add: null, href: "/shop/trims",
+          });
+          continue;
+        }
+        if (inCart.has(fit.id) || out.some((o) => o.key === fit.id)) continue;
+        r = fit;
+        const sw = r.swatches[0];
+        out.push({
+          key: r.id, title: r.name, detail: `Matches your ${tileMm} mm tiles${r.swatches.length > 1 ? ` · ${r.swatches.length} finishes to choose from` : ""}`,
+          reason: "", image: r.heroImage ?? sw?.image ?? null, priceInc: sw?.special?.price ?? sw?.price ?? r.price ?? null, add: null, href: `/product/${r.slug}`,
+        });
+        continue;
+      }
       const one = r.swatches.length <= 1;
       const sw = r.swatches[0];
       const price = sw?.special?.price ?? r.special?.price ?? sw?.price ?? r.price ?? null;

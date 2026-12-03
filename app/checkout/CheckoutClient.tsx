@@ -8,6 +8,7 @@ import { loadDraft, saveDraft, type CheckoutDraft, EMPTY_DRAFT } from "../../lib
 import MarketingConsent, { MARKETING_CONSENT_TEXT } from "../components/marketing/MarketingConsent";
 import type { DeliveryType } from "../components/shop/DeliveryEstimate";
 import CartSuggestions from "../components/shop/CartSuggestions";
+import FulfilmentPicker from "../components/shop/FulfilmentPicker";
 import { cartSessionKey, trackCart } from "../../lib/cartTracking";
 
 // Checkout: 1 your details, 2 pickup or delivery, 3 review and pay. The order summary on the right is
@@ -190,10 +191,7 @@ export default function CheckoutClient({ pickupAddress, cancelled }: { pickupAdd
           </Step>
 
           <Step n={2} title="Pickup or delivery" done={d.fulfilment === "PICKUP" || !!preview?.freight}>
-            <div role="radiogroup" aria-label="Pickup or delivery" style={{ display: "grid", gap: 10 }}>
-              <Choice on={delivering} onPick={() => set("fulfilment", "DELIVERY")} title="Deliver to me" sub="Australia-wide. Fragile tiles travel on a pallet." right={delPrice} />
-              <Choice on={!delivering} onPick={() => set("fulfilment", "PICKUP")} title="Pick up from our showroom" sub={pickupAddress} right="Free" />
-            </div>
+            <FulfilmentPicker value={d.fulfilment} onChange={(f) => set("fulfilment", f)} pickupAddress={pickupAddress} deliveryBadge={delPrice} />
             {delivering ? (
               <div style={{ display: "grid", gap: 14 }}>
                 <label><span style={lbl}>Street address</span><input style={fld} value={d.street} onChange={txt("street")} autoComplete="street-address" placeholder="e.g. 12 Example Street" /></label>

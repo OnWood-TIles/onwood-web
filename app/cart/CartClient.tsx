@@ -9,6 +9,7 @@ import MarketingConsent, { MARKETING_CONSENT_TEXT } from "../components/marketin
 import DeliveryEstimate, { bestDelivery, type DeliveryType, type FreightResult } from "../components/shop/DeliveryEstimate";
 import { loadDraft, saveDraft } from "../../lib/checkoutDraft";
 import CartSuggestions from "../components/shop/CartSuggestions";
+import FulfilmentPicker, { type Fulfilment } from "../components/shop/FulfilmentPicker";
 
 // The cart: quantities (by m² + waste for tiles), a delivery estimate from the postcode, then Checkout.
 // Anything priced on request (or a customer who'd rather talk first) can still go as a quote request.
@@ -103,9 +104,10 @@ export default function CartClient({ pickupAddress }: { pickupAddress: string })
   const items = useQuoteCart();
   const [postcode, setPostcode] = useState("");
   const [delivery, setDelivery] = useState<DeliveryType>("home");
+  const [fulfilment, setFulfilment] = useState<Fulfilment>("DELIVERY");
   const [freight, setFreight] = useState<FreightResult | null>(null);
   const [showQuote, setShowQuote] = useState(false);
-  useEffect(() => { const d = loadDraft(); setPostcode(d.postcode); setDelivery(d.delivery); }, []);
+  useEffect(() => { const d = loadDraft(); setPostcode(d.postcode); setDelivery(d.delivery); setFulfilment(d.fulfilment); }, []);
   // "Return to your cart" from a reminder email: /cart?restore=<token> rebuilds the saved cart
   const [restored, setRestored] = useState<"" | "ok" | "paid" | "fail">("");
   useEffect(() => {
@@ -124,7 +126,8 @@ export default function CartClient({ pickupAddress }: { pickupAddress: string })
   const onRequest = items.length - priced.length;
   const boxed = (i: QuoteItem) => (i.kind === "standard" ? roundUpToBox(i.quantity, i.boxQuantity) : i.quantity);
   const freightItems = items.map((i) => ({ rangeId: i.rangeId, colour: i.colour, quantity: boxed(i) }));
-  const del = bestDelivery(freight);
+  const pickingUp = fulfilment === "PICKUP";
+  const del = pickingUp ? null : bestDelivery(freight);
 
   if (!items.length) {
     return (
@@ -146,10 +149,14 @@ export default function CartClient({ pickupAddress }: { pickupAddress: string })
         <CartSuggestions items={items} />
 
         <div style={{ ...card, display: "grid", gap: 16 }}>
-          <h2 style={{ fontFamily: "var(--font-archivo)", fontWeight: 900, fontSize: 22, margin: 0 }}>Delivery estimate</h2>
-          <DeliveryEstimate items={freightItems} postcode={postcode} delivery={delivery}
-            onPostcode={(pc) => { setPostcode(pc); saveDraft({ postcode: pc.replace(/\D/g, "").slice(0, 4) }); }}
-            onDelivery={(d) => { setDelivery(d); saveDraft({ delivery: d }); }} onResult={setFreight} />
+          <h2 style={{ fontFamily: "var(--font-archivo)", fontWeight: 900, fontSize: 22, margin: 0 }}>Pickup or delivery</h2>
+          <FulfilmentPicker value={fulfilment} onChange={(f) => { setFulfilment(f); saveDraft({ fulfilment: f }); }} pickupAddress={pickupAddress}
+            deliveryBadge={bestDelivery(freight) ? fmt(bestDelivery(freight)!.priceInc) : ""} />
+          {pickingUp
+            ? <p style={{ margin: 0, fontSize: 14.5, lineHeight: 1.6, color: "#3a444a" }}><strong>Free pickup</strong> from our Baringa showroom. We&apos;ll let you know as soon as your order is ready to collect.</p>
+            : <DeliveryEstimate items={freightItems} postcode={postcode} delivery={delivery}
+                onPostcode={(pc) => { setPostcode(pc); saveDraft({ postcode: pc.replace(/\D/g, "").slice(0, 4) }); }}
+                onDelivery={(d) => { setDelivery(d); saveDraft({ delivery: d }); }} onResult={setFreight} />}
         </div>
 
         <div style={{ ...card, display: "flex", flexWrap: "wrap", gap: 18, alignItems: "center", justifyContent: "space-between" }}>
@@ -157,7 +164,9 @@ export default function CartClient({ pickupAddress }: { pickupAddress: string })
             <span style={label}>{onRequest ? "Total for priced items" : "Subtotal"}</span>
             <strong style={{ fontFamily: "var(--font-archivo)", fontSize: 30, fontWeight: 900 }}>{fmt(total)}</strong>
             <span style={{ fontSize: 13.5, color: "#5a6067", marginLeft: 8 }}>incl. GST</span>
-            {del && !onRequest && <span style={{ display: "block", fontSize: 14, color: "#3a444a", marginTop: 6 }}>Plus delivery {fmt(del.priceInc)} = <strong>{fmt(total + del.priceInc)}</strong> incl. GST, or pick up free</span>}
+            {!onRequest && (pickingUp
+              ? <span style={{ display: "block", fontSize: 14, color: "#3a444a", marginTop: 6 }}>Pickup is free, so that&apos;s your total.</span>
+              : del ? <span style={{ display: "block", fontSize: 14, color: "#3a444a", marginTop: 6 }}>Plus delivery {fmt(del.priceInc)} = <strong>{fmt(total + del.priceInc)}</strong> incl. GST</span> : null)}
           </div>
           {onRequest ? (
             <div style={{ maxWidth: 440, fontSize: 14.5, lineHeight: 1.55, color: "#5a4a26", background: "#fff8ec", border: "1px solid #f0d9a8", borderRadius: 12, padding: "12px 14px" }}>
