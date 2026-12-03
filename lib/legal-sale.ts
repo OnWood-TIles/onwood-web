@@ -27,7 +27,7 @@ export const TERMS_OF_SALE: LegalDoc = {
       heading: "Quotes and pricing",
       blocks: [
         { type: "p", text: "Unless we say otherwise, a written quote is valid for 30 days. Prices are in Australian dollars and, unless stated, include GST." },
-        { type: "p", text: "Prices can change, and a quote does not guarantee stock. We confirm the final price when we accept your order. Prices shown on our website are for supply only, are in Australian dollars, include GST, and do not include freight or delivery, which is quoted separately (see clause 11). Pricing for trade partners is set per their account and may be shown excluding GST." },
+        { type: "p", text: "Prices can change, and a quote does not guarantee stock. We confirm the final price when we accept your order. Prices shown on our website are for supply only, are in Australian dollars, include GST, and do not include freight or delivery, which is worked out at checkout or quoted separately (see clause 11). Pricing for trade partners is set per their account and may be shown excluding GST." },
         { type: "p", text: "Freight is quoted separately unless the quote says otherwise (see clause 11)." },
       ],
     },
@@ -58,8 +58,12 @@ export const TERMS_OF_SALE: LegalDoc = {
       heading: "Orders and acceptance",
       blocks: [
         { type: "sub", text: "An order is a request to buy until we confirm it." },
-        { type: "p", text: "If you submit an order request through our trade portal, that request notifies our team. It is not an order, it does not reserve stock, and it does not create a contract. We do not take payment through our website." },
-        { type: "p", text: "The same applies to a quote request sent from the quote list on our website. Prices shown in the quote list are estimates only. Your request lets our team prepare a quote; it is not an order, it does not reserve stock or start manufacture, and freight, stock and batch are confirmed on the quote we send you." },
+        { type: "p", text: "If you submit an order request through our trade portal, that request notifies our team. It is not an order, it does not reserve stock, and it does not create a contract." },
+        { type: "p", text: "The same applies to a quote request sent from the cart on our website. Your request lets our team prepare a quote; it is not an order, it does not reserve stock or start manufacture, and freight, stock and batch are confirmed on the quote we send you." },
+        { type: "sub", text: "Buying online." },
+        { type: "p", text: "You can also buy products on our website and pay at checkout. When you pay, your payment is taken straight away and your order comes through to our team. We then check stock, batch and delivery, usually within one business day, and confirm your order by email or phone. Your order is accepted when we confirm it." },
+        { type: "p", text: "If we cannot supply all or part of an online order - for example because a product is out of stock, the batch available would not suit your order, or a price or product detail was listed in error - we will contact you. You can choose a suitable alternative, or we will refund the payment for anything we cannot supply in full, including the delivery charge if the whole order is cancelled. Refunds go back to the card you paid with." },
+        { type: "p", text: "Made-to-order items bought online, such as vanities, are checked with you before we place them with the manufacturer. Once placed, clause 7 applies." },
         { type: "p", text: "An order is confirmed only when we issue you a quote acceptance, order confirmation or deposit invoice from our system and:" },
         { type: "list", items: [
           "for in-stock orders, we receive payment; or",
@@ -82,9 +86,9 @@ export const TERMS_OF_SALE: LegalDoc = {
       heading: "Deposits and payment",
       blocks: [
         { type: "p", text: "A deposit of 50 percent, or as set out in your quote, is required to place a special or indent order. The balance is payable in full on completion of your order, or before the goods are collected or delivered, whichever comes first." },
-        { type: "p", text: "How you can pay. We accept cash, EFTPOS or card in person at the showroom, card payment over the phone, and bank transfer. We do not accept cheque or any form of payment other than those listed. We do not accept payment through our website." },
-        { type: "p", text: "Card payments. Credit card payments may incur a surcharge, which will be disclosed to you before the payment is processed and will not exceed our cost of accepting that card type. Card payments are processed through our EFTPOS terminal and our bank. We do not store full card numbers." },
-        { type: "p", text: "Payments over the phone. You can pay by card over the phone. Card details given over the phone are entered directly into our terminal at the time of the call and are not written down or retained. Please do not send card details by email, text message or through our website - they are not secure channels and we will not accept them. For a card-not-present payment we may ask you to confirm details of your order or account before we process it, and we may decline to process a payment where we cannot reasonably verify who you are." },
+        { type: "p", text: "How you can pay. We accept cash, EFTPOS or card in person at the showroom, card payment over the phone, bank transfer, and card payment (including Apple Pay and Google Pay) at our website checkout. We do not accept cheque or any form of payment other than those listed." },
+        { type: "p", text: "Card payments. Credit card payments in store or over the phone may incur a surcharge, which will be disclosed to you before the payment is processed and will not exceed our cost of accepting that card type. In-person card payments are processed through our EFTPOS terminal and our bank. Payments at our website checkout are processed securely by our payment provider, Stripe, at the price shown at checkout. We never see or store your full card number." },
+        { type: "p", text: "Payments over the phone. You can pay by card over the phone. Card details given over the phone are entered directly into our terminal at the time of the call and are not written down or retained. Please do not send card details by email, text message or in a website form or message - they are not secure channels and we will not accept them. To pay online, use our secure website checkout. For a card-not-present payment we may ask you to confirm details of your order or account before we process it, and we may decline to process a payment where we cannot reasonably verify who you are." },
         { type: "p", text: "Goods are released on cleared funds. Where you pay by bank transfer, goods are released for collection or delivery once the funds have cleared into our account." },
         { type: "p", text: "Approved trade partners may purchase on account in line with their agreed account terms. Unless we agree otherwise in writing, accounts are payable within 30 days of the end of the month in which we invoice you (30 days EOM)." },
         { type: "p", text: "If an account is not paid by its due date, we may charge interest on the overdue amount at 10 percent per annum, calculated daily from the due date until the amount is paid in full, and a monthly account administration charge of $25 for each month or part month the account remains overdue. We may also recover the reasonable costs of collecting an overdue amount, including debt recovery and legal costs, and we may place the account on hold or withdraw credit while an amount is overdue." },
@@ -119,7 +123,7 @@ export const TERMS_OF_SALE: LegalDoc = {
       id: "freight-and-delivery-charges",
       heading: "Freight and delivery charges",
       blocks: [
-        { type: "p", text: "You can collect your order from our Baringa showroom, or we can arrange delivery for a fee quoted at the time of order." },
+        { type: "p", text: "You can collect your order from our Baringa showroom for free, or we can arrange delivery for a fee. For online orders, the delivery charge is worked out at checkout from your postcode, the delivery type you choose and the shipping weight of your order, and you see it before you pay. For other orders, it is quoted at the time of order." },
         { type: "p", text: "Freight cost and timeframe vary considerably depending on:" },
         { type: "list", items: [
           "the courier or carrier used for that consignment",
@@ -129,7 +133,7 @@ export const TERMS_OF_SALE: LegalDoc = {
           "site access, and whether a tail-lift, hand-unload or forklift is required",
           "current carrier capacity and seasonal demand",
         ] },
-        { type: "p", text: "Any freight cost or delivery timeframe we give before your order is confirmed is an estimate, not a guarantee. If freight cost or timing is important to your program, please contact us before ordering and we will give you the most accurate quote and timeframe we can for your specific product, quantity and address." },
+        { type: "p", text: "Apart from the delivery charge you pay at checkout, any freight cost we give before your order is confirmed is an estimate, and delivery timeframes are estimates, not guarantees. If your delivery turns out to need something different from what you chose at checkout - for example a crane truck, a second delivery attempt or a different address - we will contact you before charging anything extra. If freight cost or timing is important to your program, please contact us before ordering and we will give you the most accurate quote and timeframe we can for your specific product, quantity and address." },
         { type: "p", text: "Delivery is to the kerbside or nearest accessible point unless we have agreed otherwise in writing. Someone must be available to receive and check the delivery. If delivery cannot be completed because the site is inaccessible, no one is available, or the details given to us were incorrect, a redelivery fee may apply." },
       ],
     },

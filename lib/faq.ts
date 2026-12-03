@@ -79,7 +79,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
     items: [
       {
         q: "Do you deliver?",
-        a: "Yes. We deliver across our Sunshine Coast zones, or you are welcome to collect from the showroom. Delivery is quoted with your order based on size and location.",
+        a: "Yes. We deliver across the Sunshine Coast and Australia-wide, or you are welcome to collect from the showroom for free. Your delivery price is worked out at checkout from your postcode and the weight of your order.",
       },
       {
         q: "Can I pick up from the showroom?",
@@ -169,7 +169,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
       },
       {
         q: "How does freight work for vanities?",
-        a: "Freight from the manufacturer to our Baringa warehouse is included in the price. You can then collect from us, or we can deliver to your home or site for a delivery fee, which we quote with your order. Vanities are bulky, so please have help on hand when they arrive.",
+        a: "Freight from the manufacturer to our Baringa warehouse is included in the price. You can then collect from us, or we can deliver to your home or site, with the delivery price shown at checkout. Vanities are bulky, so please have help on hand when they arrive.",
       },
       {
         q: "Can I change or cancel my vanity order?",

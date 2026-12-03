@@ -393,7 +393,7 @@ export default function ProductView({
           {priceOnRequest && (
             <p style={{ margin: "14px 0 0", fontFamily: "var(--font-archivo)", fontWeight: 800, fontSize: 20, color: "var(--ink)" }}>
               Price on request
-              <span style={{ display: "block", fontFamily: "inherit", fontWeight: 500, fontSize: 13, color: "#8a8577", marginTop: 4 }}>Add it to your quote or ask us, and we will come back to you with a price.</span>
+              <span style={{ display: "block", fontFamily: "inherit", fontWeight: 500, fontSize: 13, color: "#8a8577", marginTop: 4 }}>Ask us, or add it to your cart and send it as a quote request, and we will come back to you with a price.</span>
             </p>
           )}
           {(showAvailability || price != null || (special && (special.price != null || special.was != null))) && (
@@ -423,10 +423,10 @@ export default function ProductView({
           </div>
           )}
           {((special && special.price != null) || price != null) && (
-            <p style={{ margin: "6px 0 0", fontSize: 12, color: "#9a9488" }}>Price includes GST. Supply only; delivery quoted separately.</p>
+            <p style={{ margin: "6px 0 0", fontSize: 12, color: "#9a9488" }}>Price includes GST. Supply only; delivery is worked out at checkout.</p>
           )}
 
-          {/* Adhesive: m² one bag/pail covers (drives the bag estimate on /quote). */}
+          {/* Adhesive: m² one bag/pail covers (drives the bag estimate in the cart). */}
           {isInstall && range.coverageM2 != null && range.coverageM2 > 0 && (
             <p style={{ marginTop: 12, fontSize: 13.5, color: "#5a6067" }}>
               Each {range.unit || "unit"} covers about <strong>{range.coverageM2} m²</strong> ({range.categories.includes("adhesives") ? "the trowel size changes this, see Coverage below" : "see the data sheet for your job"}). Add it to your quote with your area and we will work out how many you need.

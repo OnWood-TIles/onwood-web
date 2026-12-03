@@ -10,7 +10,7 @@ import { addQuote } from "../../../lib/quoteCart";
 import { Field, card, inp, lab, num, pill } from "./LaticreteCalculators";
 
 // Levelling clip, wedge and spacer calculator (lib/clipSpacerCalc.ts). Works out the pieces for the job, then
-// the cheapest mix of the packs we sell, and adds them to the quote list in one click.
+// the cheapest mix of the packs we sell, and adds them to the cart in one click.
 
 /** A live product from the feed (passed in by the page), with its packs. Clips: one pack per joint width. */
 export type PackProduct = { rangeId: string; name: string; image: string | null; unit: string; packs: Pack[] };
@@ -46,13 +46,13 @@ function addLine(line: Line, product: PackProduct, spec: string) {
   }
 }
 
-/** Adds the given lines' packs to the quote list; shows "Added" until the numbers change. */
+/** Adds the given lines' packs to the cart; shows "Added" until the numbers change. */
 function AddButton({ lines, products, spec, label }: { lines: Line[]; products: Record<string, PackProduct>; spec: string; label: string }) {
   const [added, setAdded] = useState<string | null>(null);
   const ok = lines.filter((x) => canAdd(x, products[x.slug]));
   const sig = ok.map((x) => `${x.slug}:${x.buy.map((b) => `${b.pack.label}x${b.count}`).join("+")}`).join("|");
   if (!ok.length) return null;
-  if (added === sig) return <Link href="/quote" className="lc-add lc-added">Added ✓ View quote</Link>;
+  if (added === sig) return <Link href="/cart" className="lc-add lc-added">Added ✓ View cart</Link>;
   return <button type="button" className="lc-add" onClick={() => { for (const x of ok) addLine(x, products[x.slug], spec); setAdded(sig); }}>{label}</button>;
 }
 
@@ -144,7 +144,7 @@ export default function ClipSpacerCalculator({ products, initialJoint }: { produ
         </p>
         <div className="lc-table-wrap">
           <table className="lc-table cs-table">
-            <thead><tr><th>Product</th><th>Pieces</th><th>Buy</th><th aria-label="Add to quote" /></tr></thead>
+            <thead><tr><th>Product</th><th>Pieces</th><th>Buy</th><th aria-label="Add to cart" /></tr></thead>
             <tbody>
               {lines.map((x) => (
                 <tr key={x.slug}>
@@ -154,7 +154,7 @@ export default function ClipSpacerCalculator({ products, initialJoint }: { produ
                   </th>
                   <td>{x.need > 0 ? `${n0(x.need)} ${x.need === 1 ? x.word.replace(/s$/, "") : x.word}` : "-"}</td>
                   <td><strong style={{ fontFamily: "var(--font-archivo)", fontSize: 16 }}>{x.buy.length ? x.buy.map((b) => packText(b, x.slug === CLIP_SLUG)).join(" + ") : "-"}</strong></td>
-                  <td><AddButton lines={[x]} products={products} spec={spec} label="Add to quote" /></td>
+                  <td><AddButton lines={[x]} products={products} spec={spec} label="Add to cart" /></td>
                 </tr>
               ))}
             </tbody>
@@ -165,11 +165,11 @@ export default function ClipSpacerCalculator({ products, initialJoint }: { produ
             <p style={{ fontSize: 14.5, color: "#3a444a", margin: 0 }}>
               About <strong>${total.toFixed(2)}</strong> inc GST{clips ? ", not counting the pliers" : ""}.
             </p>
-            <AddButton lines={lines.filter((x) => !x.optional)} products={products} spec={spec} label="Add all to quote" />
+            <AddButton lines={lines.filter((x) => !x.optional)} products={products} spec={spec} label="Add all to cart" />
           </div>
         )}
         <p style={{ fontSize: 13, color: "#6b746f", margin: "12px 0 0", lineHeight: 1.55 }}>
-          We pick the cheapest mix of packs for you. Add to quote puts them on your quote list, where you can still change them before you send it.
+          We pick the cheapest mix of packs for you. Add to cart puts them in your cart, where you can still change them before you check out.
         </p>
       </div>
       {/* Phones: each line stacks (product, then pieces and packs, then the button) instead of a wide table. */}

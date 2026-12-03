@@ -17,7 +17,7 @@ export const LEGAL_BUSINESS = {
   state: "Queensland",
 };
 
-export const LEGAL_UPDATED = "19 October 2026";
+export const LEGAL_UPDATED = "3 December 2026";
 
 export type LegalBlock =
   | { type: "p"; text: string }

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useWishlist } from "../../../lib/wishlist";
 import { useQuoteCart } from "../../../lib/quoteCart";
 
-// Floating "Quote (N)" and "Saved (N)" pills, mounted site-wide. Each hidden until
+// Floating "Cart (N)" and "Saved (N)" pills, mounted site-wide. Each hidden until
 // something is in it, so they never clutter an empty page.
 export default function WishlistFab() {
   const items = useWishlist();
@@ -13,12 +13,12 @@ export default function WishlistFab() {
   return (
     <div style={{ position: "fixed", right: 18, bottom: "calc(18px + env(safe-area-inset-bottom))", zIndex: 200, display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 8 }}>
       {quote.length > 0 && (
-        <Link href="/quote" aria-label={`View your quote list (${quote.length} item${quote.length === 1 ? "" : "s"})`} style={{
+        <Link href="/cart" aria-label={`View your cart (${quote.length} item${quote.length === 1 ? "" : "s"})`} style={{
           display: "inline-flex", alignItems: "center", gap: 9, background: "var(--accent, #b85c3a)", color: "#fff6ee", textDecoration: "none", fontWeight: 800, fontSize: 14,
           padding: "12px 18px", borderRadius: 999, boxShadow: "0 14px 34px -14px rgba(16,28,30,.6)",
         }}>
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 4h6l1 2h3v14H5V6h3z" /><path d="M9 11h6M9 15h4" /></svg>
-          Quote ({quote.length})
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 7h12l-1.2 12.5a1.5 1.5 0 0 1-1.5 1.5H8.7a1.5 1.5 0 0 1-1.5-1.5z" /><path d="M9 7a3 3 0 0 1 6 0" /></svg>
+          Cart ({quote.length})
         </Link>
       )}
       {items.length > 0 && <Link

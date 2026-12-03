@@ -6,7 +6,7 @@ import { ADHESIVES, GROUTS, adhesiveCoverage, groutCoverage, suggestedNotch, uni
 import { addQuote } from "../../../lib/quoteCart";
 import Picker from "../../adhesive-and-grout-guide/Picker";
 
-/** What the quote list needs for a product, from the live feed (passed in by the page). */
+/** What the cart needs for a product, from the live feed (passed in by the page). */
 export type QuoteProduct = { rangeId: string; name: string; image: string | null; unit: string; price: number | null; colour: string | null; coverageM2: number | null };
 type Row = { slug: string; name: string; unit: string; per: number; units: number; note?: string; warn?: string };
 
@@ -36,7 +36,7 @@ function Results({ rows, unitWord, highlight, action }: { rows: Row[]; unitWord:
   return (
     <div className="lc-table-wrap">
       <table className="lc-table">
-        <thead><tr><th>Product</th><th>Pack</th><th>Covers per pack</th><th>{unitWord}</th>{action && <th aria-label="Add to quote" />}</tr></thead>
+        <thead><tr><th>Product</th><th>Pack</th><th>Covers per pack</th><th>{unitWord}</th>{action && <th aria-label="Add to cart" />}</tr></thead>
         <tbody>
           {rows.map((r) => (
             <tr key={r.slug} className={r.slug === highlight ? "lc-hl" : undefined}>
@@ -109,7 +109,7 @@ export function GroutCalculator() {
 function AddButton({ product, slug, units, unitWord, spec }: { product?: QuoteProduct; slug: string; units: number; unitWord: string; spec: string }) {
   const [added, setAdded] = useState<number | null>(null);
   if (!product || units <= 0) return null;
-  if (added === units) return <Link href="/quote" className="lc-add lc-added">Added ✓ View quote</Link>;
+  if (added === units) return <Link href="/cart" className="lc-add lc-added">Added ✓ View cart</Link>;
   return (
     <button type="button" className="lc-add" onClick={() => {
       addQuote({
@@ -163,7 +163,7 @@ export function AdhesiveCalculator({ products, preset }: { products?: Record<str
           <AddButton product={products[r.slug]} slug={r.slug} units={r.units} unitWord={word(r)} spec={`For ${A} m² with a ${notch} x ${notch} mm notch + ${waste}% waste (adhesive calculator)`} />
         ) : undefined} />
         <p style={{ fontSize: 13, color: "#6b746f", margin: "14px 0 0", lineHeight: 1.55 }}>
-          Add to quote puts that number of bags on your quote list, where you can still change it before you send it.
+          Add to cart puts that number of bags in your cart, where you can still change it before you check out.
         </p>
       </div>
     </div>
@@ -182,7 +182,7 @@ export function AdhesiveCalcWithPicker({ products }: { products: Record<string, 
         <p style={{ margin: "0 0 20px", color: "#cfe3e1", fontSize: 15 }}>Already know? Skip straight to the calculator below.</p>
         <Picker onResult={setPreset} hideQuantity />
       </section>
-      <h2 style={{ fontFamily: "var(--font-archivo)", fontWeight: 800, fontSize: 26, margin: "36px 0 14px" }}>2. How much, and add it to your quote</h2>
+      <h2 style={{ fontFamily: "var(--font-archivo)", fontWeight: 800, fontSize: 26, margin: "36px 0 14px" }}>2. How much, and add it to your cart</h2>
       <AdhesiveCalculator products={products} preset={preset} />
     </>
   );

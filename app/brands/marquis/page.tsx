@@ -231,9 +231,9 @@ export default async function MarquisBrandPage() {
             <h2 style={h2}>Ordering a Marquis vanity from us</h2>
             <ol style={{ ...body, paddingLeft: 20, margin: 0 }}>
               <li><strong>Build it online.</strong> Choose your range, size, top, basin, colour and handles, and check it in 3D.</li>
-              <li><strong>Add it to your quote list.</strong> We check every detail with you, so nothing is ordered until you are happy.</li>
+              <li><strong>Order online.</strong> Add it to your cart and pay securely at checkout. We check every detail of your build before it goes to Marquis.</li>
               <li><strong>Made for you.</strong> Marquis builds it to order, usually in 3 to 4 weeks, with freight to Baringa included.</li>
-              <li><strong>Collect or delivery.</strong> Pick it up from {SHOP.suburb} or we deliver across the Sunshine Coast for a quoted fee. Installation must be by a licensed tradesperson.</li>
+              <li><strong>Collect or delivery.</strong> Pick it up from {SHOP.suburb} or we deliver it to you, with the delivery price shown at checkout. Installation must be by a licensed tradesperson.</li>
             </ol>
           </div>
           <div>

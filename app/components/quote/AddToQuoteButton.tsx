@@ -4,9 +4,9 @@ import { useState } from "react";
 import Link from "next/link";
 import { addQuote, type QuoteItem } from "../../../lib/quoteCart";
 
-// "Add to quote" - puts the product (or the current build) on the quote list. The
-// quantity / m² / waste are set on the list itself (/quote), so this is one tap.
-export default function AddToQuoteButton({ item, label = "Add to quote" }: { item: Omit<QuoteItem, "id">; label?: string }) {
+// "Add to cart" - puts the product (or the current build) in the cart. The quantity /
+// m² / waste are set in the cart itself (/cart), so this is one tap.
+export default function AddToQuoteButton({ item, label = "Add to cart" }: { item: Omit<QuoteItem, "id">; label?: string }) {
   const [added, setAdded] = useState(false);
   return (
     <span style={{ display: "inline-flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
@@ -20,11 +20,11 @@ export default function AddToQuoteButton({ item, label = "Add to quote" }: { ite
         }}
       >
         <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M9 4h6l1 2h3v14H5V6h3z" /><path d="M9 11h6M9 15h4" />
+          <path d="M6 7h12l-1.2 12.5a1.5 1.5 0 0 1-1.5 1.5H8.7a1.5 1.5 0 0 1-1.5-1.5z" /><path d="M9 7a3 3 0 0 1 6 0" />
         </svg>
-        {added ? "Added to quote" : label}
+        {added ? "Added to cart" : label}
       </button>
-      {added && <Link href="/quote" style={{ fontWeight: 700, fontSize: 14, color: "var(--accent)" }}>View quote list →</Link>}
+      {added && <Link href="/cart" style={{ fontWeight: 700, fontSize: 14, color: "var(--accent)" }}>View cart →</Link>}
     </span>
   );
 }

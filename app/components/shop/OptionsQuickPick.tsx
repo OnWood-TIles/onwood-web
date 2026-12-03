@@ -112,14 +112,14 @@ export default function OptionsQuickPick({ range, query, description }: { range:
       {description}
       <div className="vb-ctas">
         {priced.ok && (
-          <AddToQuoteButton label="Add to quote" item={{
+          <AddToQuoteButton label="Add to cart" item={{
             kind: "options", href: url || `/product/${range.slug}`, name: range.name, image: range.heroImage ?? null, rangeId: range.id,
             unit: "Per Unit", boxQuantity: 1, coverageM2: null, unitPrice: onRequest ? null : priced.total, quantity: 1, options: sel, spec,
           }} />
         )}
         <SaveButton variant="inline" item={{ href: url || `/product/${range.slug}`, name: range.name }} />
       </div>
-      <p className="vb-fine">{supply ? (o.source?.edition ? `${o.source.edition} ` : "") : o.source?.supplier ? `Made to order by ${o.source.supplier}. ` : ""}We confirm stock, freight and timing with your quote.</p>
+      <p className="vb-fine">{supply ? (o.source?.edition ? `${o.source.edition} ` : "") : o.source?.supplier ? `Made to order by ${o.source.supplier}. ` : ""}We confirm stock and timing after you order.</p>
     </div>
   );
 }
