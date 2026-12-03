@@ -93,6 +93,8 @@ export type WebsiteRange = {
   /** Sold unit (m², LM, Per Unit…) and, for per-sheet goods, the m² one unit
    *  covers - drives "sold per sheet · ~11 per m²" copy on the product page. */
   unit?: string | null;
+  /** The product's size as entered in OnBase ("600 x 1200mm"): draws "Available sizes". */
+  size?: string | null;
   coverageM2?: number | null;
   heroImage?: string | null;
   images: string[];

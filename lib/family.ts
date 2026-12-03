@@ -35,3 +35,28 @@ export function groupFamilies(ranges: WebsiteRange[]): Map<string, WebsiteRange[
   }
   return m;
 }
+
+// "600 x 1200mm" -> [600, 1200] (smallest side first), in mm; null when there's no size.
+export function parseSize(size?: string | null): [number, number] | null {
+  const m = (size ?? "").match(/(\d+(?:\.\d+)?)\s*(?:mm|cm)?\s*[x×*]\s*(\d+(?:\.\d+)?)\s*(mm|cm)?/i);
+  if (!m) return null;
+  const k = m[3]?.toLowerCase() === "cm" ? 10 : 1;
+  const [a, b] = [Number(m[1]) * k, Number(m[2]) * k].sort((x, y) => x - y);
+  return a > 0 && b > 0 ? [a, b] : null;
+}
+
+// What tells a size apart, from its name: the words after the first, minus size tokens
+// ("Norcia 612 Matt" -> "Matt", "Norcia Subway" -> "Subway").
+export const sizeFinish = (name: string) => name.trim().split(/\s+/).slice(1).filter((w) => !/\d/.test(w)).join(" ");
+
+/** "Available sizes" on a tile/paver page: every published standalone product in the same family
+ *  (familySlug: first word of the name), largest first, the current one included so the list reads as
+ *  the whole range. [] when it has no other sizes. Same grouping as the showroom family label. */
+export function familySizes(current: WebsiteRange, all: WebsiteRange[]): WebsiteRange[] {
+  if (!current.department || !FIRST_WORD_DEPTS.has(current.department) || current.id.startsWith("rng_")) return [];
+  const key = familySlug(current);
+  const others = all.filter((r) => r.id !== current.id && r.department === current.department && !r.id.startsWith("rng_") && familySlug(r) === key);
+  if (!others.length) return [];
+  const area = (r: WebsiteRange) => { const s = parseSize(r.size); return s ? s[0] * s[1] : 0; };
+  return [current, ...others].sort((a, b) => area(b) - area(a) || a.name.localeCompare(b.name));
+}
