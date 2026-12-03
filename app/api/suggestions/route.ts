@@ -27,6 +27,7 @@ export type Suggestion = {
 };
 
 const RL: RateRule[] = [{ limit: 60, windowMs: 60_000 }];
+const TRIM_ALLOWANCE_MM = 2; // trim height = tile thickness + adhesive bed (Schluter: tile + setting material; usual 2 mm)
 const SHEETS = /mosaic|penny|fish ?scale|feather|hexagon|random|sheet|kit ?kat|muretti/i;
 const isM2 = (u?: string | null) => /^m2$|^m²$/i.test((u ?? "").trim());
 const spec = (r: WebsiteRange, label: string) => r.specs.find((s) => s.label.toLowerCase() === label.toLowerCase())?.value?.trim() ?? "";
@@ -119,7 +120,8 @@ export async function POST(request: Request) {
   }
 
   // ── trims must match the tile thickness: picked trims switch to the right height ("10mm L Angle" -> the
-  //    smallest "<n>mm L Angle" at least as tall as the tiles), or become a general "choose your height"
+  //    smallest "<n>mm L Angle" at least TRIM_ALLOWANCE_MM taller than the tiles, for the adhesive bed over the
+  //    trim leg: 10 mm tile -> 12 mm trim), or become a general "choose your height"
   //    card when the thickness isn't known (or the tiles differ) ──
   const thicknessOf = (r: WebsiteRange): number | null => {
     const t = spec(r, "Thickness").match(/(\d+(?:\.\d+)?)/);
@@ -136,7 +138,7 @@ export async function POST(request: Request) {
     if (!p || tileMm == null) return null;
     const profile = p[2].toLowerCase();
     return all.filter((x) => x.department === "trims").map((x) => ({ x, m: trimProfile(x.name) }))
-      .filter((c): c is { x: WebsiteRange; m: RegExpMatchArray } => !!c.m && c.m[2].toLowerCase() === profile && Number(c.m[1]) >= tileMm)
+      .filter((c): c is { x: WebsiteRange; m: RegExpMatchArray } => !!c.m && c.m[2].toLowerCase() === profile && Number(c.m[1]) >= tileMm + TRIM_ALLOWANCE_MM)
       .sort((a, b) => Number(a.m[1]) - Number(b.m[1]))[0]?.x ?? null;
   };
 
@@ -159,7 +161,7 @@ export async function POST(request: Request) {
         r = fit;
         const sw = r.swatches[0];
         out.push({
-          key: r.id, title: r.name, detail: `Matches your ${tileMm} mm tiles${r.swatches.length > 1 ? ` · ${r.swatches.length} finishes to choose from` : ""}`,
+          key: r.id, title: r.name, detail: `Fits your ${tileMm} mm tiles (+${TRIM_ALLOWANCE_MM} mm for adhesive)${r.swatches.length > 1 ? ` · ${r.swatches.length} finishes to choose from` : ""}`,
           reason: "", image: r.heroImage ?? sw?.image ?? null, priceInc: sw?.special?.price ?? sw?.price ?? r.price ?? null, add: null, href: `/product/${r.slug}`,
         });
         continue;
