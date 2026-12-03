@@ -59,7 +59,7 @@ export async function POST(request: Request) {
 
   // ── spacers / clips / wedges for the tiles in the cart ──
   const spacers = new Map<Joint, { need: number; tiles: string[]; pressed: boolean }>();
-  const clips = new Map<Joint, { need: number; tiles: string[] }>();
+  const clips = new Map<Joint, { need: number; tiles: string[]; rectified: boolean }>();
   for (const it of items) {
     const r = byId.get(it.rangeId);
     if (!r || r.department !== "tiles" || !isM2(r.swatches[0]?.unit ?? r.unit)) continue;
@@ -76,8 +76,8 @@ export async function POST(request: Request) {
     s.need += withSpare(tiles * spacersPerTile(w, l, false, useClips), 10); s.tiles.push(r.name); s.pressed ||= pressed;
     spacers.set(joint, s);
     if (useClips) {
-      const c = clips.get(joint) ?? { need: 0, tiles: [] };
-      c.need += withSpare(tiles * clipsPerTile(w, l), 10); c.tiles.push(r.name);
+      const c = clips.get(joint) ?? { need: 0, tiles: [], rectified: false };
+      c.need += withSpare(tiles * clipsPerTile(w, l), 10); c.tiles.push(r.name); c.rectified ||= rectified;
       clips.set(joint, c);
     }
   }
@@ -89,7 +89,7 @@ export async function POST(request: Request) {
     const bags = Math.max(1, Math.ceil(c.need / 500));
     out.push({
       key: `clips-${joint}`, title: `${r.name}, ${sw.colour}`, detail: `About ${plural(c.need, "clip")} · ${plural(bags, "bag")} of 500`,
-      reason: `${c.tiles.join(", ")}: large rectified tiles stay flat and even with levelling clips.`,
+      reason: `${c.tiles.join(", ")}: ${c.rectified ? "large rectified tiles" : "large tiles"} stay flat and even with levelling clips.`,
       image: r.heroImage ?? sw.image ?? null, priceInc: Math.round(bags * sw.price * 100) / 100,
       add: packItems(r, [{ pack: { label: sw.colour, size: 500, price: sw.price }, count: bags }], `About ${c.need} clips for your tiles`), href: `/product/${r.slug}`,
     });
@@ -128,7 +128,7 @@ export async function POST(request: Request) {
       const sw = r.swatches[0];
       const price = sw?.special?.price ?? r.special?.price ?? sw?.price ?? r.price ?? null;
       out.push({
-        key: r.id, title: r.name, detail: one ? "" : `${r.swatches.length} ${r.variationLabel?.toLowerCase() || "options"} to choose from`,
+        key: r.id, title: r.name, detail: one ? "" : `${r.swatches.length} options to choose from`,
         reason: "", image: r.heroImage ?? sw?.image ?? null, priceInc: price,
         add: one && price != null ? [{
           kind: "standard", href: `/product/${r.slug}`, name: r.name, colour: sw?.colour ?? null, image: r.heroImage ?? sw?.image ?? null, rangeId: r.id,
