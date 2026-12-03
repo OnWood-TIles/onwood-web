@@ -95,9 +95,11 @@ export type WebsiteRange = {
   unit?: string | null;
   /** The product's size as entered in OnBase ("600 x 1200mm"): draws "Available sizes & finishes". */
   size?: string | null;
+  /** "french" = a French pattern set (several sizes laid together, no one size): drawn as the pattern. */
+  pattern?: "french";
   /** Single tile reads: the family's sizes kept off the website (size + finish only), listed unlinked
    *  as "contact us for pricing". */
-  offlineSizes?: { size: string | null; finish: string }[];
+  offlineSizes?: { size: string | null; finish: string; pattern?: "french" }[];
   coverageM2?: number | null;
   heroImage?: string | null;
   images: string[];

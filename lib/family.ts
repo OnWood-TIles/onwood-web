@@ -45,12 +45,25 @@ export function parseSize(size?: string | null): [number, number] | null {
   return a > 0 && b > 0 ? [a, b] : null;
 }
 
+// A French pattern set (several sizes laid together, no one size): OnBase flags it (range.pattern);
+// the name / size is the fallback ("Tuscania French Matt", "French Pattern").
+export const isFrenchPattern = (...texts: (string | null | undefined)[]) => /\bfrench\b|\bversailles\b/i.test(texts.filter(Boolean).join(" "));
+
 // What tells a size apart, from its name: the words after the first, minus size tokens
 // ("Norcia 612 Matt" -> "Matt", "Norcia Subway" -> "Subway"); a repeated word ("Gloss Gloss") once.
-export const sizeFinish = (name: string) =>
+// A French pattern set drops the pattern words too, as the card says "French pattern" above it.
+export const sizeFinish = (name: string, french = false) =>
   name.trim().split(/\s+/).slice(1).filter((w) => !/\d/.test(w))
+    .filter((w) => !french || !/^(french|pattern|lay|versailles)$/i.test(w))
     .filter((w, i, a) => i === 0 || w.toLowerCase() !== a[i - 1].toLowerCase())
     .join(" ");
+
+// The French pattern drawing: the classic set (1x1, 1x2, 2x2 and 2x3 pieces) as a 6 x 6 swatch,
+// [x, y, w, h] in pieces of one unit - the same swatch as OnBase's showroom family label.
+export const FRENCH_PATTERN: [number, number, number, number][] = [
+  [0, 0, 1, 3], [1, 0, 2, 1], [3, 0, 1, 1], [4, 0, 2, 2], [1, 1, 1, 2], [2, 1, 2, 3], [4, 2, 1, 2],
+  [5, 2, 1, 3], [0, 3, 2, 2], [2, 4, 1, 1], [3, 4, 2, 2], [0, 5, 1, 1], [1, 5, 2, 1], [5, 5, 1, 1],
+];
 
 /** One card in "Available sizes & finishes". href null = this tile, or a size kept off the website
  *  (shown without a link, "contact us for pricing"). price null = contact us. */
@@ -65,6 +78,7 @@ export type SizeItem = {
   unit?: string | null;
   gst?: string; // trade: "ex GST" / "inc GST" after the price
   offline?: boolean;
+  pattern?: "french"; // a French pattern set: drawn as the pattern, "French pattern" in place of a size
 };
 
 /** "Available sizes & finishes" on a tile/paver page: every standalone product in the same family
@@ -80,18 +94,23 @@ export function buildSizeItems(
   if (!current.department || !FIRST_WORD_DEPTS.has(current.department) || current.id.startsWith("rng_")) return [];
   const key = familySlug(current);
   const live = [current, ...all.filter((r) => r.id !== current.id && r.department === current.department && !r.id.startsWith("rng_") && familySlug(r) === key)];
-  const items: SizeItem[] = live.map((r) => ({
-    key: r.id, current: r.id === current.id, href: r.id === current.id ? null : opts.link(r), title: r.name,
-    size: r.size ?? null, finish: sizeFinish(r.name), ...opts.price(r),
-  }));
-  const same = (a: { size: string | null; finish: string }, b: { size: string | null; finish: string }) =>
-    `${parseSize(a.size)?.join("x") ?? a.size}|${a.finish}`.toLowerCase() === `${parseSize(b.size)?.join("x") ?? b.size}|${b.finish}`.toLowerCase();
+  const items: SizeItem[] = live.map((r) => {
+    const french = r.pattern === "french" || isFrenchPattern(r.name, r.size);
+    return {
+      key: r.id, current: r.id === current.id, href: r.id === current.id ? null : opts.link(r), title: r.name,
+      size: r.size ?? null, finish: sizeFinish(r.name, french), ...opts.price(r), ...(french ? { pattern: "french" as const } : {}),
+    };
+  });
+  type Sized = { size: string | null; finish: string; pattern?: "french" };
+  const fmt = (a: Sized) => a.pattern ?? parseSize(a.size)?.join("x") ?? a.size;
+  const same = (a: Sized, b: Sized) => `${fmt(a)}|${a.finish}`.toLowerCase() === `${fmt(b)}|${b.finish}`.toLowerCase();
   const word = current.name.trim().split(/\s+/)[0] || "";
   for (const [i, o] of (current.offlineSizes ?? []).entries()) {
     if (items.some((it) => same(it, o))) continue; // already listed (online)
-    items.push({ key: `offline-${i}`, current: false, href: null, title: `${word} ${o.finish}`.trim(), size: o.size, finish: o.finish, price: null, offline: true });
+    const title = `${word} ${o.pattern ? "French pattern " : ""}${o.finish}`.trim();
+    items.push({ key: `offline-${i}`, current: false, href: null, title, size: o.size, finish: o.finish, price: null, offline: true, ...(o.pattern ? { pattern: o.pattern } : {}) });
   }
   if (items.length < 2) return [];
-  const area = (it: SizeItem) => { const s = parseSize(it.size); return s ? s[0] * s[1] : 0; };
+  const area = (it: SizeItem) => { const s = it.pattern ? null : parseSize(it.size); return s ? s[0] * s[1] : 0; }; // French pattern sets last
   return items.sort((a, b) => area(b) - area(a) || Number(!!a.offline) - Number(!!b.offline) || a.title.localeCompare(b.title));
 }

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { parseSize, type SizeItem } from "../../../lib/family";
+import { FRENCH_PATTERN, parseSize, type SizeItem } from "../../../lib/family";
 import { priceUnitSuffix } from "./shared";
 
 // "Available sizes & finishes" under the colour picker (lib/family.ts buildSizeItems): every size of
@@ -11,7 +11,7 @@ import { priceUnitSuffix } from "./shared";
 export default function AvailableSizes({ items, marginTop, className }: { items: SizeItem[]; marginTop: number; className: string }) {
   if (items.length < 2) return null;
   const BOX = 44; // px: the largest side across the family
-  const longest = Math.max(1, ...items.map((it) => parseSize(it.size)?.[1] ?? 0));
+  const longest = Math.max(1, ...items.map((it) => (it.pattern ? 0 : parseSize(it.size)?.[1] ?? 0)));
 
   return (
     <div style={{ marginTop }} className={className}>
@@ -20,8 +20,10 @@ export default function AvailableSizes({ items, marginTop, className }: { items:
       </p>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
         {items.map((it) => {
-          const s = parseSize(it.size);
+          const s = it.pattern ? null : parseSize(it.size);
           const k = BOX / longest;
+          const line = it.current ? "var(--accent)" : "#9aa5ad";
+          const fill = it.current ? "color-mix(in srgb, var(--accent) 18%, #fff)" : "#f1f3f5";
           const card: CSSProperties = {
             width: 92, padding: "8px 6px", borderRadius: 12, background: it.offline ? "#fafaf8" : "#fff", boxSizing: "border-box",
             border: it.current ? "2px solid var(--accent)" : it.offline ? "1px dashed #c9ced3" : "1px solid var(--line)",
@@ -30,16 +32,26 @@ export default function AvailableSizes({ items, marginTop, className }: { items:
           const body = (
             <>
               <span style={{ height: BOX, display: "flex", alignItems: "flex-end" }} aria-hidden>
-                {/* the tile's shape to scale */}
-                <span style={{
-                  display: "block",
-                  width: s ? Math.max(3, s[0] * k) : BOX * 0.6, height: s ? Math.max(3, s[1] * k) : BOX * 0.6,
-                  border: `1.5px solid ${it.current ? "var(--accent)" : "#9aa5ad"}`, borderRadius: 2,
-                  background: it.current ? "color-mix(in srgb, var(--accent) 18%, #fff)" : "#f1f3f5",
-                }} />
+                {it.pattern ? (
+                  // a French pattern set has no one size: draw the pattern (a square swatch, the full height)
+                  <svg width={BOX} height={BOX} viewBox="0 0 6 6" style={{ display: "block", borderRadius: 2 }}>
+                    <rect x={0} y={0} width={6} height={6} style={{ fill }} />
+                    {FRENCH_PATTERN.map(([x, y, w, h], i) => (
+                      <rect key={i} x={x} y={y} width={w} height={h} fill="none" style={{ stroke: line }} strokeWidth={6 / BOX} />
+                    ))}
+                    <rect x={0} y={0} width={6} height={6} fill="none" style={{ stroke: line }} strokeWidth={(3 * 6) / BOX} />
+                  </svg>
+                ) : (
+                  // the tile's shape to scale
+                  <span style={{
+                    display: "block",
+                    width: s ? Math.max(3, s[0] * k) : BOX * 0.6, height: s ? Math.max(3, s[1] * k) : BOX * 0.6,
+                    border: `1.5px solid ${line}`, borderRadius: 2, background: fill,
+                  }} />
+                )}
               </span>
-              <span style={{ fontSize: 12.5, fontWeight: 700, color: "#25303a", whiteSpace: "nowrap" }}>{s ? `${s[0]}×${s[1]}` : it.finish || it.title}</span>
-              {s && it.finish && <span style={{ fontSize: 11, color: "#5a6067", maxWidth: 80, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{it.finish}</span>}
+              <span style={{ fontSize: it.pattern ? 11.5 : 12.5, fontWeight: 700, color: "#25303a", whiteSpace: "nowrap" }}>{s ? `${s[0]}×${s[1]}` : it.pattern ? "French pattern" : it.finish || it.title}</span>
+              {(s || it.pattern) && it.finish && <span style={{ fontSize: 11, color: "#5a6067", maxWidth: 80, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{it.finish}</span>}
               {it.price != null ? (
                 <span style={{ fontSize: 12, fontWeight: 800, color: it.current ? "var(--accent)" : "#25303a", whiteSpace: "nowrap" }}>
                   ${it.price.toFixed(2)}<span style={{ fontSize: 10.5, fontWeight: 600, color: "#5a6067" }}>{priceUnitSuffix(it.unit)}{it.gst ? ` ${it.gst}` : ""}</span>
