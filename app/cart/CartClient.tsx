@@ -148,14 +148,14 @@ export default function CartClient({ pickupAddress }: { pickupAddress: string })
             ? <>Big job, or rather talk it through first? <button type="button" onClick={() => setShowQuote(true)} style={{ background: "none", border: "none", padding: 0, color: "var(--accent)", fontWeight: 800, cursor: "pointer", fontFamily: "inherit", fontSize: "inherit" }}>Send this cart as a quote request</button> instead.</>
             : null}
         </div>
-        {showQuote && <QuoteRequestForm items={items} boxed={boxed} pickupAddress={pickupAddress} freightNote={del ? `Website delivery estimate: ${del.label} ${fmt(del.priceInc)} incl. GST to ${postcode} (${delivery === "home" ? "home" : delivery === "business" ? "business with forklift" : "site / no forklift"}).` : ""} />}
+        {showQuote && <QuoteRequestForm items={items} boxed={boxed} pickupAddress={pickupAddress} delivery={delivery} />}
       </div>
     </section>
   );
 }
 
 /** The old "Send me a quote": the cart goes to OnBase as a draft job sheet for the team to check and quote. */
-function QuoteRequestForm({ items, boxed, pickupAddress, freightNote }: { items: QuoteItem[]; boxed: (i: QuoteItem) => number; pickupAddress: string; freightNote: string }) {
+function QuoteRequestForm({ items, boxed, pickupAddress, delivery }: { items: QuoteItem[]; boxed: (i: QuoteItem) => number; pickupAddress: string; delivery: DeliveryType }) {
   const [f, setF] = useState({ name: "", email: "", phone: "", street: "", suburb: "", state: "QLD", postcode: "", neededBy: "", notes: "", company: "" });
   const [pickup, setPickup] = useState(false);
   const [consent, setConsent] = useState(false);
@@ -178,7 +178,7 @@ function QuoteRequestForm({ items, boxed, pickupAddress, freightNote }: { items:
         body: JSON.stringify({
           name: f.name, email: f.email, phone: f.phone, company: f.company, pickup,
           address: pickup ? null : { street: f.street, suburb: f.suburb, state: f.state, postcode: f.postcode },
-          neededBy: f.neededBy, notes: [f.notes.trim(), pickup ? "" : freightNote].filter(Boolean).join("\n\n"), marketingConsent: consent, consentText: MARKETING_CONSENT_TEXT,
+          delivery, neededBy: f.neededBy, notes: f.notes.trim(), marketingConsent: consent, consentText: MARKETING_CONSENT_TEXT,
           items: items.map((i) => ({ rangeId: i.rangeId, colour: i.colour, quantity: boxed(i), areaM2: i.areaM2, wastePct: i.areaM2 ? i.wastePct : null, options: i.options, name: i.name, unit: i.unit, unitPrice: i.unitPrice, spec: i.spec })),
         }),
       });

@@ -39,7 +39,7 @@ export async function POST(request: Request) {
     const res = await fetch(`${ONBASE_API_URL}/api/v1/website/quote-requests`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${ONBASE_API_KEY}` },
-      body: JSON.stringify({ name, email, phone, pickup, address, neededBy, notes, items: items.map((i) => ({ rangeId: i.rangeId, colour: i.colour, quantity: i.quantity, areaM2: i.areaM2, wastePct: i.wastePct, options: i.options })) }),
+      body: JSON.stringify({ name, email, phone, pickup, address, delivery: pickup ? null : b.delivery, neededBy, notes, items: items.map((i) => ({ rangeId: i.rangeId, colour: i.colour, quantity: i.quantity, areaM2: i.areaM2, wastePct: i.wastePct, options: i.options })) }),
     });
     const j = (await res.json().catch(() => null)) as { ok?: boolean; error?: string; reference?: string; jobSheetId?: string; existingCustomer?: boolean } | null;
     if (!res.ok || !j?.ok) return NextResponse.json({ ok: false, error: (res.status === 400 && j?.error) || "We could not send that just now. Please call us or email sales@onwoodtiles.com.au." }, { status: res.status === 400 ? 400 : 502 });
