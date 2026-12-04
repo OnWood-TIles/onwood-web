@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useQuoteCart, updateQuote, removeQuote, clearQuote, replaceQuote, type QuoteItem } from "../../lib/quoteCart";
 import { adoptCartSession } from "../../lib/cartTracking";
+import { trackConversion } from "../../lib/ads";
 import { coveragePerUnit, hasBoxes, roundUpToBox, stepQty, unitLabel, unitsForArea, boxesFor } from "../../lib/boxQty";
 import MarketingConsent, { MARKETING_CONSENT_TEXT } from "../components/marketing/MarketingConsent";
 import DeliveryEstimate, { bestDelivery, type DeliveryType, type FreightResult } from "../components/shop/DeliveryEstimate";
@@ -222,6 +223,7 @@ function QuoteRequestForm({ items, boxed, pickupAddress, delivery }: { items: Qu
       const j = await res.json().catch(() => null);
       if (!res.ok || !j?.ok) throw new Error(j?.error || "send");
       clearQuote();
+      trackConversion("quote");
       setDone(j.reference ?? "");
     } catch (e2) {
       setErr(e2 instanceof Error && e2.message !== "send" ? e2.message : "Something went wrong. Please try again, or call the showroom.");

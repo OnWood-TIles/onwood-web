@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import MarketingConsent, { MARKETING_CONSENT_TEXT } from "../../components/marketing/MarketingConsent";
+import { trackConversion } from "../../../lib/ads";
 
 const field: React.CSSProperties = { width: "100%", padding: "12px 14px", borderRadius: 11, border: "1px solid var(--line)", background: "#fff", fontSize: 15, fontWeight: 600, color: "var(--ink)", fontFamily: "inherit" };
 const label: React.CSSProperties = { display: "block", fontSize: 12, fontWeight: 800, letterSpacing: ".06em", textTransform: "uppercase", color: "var(--muted)", margin: "0 0 7px" };
@@ -40,6 +41,7 @@ export default function TradeApplyForm() {
         body: JSON.stringify({ name, businessName, abn, email, phone, tradeType, qbcc, monthlySpend, message, company, marketingConsent: consent, consentText: MARKETING_CONSENT_TEXT }),
       });
       if (!res.ok) throw new Error();
+      trackConversion("trade");
       setSent(true);
     } catch { setErr("Something went wrong. Please try again, or email sales@onwoodtiles.com.au."); }
     finally { setSending(false); }

@@ -8,6 +8,7 @@ import WishlistFab from "./components/wishlist/WishlistFab";
 import ShowroomBanner from "./components/marketing/ShowroomBanner";
 import PresenceBeacon from "./components/PresenceBeacon";
 import { Analytics } from "@vercel/analytics/next";
+import GoogleAds from "./components/GoogleAds";
 import { getNav, getShopMenu } from "../lib/onbase/client";
 import { laticreteLinkOk } from "../lib/flags";
 import { GOOGLE_PROFILE_URL } from "../lib/content";
@@ -167,6 +168,8 @@ export default async function RootLayout({
         </ThemeProvider>
         {/* Cookieless traffic analytics (no consent banner required). */}
         <Analytics />
+        {/* Google Ads tag + conversions: only once NEXT_PUBLIC_GOOGLE_ADS_ID is set (lib/ads.ts). */}
+        <GoogleAds />
         {/* Live-visitor heartbeat for the /admin dashboard (no cookies, no PII). */}
         <PresenceBeacon />
       </body>

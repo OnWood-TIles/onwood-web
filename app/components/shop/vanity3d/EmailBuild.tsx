@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import type { WebsiteRange } from "../../../../lib/onbase/client";
 import type { OptionSelection } from "../../../../lib/options";
 import MarketingConsent, { MARKETING_CONSENT_TEXT } from "../../marketing/MarketingConsent";
+import { trackConversion } from "../../../../lib/ads";
 
 export type Shot = { label: string; data: string };
 
@@ -50,6 +51,7 @@ export default function EmailBuild({ range, options, buildUrl, complete, missing
       const j = (await res.json().catch(() => null)) as { ok?: boolean; error?: string; email?: string } | null;
       if (j?.email) setSentTo(j.email);
       if (!res.ok || !j?.ok) { setState("form"); return setError(j?.error || "We could not send that just now. Please try again, or call us."); }
+      if (!trade) trackConversion("enquiry");
       setState("sent");
     } catch { setState("form"); setError("We could not send that just now. Please check your connection and try again."); }
   };

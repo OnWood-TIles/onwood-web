@@ -17,12 +17,13 @@ export const LEGAL_BUSINESS = {
   state: "Queensland",
 };
 
-export const LEGAL_UPDATED = "3 December 2026";
+export const LEGAL_UPDATED = "5 December 2026";
 
 export type LegalBlock =
   | { type: "p"; text: string }
   | { type: "sub"; text: string }
-  | { type: "list"; items: string[] };
+  | { type: "list"; items: string[] }
+  | { type: "adsOptOut" }; // the "turn advertising cookies off" control (Privacy Policy)
 
 export type LegalSection = { id: string; heading: string; blocks: LegalBlock[] };
 

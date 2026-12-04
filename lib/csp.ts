@@ -11,15 +11,18 @@ const REPORT_URL = "https://hq.onwoodtiles.com.au/api/csp-report?site=onwood";
 const directives: Record<string, string[]> = {
   "default-src": ["'self'"],
   // 'unsafe-inline': Next's bootstrap, the theme no-flash script and JSON-LD are inline.
-  "script-src": ["'self'", "'unsafe-inline'", "https://va.vercel-scripts.com"],
+  "script-src": ["'self'", "'unsafe-inline'", "https://va.vercel-scripts.com",
+    // Google Ads tag (lib/ads.ts).
+    "https://www.googletagmanager.com", "https://www.googleadservices.com", "https://googleads.g.doubleclick.net", "https://www.google.com"],
   "style-src": ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
   "font-src": ["'self'", "data:", "https://fonts.gstatic.com"],
   // Product photos come from OnBase, Blob storage and supplier hosts, so any https image is allowed.
   "img-src": ["'self'", "data:", "blob:", "https:"],
   "media-src": ["'self'", "data:", "blob:", "https:"],
-  "connect-src": ["'self'", "https://vitals.vercel-insights.com"],
-  // Showroom map on /contact and /book.
-  "frame-src": ["'self'", "https://maps.google.com", "https://www.google.com"],
+  "connect-src": ["'self'", "https://vitals.vercel-insights.com",
+    "https://www.googletagmanager.com", "https://www.google.com", "https://www.google.com.au", "https://googleads.g.doubleclick.net", "https://www.googleadservices.com", "https://pagead2.googlesyndication.com"],
+  // Showroom map on /contact and /book; Google Ads tag frames.
+  "frame-src": ["'self'", "https://maps.google.com", "https://www.google.com", "https://www.googletagmanager.com", "https://td.doubleclick.net", "https://bid.g.doubleclick.net"],
   "worker-src": ["'self'", "blob:"],
   "object-src": ["'none'"],
   "base-uri": ["'self'"],

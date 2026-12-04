@@ -10,5 +10,5 @@ export const metadata: Metadata = {
 };
 
 export default function PrivacyPolicyPage() {
-  return <LegalPage doc={PRIVACY_POLICY} updated="30 November 2026" />;
+  return <LegalPage doc={PRIVACY_POLICY} updated="5 December 2026" />;
 }

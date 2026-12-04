@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import MarketingConsent, { MARKETING_CONSENT_TEXT } from "./MarketingConsent";
+import { trackConversion } from "../../../lib/ads";
 
 // Generic "send us a message" form. POSTs {name,email,phone,message} to the
 // existing /api/enquiry endpoint (emails the shop inbox + adds to OnConnect).
@@ -68,6 +69,7 @@ export default function ContactForm({ defaultMessage }: { defaultMessage?: strin
       const json = await res.json();
       if (res.ok && json.ok) {
         setSentEmail(email);
+        trackConversion("enquiry");
         setDone(true);
       } else {
         setError(

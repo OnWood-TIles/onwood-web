@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { Business, DayHours } from "../../../lib/onbase/client";
 import { showroomAddress, BARINGA_DIRECTIONS, SHOWROOM_MAP_EMBED } from "../../../lib/content";
 import MarketingConsent, { MARKETING_CONSENT_TEXT } from "../marketing/MarketingConsent";
+import { trackConversion } from "../../../lib/ads";
 
 // Book-a-Visit flow (adapted from the Claude Design, on the OnWood theme):
 // 01 purpose -> 02 pick a day (calendar, availability from open hours) + time
@@ -139,6 +140,7 @@ export default function BookAVisit({ business }: { business: Business | null }) 
         }),
       });
       if (!res.ok) throw new Error();
+      trackConversion("book");
       setBooked(true);
     } catch {
       setError("Something went wrong - please call us or try again.");

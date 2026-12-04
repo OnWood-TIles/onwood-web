@@ -3,6 +3,7 @@ import MarketingNav from "./MarketingNav";
 import MarketingFooter from "./MarketingFooter";
 import Reveal from "../ui/Reveal";
 import { LEGAL_BUSINESS, type LegalDoc, type LegalBlock } from "../../../lib/legal";
+import AdsOptOut from "./AdsOptOut";
 
 // Shared renderer for the Terms of Service + Terms of Website Use pages. Clean,
 // readable legal layout: hero, sticky table of contents (desktop), numbered
@@ -16,6 +17,7 @@ const paragraph: React.CSSProperties = {
 };
 
 function Block({ block }: { block: LegalBlock }) {
+  if (block.type === "adsOptOut") return <AdsOptOut />;
   if (block.type === "sub") {
     return <h3 style={{ fontFamily: "var(--font-archivo)", fontWeight: 800, fontSize: 17, letterSpacing: "-.01em", margin: "20px 0 8px", color: "var(--ink)" }}>{block.text}</h3>;
   }

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { clearQuote } from "../../../lib/quoteCart";
 import { clearDraftOrder } from "../../../lib/checkoutDraft";
 import { newCartSession, trackCart } from "../../../lib/cartTracking";
+import { trackConversion } from "../../../lib/ads";
 
 // Back from Stripe: ask until the order is PAID (OnBase finalises it if the webhook is late), then thank
 // the customer, show their order number and what happens next, and empty the cart.
@@ -27,7 +28,7 @@ export default function SuccessClient({ sessionId }: { sessionId: string }) {
         const j = r.ok ? ((await r.json()) as Status) : null;
         if (j && !stop) {
           setS(j);
-          if (j.status === "PAID") { trackCart("PAID", { orderRef: j.reference }); newCartSession(); clearQuote(); clearDraftOrder(); return; }
+          if (j.status === "PAID") { trackCart("PAID", { orderRef: j.reference }); trackConversion("purchase", { value: j.totalInc, transactionId: j.reference }); newCartSession(); clearQuote(); clearDraftOrder(); return; }
         }
       } catch { /* try again */ }
       if (stop) return;

@@ -13,6 +13,7 @@ import { PaintChipFace } from "./PaintChip";
 import { CarpetSwatchFace, BrandBadge } from "./CarpetSwatch";
 import { FloorSwatchFace } from "./FloorSwatch";
 import MarketingConsent, { MARKETING_CONSENT_TEXT } from "./MarketingConsent";
+import { trackConversion } from "../../../lib/ads";
 import { FilterBar } from "../shop/FilterBar";
 import { DULUX_COLOURS } from "../../../lib/dulux";
 import { type MetalFinish } from "../../../lib/metals";
@@ -917,6 +918,7 @@ export default function VisionBoard({
       const data = await res.json();
       if (!res.ok || !data.ok)
         throw new Error(data.error || "Something went wrong.");
+      trackConversion("enquiry");
       setShareDone(true);
     } catch (e) {
       setShareError(e instanceof Error ? e.message : "Something went wrong.");
