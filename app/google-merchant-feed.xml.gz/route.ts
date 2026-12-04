@@ -1,7 +1,7 @@
-import { createHash } from "node:crypto";
 import { gzipSync } from "node:zlib";
 import { getMerchantShipping, getTaxonomy, listRanges, type Swatch, type WebsiteRange } from "../../lib/onbase/client";
 import { checkoutPrice, soldUnitQty, swatchPrices } from "../../lib/merchant";
+import { itemId } from "../../lib/merchantIds";
 
 // Google Merchant Center product feed (free listings on the Shopping tab, Search, Images and Maps, and
 // Shopping ads later). Add this URL in Merchant Center as a scheduled-fetch product source. It's gzipped
@@ -26,14 +26,7 @@ const esc = (s: string) =>
 const tag = (name: string, value: string | number | null | undefined) =>
   value == null || value === "" ? "" : `<g:${name}>${esc(String(value))}</g:${name}>`;
 const money = (n: number) => `${n.toFixed(2)} AUD`;
-const slugify = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const spec = (r: WebsiteRange, label: string) => r.specs.find((x) => x.label.toLowerCase() === label.toLowerCase())?.value?.trim() || null;
-
-/** Stable Merchant Center id (max 50 chars): slug, plus the colour for multi-colour products. */
-function itemId(r: WebsiteRange, s: Swatch, multi: boolean): string {
-  const id = multi ? `${r.slug}--${slugify(s.colour)}` : r.slug;
-  return id.length <= 50 ? id : `${id.slice(0, 41)}-${createHash("sha1").update(id).digest("hex").slice(0, 8)}`;
-}
 
 // Google product taxonomy ids (https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt)
 function googleCategory(r: WebsiteRange): number {
