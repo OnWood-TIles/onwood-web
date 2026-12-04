@@ -434,7 +434,7 @@ export default function ProductView({
             ) : null;
           })()}
           {((special && special.price != null) || price != null) && (
-            <p style={{ margin: "6px 0 0", fontSize: 12, color: "#9a9488" }}>Price includes GST. Supply only; delivery is worked out at checkout.</p>
+            <p style={{ margin: "6px 0 0", fontSize: 12, color: "#9a9488" }}>Price includes GST. Supply only. Free pickup from our Baringa showroom (usually ready in 1 to 5 business days), or delivery worked out at checkout.</p>
           )}
 
           {/* Adhesive: m² one bag/pail covers (drives the bag estimate in the cart). */}

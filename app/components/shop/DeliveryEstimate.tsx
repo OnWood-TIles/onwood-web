@@ -21,10 +21,10 @@ const lbl: React.CSSProperties = { fontSize: 12.5, fontWeight: 800, letterSpacin
 const fld: React.CSSProperties = { width: "100%", padding: "11px 14px", borderRadius: 10, border: "1px solid var(--line)", background: "#fff", fontSize: 15, fontWeight: 600, color: "var(--ink)", fontFamily: "inherit", boxSizing: "border-box" };
 const money = (n: number) => `$${n.toLocaleString("en-AU", { maximumFractionDigits: 0 })}`;
 
-/** The delivery option a customer would pay for (cheapest carrier, or local delivery when offered). */
+/** The delivery option a customer would pay for: OnBase marks the cheapest of local delivery and the carriers. */
 export function bestDelivery(r: FreightResult | null): Option | null {
   if (!r) return null;
-  return r.options.find((o) => o.id === "local") ?? r.options.find((o) => o.best) ?? null;
+  return r.options.find((o) => o.best) ?? null;
 }
 
 export default function DeliveryEstimate({ items, postcode, onPostcode, delivery, onDelivery, onResult, pickup = false }: {
