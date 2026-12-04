@@ -334,7 +334,7 @@ export const TERMS_OF_SALE: LegalDoc = {
         { type: "p", text: "OnWood Tiles" },
         { type: "p", text: "Baringa QLD 4551" },
         { type: "p", text: "sales@onwoodtiles.com.au" },
-        { type: "p", text: "0447 766 553" },
+        { type: "p", text: "07 5375 5853" },
         { type: "p", text: "ABN 41 522 687 021" },
       ],
     },

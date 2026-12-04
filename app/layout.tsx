@@ -81,7 +81,7 @@ const jsonLd = {
     "Sunshine Coast tile shop in Baringa: floor, wall and outdoor tiles, stone cladding, and Marquis vanities, basins and mirrors. Prices online and local delivery.",
   url: "https://onwoodtiles.com.au",
   email: "sales@onwoodtiles.com.au",
-  telephone: "+61 447 766 553",
+  telephone: "+61 7 5375 5853",
   image: "https://onwoodtiles.com.au/onwood-logo-white.png",
   address: {
     "@type": "PostalAddress",

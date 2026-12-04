@@ -72,12 +72,12 @@ export default function ContactForm({ defaultMessage }: { defaultMessage?: strin
       } else {
         setError(
           json.error ||
-            "Sorry - that didn't send. Please call us on 0447 766 553 or email sales@onwoodtiles.com.au and we'll help straight away.",
+            "Sorry - that didn't send. Please call us on 07 5375 5853 or email sales@onwoodtiles.com.au and we'll help straight away.",
         );
       }
     } catch {
       setError(
-        "We couldn't reach the server just now. Please call us on 0447 766 553 or email sales@onwoodtiles.com.au - we don't want to miss you.",
+        "We couldn't reach the server just now. Please call us on 07 5375 5853 or email sales@onwoodtiles.com.au - we don't want to miss you.",
       );
     } finally {
       setBusy(false);
@@ -95,7 +95,7 @@ export default function ContactForm({ defaultMessage }: { defaultMessage?: strin
           Thanks for reaching out. We&rsquo;ll reply to{" "}
           <strong style={{ color: "var(--ink)", fontWeight: 700, wordBreak: "break-all" }}>{sentEmail}</strong>{" "}
           shortly. If that address looks wrong, call us on{" "}
-          <a href="tel:+61447766553" style={{ color: "var(--accent)", fontWeight: 700, textDecoration: "none", whiteSpace: "nowrap" }}>0447 766 553</a>.
+          <a href="tel:+61753755853" style={{ color: "var(--accent)", fontWeight: 700, textDecoration: "none", whiteSpace: "nowrap" }}>07 5375 5853</a>.
         </p>
       </div>
     );
