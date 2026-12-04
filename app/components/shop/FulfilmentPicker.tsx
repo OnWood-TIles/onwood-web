@@ -29,7 +29,7 @@ const truck = <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke
 export default function FulfilmentPicker({ value, onChange, pickupAddress, deliveryBadge }: { value: Fulfilment; onChange: (f: Fulfilment) => void; pickupAddress: string; deliveryBadge?: string }) {
   return (
     <div role="radiogroup" aria-label="Pickup or delivery" style={{ display: "grid", gap: 10, gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))" }}>
-      <Option on={value === "PICKUP"} onPick={() => onChange("PICKUP")} icon={store} title="Pick up from Baringa" sub={`${pickupAddress}. We'll let you know when it's ready.`} badge="FREE" badgeFree />
+      <Option on={value === "PICKUP"} onPick={() => onChange("PICKUP")} icon={store} title="Pick up from Baringa" sub={`${pickupAddress}. Usually ready in 1 to 5 business days; we'll let you know when it's ready.`} badge="FREE" badgeFree />
       <Option on={value === "DELIVERY"} onPick={() => onChange("DELIVERY")} icon={truck} title="Deliver to me" sub="Australia-wide, priced from your postcode." badge={deliveryBadge ?? ""} />
     </div>
   );
