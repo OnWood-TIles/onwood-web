@@ -1,7 +1,8 @@
-// Google Ads tag + conversion tracking (added 2026-12-05). Nothing loads until NEXT_PUBLIC_GOOGLE_ADS_ID
-// is set in Vercel (the "AW-..." id from Google Ads > Goals > Conversions > Google tag).
+// Google Ads tag + conversion tracking (added 2026-12-05). OnWood's Google Ads account and labels are below
+// (they are public: they show in the page source anyway); NEXT_PUBLIC_GOOGLE_ADS_ID /
+// NEXT_PUBLIC_GOOGLE_ADS_CONVERSIONS in Vercel override them.
 //
-// NEXT_PUBLIC_GOOGLE_ADS_CONVERSIONS holds one conversion label per action, e.g.
+// Labels come from each conversion action's event snippet ('send_to': 'AW-<id>/<label>'), one per action:
 //   "purchase=AbC123,lead=XyZ456,call=Qw789"
 // quote / book / enquiry / trade use their own label when there is one, otherwise the "lead" label, so
 // Reagan can create just three conversion actions in Google Ads or one per action.
@@ -9,12 +10,15 @@
 // What we send matches the Privacy Policy (section 6): the action, plus the order number and value for a
 // purchase. Never names, emails or phone numbers (no enhanced conversions).
 
-export const ADS_ID = (process.env.NEXT_PUBLIC_GOOGLE_ADS_ID ?? "").trim();
+const DEFAULT_ADS_ID = "AW-18614503276";
+const DEFAULT_CONVERSIONS = "purchase=MteVCLipvsUdEOyOi6xF";
+
+export const ADS_ID = (process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || DEFAULT_ADS_ID).trim();
 
 export type Conversion = "purchase" | "quote" | "book" | "enquiry" | "trade" | "call";
 
 const LABELS: Record<string, string> = Object.fromEntries(
-  (process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSIONS ?? "")
+  (process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSIONS || DEFAULT_CONVERSIONS)
     .split(",")
     .map((pair) => pair.split("=").map((s) => s.trim()))
     .filter(([k, v]) => k && v),
