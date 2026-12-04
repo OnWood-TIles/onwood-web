@@ -13,6 +13,7 @@ import { imageAlt } from "../../../lib/alt";
 import ProductDisclosure from "./ProductDisclosure";
 import AvailableSizes from "./AvailableSizes";
 import { choiceNoun } from "../../../lib/choiceNoun";
+import { checkoutPrice, soldUnitLabel, soldUnitQty } from "../../../lib/merchant";
 
 // ABI-inspired product page: sticky gallery on the left, identity + option
 // selector + specs on the right. "Options" are the range's swatches - colours
@@ -422,6 +423,16 @@ export default function ProductView({
             ) : null}
           </div>
           )}
+          {/* The smallest amount you can buy, priced as checkout charges it (Google Shopping lists this price). */}
+          {!renderActions && (() => {
+            const shown = special?.price ?? price;
+            const label = soldUnitLabel(swatch?.unit ?? range.unit, soldUnitQty(swatch));
+            return shown != null && label ? (
+              <p style={{ margin: "6px 0 0", fontSize: 14, fontWeight: 700, color: "#3a4750" }}>
+                ${checkoutPrice(shown, soldUnitQty(swatch)).toFixed(2)} {label}
+              </p>
+            ) : null;
+          })()}
           {((special && special.price != null) || price != null) && (
             <p style={{ margin: "6px 0 0", fontSize: 12, color: "#9a9488" }}>Price includes GST. Supply only; delivery is worked out at checkout.</p>
           )}

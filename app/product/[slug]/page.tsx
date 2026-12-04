@@ -9,6 +9,7 @@ import ProductView from "../../components/shop/ProductView";
 import ProductReviews from "../../components/shop/ProductReviews";
 import OptionsProductView from "../../components/shop/OptionsProductView";
 import { TechnicalSpecs } from "../../components/shop/shared";
+import { checkoutPrice, soldUnitQty, swatchPrices } from "../../../lib/merchant";
 
 export const dynamic = "force-dynamic";
 
@@ -143,6 +144,15 @@ export default async function ProductPage({
   // Offer: the price actually shown (a range-level special wins, else the standard
   // "from" price), GST-inclusive AUD. Omitted when the price is hidden / unset.
   const offerPrice = range.special?.price ?? range.price ?? null;
+  // Fixed-price products describe the colour on show (?c=, else the lead colour, as ProductView picks it)
+  // at the smallest amount you can buy, priced as checkout charges it: the same price as the Google
+  // Merchant feed (app/google-merchant-feed.xml.gz). Everything priced can be bought online, so in stock.
+  const selected =
+    (c && range.swatches.find((s) => s.colour.toLowerCase() === c.toLowerCase())) ||
+    range.swatches.find((s) => s.lead) ||
+    range.swatches[0];
+  const shown = swatchPrices(range, selected);
+  const sellPrice = shown.special ?? shown.regular;
   // Products with options (made-to-order builds, e.g. Marquis vanities) carry a "from"
   // price: an AggregateOffer with lowPrice, marked made to order.
   const offerLd =
@@ -156,14 +166,15 @@ export default async function ProductPage({
             url: `${SITE}/product/${slug}`,
           },
         }
-      : offerPrice != null
+      : sellPrice != null
       ? {
           offers: {
             "@type": "Offer",
             priceCurrency: "AUD",
-            price: offerPrice.toFixed(2),
-            availability: range.availability === "out" ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
-            url: `${SITE}/product/${slug}`,
+            price: checkoutPrice(sellPrice, soldUnitQty(selected)).toFixed(2),
+            availability: "https://schema.org/InStock",
+            itemCondition: "https://schema.org/NewCondition",
+            url: `${SITE}/product/${slug}${c && selected ? `?c=${encodeURIComponent(selected.colour)}` : ""}`,
           },
         }
       : {};

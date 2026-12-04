@@ -445,6 +445,22 @@ export function listPairCandidates(): Promise<WebsiteRange[]> {
   ).then((ranges) => (Array.isArray(ranges) ? ranges.map(normalizeRange) : []));
 }
 
+export type MerchantShipping = {
+  generatedAt: string;
+  tables: { from: string; to: string; priceInc: number }[][];
+  /** "<rangeId>|<colour>" -> index into tables (one sold unit delivered to a home, by postcode block). */
+  items: Record<string, number>;
+};
+
+/** Delivery prices for the Google Merchant Center feed, priced by OnBase exactly as checkout does. */
+export function getMerchantShipping(): Promise<MerchantShipping> {
+  return onbaseGet<MerchantShipping>(
+    "/api/v1/website/merchant-shipping",
+    { revalidate: 3600, tags: ["ranges"] },
+    { generatedAt: "", tables: [], items: {} },
+  );
+}
+
 /** One range (or standalone product) by slug. */
 export function getRange(slug: string): Promise<WebsiteRange | null> {
   return onbaseGet<WebsiteRange | null>(
