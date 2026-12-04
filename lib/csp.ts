@@ -20,7 +20,7 @@ const directives: Record<string, string[]> = {
   "img-src": ["'self'", "data:", "blob:", "https:"],
   "media-src": ["'self'", "data:", "blob:", "https:"],
   "connect-src": ["'self'", "https://vitals.vercel-insights.com",
-    "https://www.googletagmanager.com", "https://www.google.com", "https://www.google.com.au", "https://googleads.g.doubleclick.net", "https://www.googleadservices.com", "https://pagead2.googlesyndication.com"],
+    "https://www.googletagmanager.com", "https://www.google.com", "https://www.google.com.au", "https://googleads.g.doubleclick.net", "https://ad.doubleclick.net", "https://www.googleadservices.com", "https://pagead2.googlesyndication.com"],
   // Showroom map on /contact and /book; Google Ads tag frames.
   "frame-src": ["'self'", "https://maps.google.com", "https://www.google.com", "https://www.googletagmanager.com", "https://td.doubleclick.net", "https://bid.g.doubleclick.net"],
   "worker-src": ["'self'", "blob:"],
