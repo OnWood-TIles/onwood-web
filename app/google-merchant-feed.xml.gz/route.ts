@@ -96,6 +96,9 @@ export async function GET() {
       if (regular == null) continue;
       const ship = shippingXml[shipping.items[`${r.id}|${s.colour}`]];
       if (!ship) continue;
+      // weight + box size too, for a Merchant Center shipping service priced by weight or carrier rates
+      const box = shipping.units?.[`${r.id}|${s.colour}`];
+      const dims = box?.cm ? ([["length", box.cm[0]], ["width", box.cm[1]], ["height", box.cm[2]]] as const) : [];
       const id = itemId(r, s, multi);
       if (seen.has(id)) continue;
       seen.add(id);
@@ -131,6 +134,8 @@ export async function GET() {
           tag("ships_from_country", "AU") +
           tag("min_handling_time", 1) +
           tag("max_handling_time", 5) +
+          (box ? tag("shipping_weight", `${Math.max(0.01, box.kg)} kg`) : "") +
+          dims.map(([k, v]) => tag(`shipping_${k}`, `${Math.min(400, Math.max(1, Math.round(v)))} cm`)).join("") +
           ship +
           `</item>`,
       );

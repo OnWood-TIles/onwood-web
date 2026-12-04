@@ -450,6 +450,8 @@ export type MerchantShipping = {
   tables: { from: string; to: string; priceInc: number }[][];
   /** "<rangeId>|<colour>" -> index into tables (one sold unit delivered to a home, by postcode block). */
   items: Record<string, number>;
+  /** "<rangeId>|<colour>" -> one sold unit's shipping weight (kg) and box size (cm, when known). */
+  units?: Record<string, { kg: number; cm: [number, number, number] | null }>;
 };
 
 /** Delivery prices for the Google Merchant Center feed, priced by OnBase exactly as checkout does. */
