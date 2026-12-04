@@ -11,7 +11,7 @@
 // purchase. Never names, emails or phone numbers (no enhanced conversions).
 
 const DEFAULT_ADS_ID = "AW-18614503276";
-const DEFAULT_CONVERSIONS = "purchase=MteVCLipvsUdEOyOi6xF";
+const DEFAULT_CONVERSIONS = "purchase=MteVCLipvsUdEOyOi6xF,lead=TY5qCJH-usUdEOyOi6xF";
 
 export const ADS_ID = (process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || DEFAULT_ADS_ID).trim();
 
