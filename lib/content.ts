@@ -98,6 +98,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       { href: "/brands/marquis", label: "Marquis Vanities" },
       { href: "/adhesive-and-grout-guide", label: "LATICRETE Adhesives & Grout" },
       { href: "/tile-shop", label: "Areas We Service" },
+      { href: "/tiles-delivered", label: "Country Delivery" },
       { href: "/book", label: "Book a Visit" },
     ],
   },

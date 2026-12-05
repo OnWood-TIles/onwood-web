@@ -27,6 +27,7 @@ const PAGES: { name: string; url: string; kw: string }[] = [
   { name: "Find your tile", url: "/quiz", kw: "quiz find your tile recommend style help choose" },
   { name: "Monthly specials", url: "/specials", kw: "specials deals sale clearance free delivery package cheap" },
   { name: "Areas we service", url: "/tile-shop", kw: "areas we service suburbs sunshine coast delivery near me caloundra" },
+  { name: "Country delivery", url: "/tiles-delivered", kw: "country rural delivery delivered pallet freight queensland western downs chinchilla miles tara jandowae dalby south burnett kingaroy nanango murgon wondai blackbutt proston kilcoy toogoolawah esk brisbane valley" },
   { name: "Book a showroom visit", url: "/book", kw: "book visit appointment showroom baringa" },
   { name: "Contact us", url: "/contact", kw: "contact enquiry phone email quote get in touch" },
   { name: "Why OnWood", url: "/why", kw: "why onwood about us story family" },

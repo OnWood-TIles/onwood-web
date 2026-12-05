@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getBlog, getTaxonomy, listRanges } from "../lib/onbase/client";
 import { SUBURB_LIST, COLLECTION_LIST } from "../lib/content";
+import { REGION_LIST } from "../lib/regions";
 import { SPECIALS_ENABLED, LATICRETE_ENABLED } from "../lib/flags";
 
 // Sitemap for onwoodtiles.com.au. Now that the site is LIVE this lists the full
@@ -97,6 +98,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
+  // Country delivery: the hub + one page per region (/tiles-delivered/[region]).
+  const regionPages: MetadataRoute.Sitemap = [
+    { url: `${BASE}/tiles-delivered`, changeFrequency: "weekly", priority: 0.6 },
+    ...REGION_LIST.map((r) => ({ url: `${BASE}/tiles-delivered/${r.slug}`, changeFrequency: "weekly" as const, priority: 0.6 })),
+  ];
+
   // One page per tile collection (/tiles/[collection]).
   const collectionPages: MetadataRoute.Sitemap = COLLECTION_LIST.map((c) => ({
     url: `${BASE}/tiles/${c.slug}`,
@@ -109,6 +116,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...departmentPages,
     ...productPages,
     ...suburbPages,
+    ...regionPages,
     ...collectionPages,
     ...blogPosts,
   ];

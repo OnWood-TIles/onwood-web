@@ -3,13 +3,14 @@ import Link from "next/link";
 import MarketingNav from "../components/marketing/MarketingNav";
 import MarketingFooter from "../components/marketing/MarketingFooter";
 import { SUBURB_LIST, COLLECTION_LIST, SHOP } from "../../lib/content";
+import { REGION_LIST, regionIn } from "../../lib/regions";
 
 export const dynamic = "force-dynamic";
 
 const SITE = "https://onwoodtiles.com.au";
 
 export const metadata: Metadata = {
-  title: "Tile Shop Sunshine Coast | Areas We Service | OnWood Tiles",
+  title: "Tile Shop Sunshine Coast | Areas We Service",
   description:
     "OnWood Tiles supplies porcelain, wood-look and outdoor tiles across the Sunshine Coast, with delivery to local suburbs and a showroom in Baringa. Find your area.",
   alternates: { canonical: `${SITE}/tile-shop` },
@@ -90,6 +91,27 @@ export default async function TileShopHubPage() {
                 </span>
               </Link>
             ))}
+          </div>
+        </section>
+
+        {/* ── Country delivery ── */}
+        <section style={{ marginTop: 56, borderTop: "1px solid var(--line)", paddingTop: 40 }}>
+          <p style={eyebrow}>Further afield</p>
+          <h2 style={{ fontFamily: "var(--font-archivo)", fontWeight: 800, fontSize: "clamp(22px,2.8vw,32px)", letterSpacing: "-.02em", margin: "10px 0 6px" }}>
+            Tiles delivered to country Queensland
+          </h2>
+          <p style={{ fontSize: 15.5, lineHeight: 1.7, color: "#4a545a", maxWidth: "60ch", margin: "0 0 20px" }}>
+            No tile shop nearby? We deliver by pallet to rural towns, with real delivery prices for each one.
+          </p>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 9 }}>
+            {REGION_LIST.map((r) => (
+              <Link key={r.slug} href={`/tiles-delivered/${r.slug}`} style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "9px 16px", borderRadius: 999, background: "var(--surface)", border: "1px solid var(--line)", fontSize: 14, fontWeight: 700, color: "var(--ink)", textDecoration: "none" }}>
+                Tiles delivered to {regionIn(r)}
+              </Link>
+            ))}
+            <Link href="/tiles-delivered" style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "9px 16px", borderRadius: 999, background: "transparent", border: "1px dashed var(--line)", fontSize: 14, fontWeight: 700, color: "#8a8577", textDecoration: "none" }}>
+              All country areas →
+            </Link>
           </div>
         </section>
 
