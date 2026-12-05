@@ -28,7 +28,7 @@ export type Region = {
 const commonFaqs = (area: string, town: string) => [
   {
     q: `How long does tile delivery to ${town} take?`,
-    a: "We confirm stock and batch within one business day of your order. Mainfreight usually takes 1 to 3 business days once it leaves us. If you need it on a certain date, choose \"not before a date\" at checkout and we'll hold it until then.",
+    a: "We confirm stock and batch within one business day of your order, and orders are usually packed and ready to go within 1 to 5 business days. Mainfreight then usually takes 1 to 3 business days to reach you, so allow about 2 to 8 business days from order to delivery. If you need it on a certain date, choose \"not before a date\" at checkout and we'll hold it until then.",
   },
   {
     q: `Do you deliver to farms and acreage around ${area}?`,

@@ -62,7 +62,7 @@ export default async function RegionPage({ params }: { params: Promise<Params> }
   const where = regionIn(r);
   const townList = r.towns.map((t) => t.name);
   const townsText = townList.length > 1 ? `${townList.slice(0, -1).join(", ")} and ${townList[townList.length - 1]}` : townList[0];
-  const sampleText = s ? `${s.quantity} m² of ${s.name} 600 x 600 porcelain floor tiles (${s.boxes} boxes, about ${s.weightKg} kg, ${s.pallets || 1} pallet)` : "about 20 m² of 600 x 600 porcelain floor tiles (one pallet)";
+  const sampleText = s ? `${s.quantity} m² of ${s.name} (600 x 600 mm) porcelain floor tiles: ${s.boxes} boxes, about ${s.weightKg} kg, on ${(s.pallets || 1) === 1 ? "one pallet" : `${s.pallets} pallets`}` : "about 20 m² of porcelain floor tiles (600 x 600 mm) on one pallet";
 
   // Price questions answered from the live table, so the FAQ never disagrees with it.
   const priceFaqs = priced.slice(0, 3).map((t) => ({
@@ -98,7 +98,7 @@ export default async function RegionPage({ params }: { params: Promise<Params> }
     { n: "1", title: "Order online or call us", body: `Add tiles to your cart and enter your postcode to see delivery before you pay, or call ${phone} and we'll put the order together with you.` },
     { n: "2", title: "We check stock and batch", body: "Within one business day we confirm everything is in stock and from one batch, so the shade matches across the whole job. If anything can't be supplied, we call you." },
     { n: "3", title: "Packed on a pallet", body: "Tiles are packed and wrapped on a pallet. Pallets going to a home are kept under 750 kg so they can come off the truck's tailgate." },
-    { n: "4", title: "Mainfreight delivers", body: `Mainfreight brings it to your door, usually 1 to 3 business days after it leaves us. ${r.deliveryNote ?? ""}`.trim() },
+    { n: "4", title: "Mainfreight delivers", body: `Orders are usually packed and ready to go within 1 to 5 business days. Mainfreight then usually takes 1 to 3 business days to reach you. ${r.deliveryNote ?? ""}`.trim() },
   ];
 
   return (

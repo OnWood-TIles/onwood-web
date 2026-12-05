@@ -68,7 +68,7 @@ export default async function TilesDeliveredHub() {
           {sample && (
             <div style={{ border: "1px solid var(--line)", borderRadius: 20, background: "var(--surface)", padding: "22px 22px 18px", minWidth: 0 }}>
               <h2 style={{ fontFamily: "var(--font-archivo)", fontWeight: 800, fontSize: 20, margin: "0 0 4px" }}>Check delivery to your postcode</h2>
-              <p style={{ fontSize: 14, lineHeight: 1.55, color: "#5a6067", margin: "0 0 14px" }}>Example order: {sample.quantity} m² of {sample.name} 600 x 600 porcelain floor tiles.</p>
+              <p style={{ fontSize: 14, lineHeight: 1.55, color: "#5a6067", margin: "0 0 14px" }}>Example order: {sample.quantity} m² of {sample.name} (600 x 600 mm) porcelain floor tiles.</p>
               <DeliveryChecker rangeId={sample.rangeId} quantity={sample.quantity} />
             </div>
           )}
