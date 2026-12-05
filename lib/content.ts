@@ -233,15 +233,16 @@ export const COLLECTIONS: Collection[] = [
   },
 ];
 
+// Homepage specials band. The pre-opening special (2026-12-05): no end date, runs until Reagan changes it.
 export const SPECIALS_TEASER = {
-  eyebrow: "On now · Package deal",
-  headA: "Floor-to-Ceiling",
-  headB: "Package Deal.",
-  sub: "A complete bathroom of tiles, crisp Aspect gloss-white walls taken floor to ceiling, plus our Cottesloe limestone-look floor, supplied as one simple package. Supply only, collect from Baringa.",
-  chips: ["Walls + floor supplied", "Supply only · Baringa pickup"],
-  cta: { label: "View all Specials", href: "/specials" },
-  badge: { pct: "$989", label: "THE LOT" },
-  card: { name: "Floor-to-Ceiling Package", was: "", now: "$989 inc GST" },
+  eyebrow: "On now · Pre-opening special",
+  headA: "10% off trims,",
+  headB: "tools & everyday tiles.",
+  sub: "While we get the Baringa showroom ready, every tile trim, tool and floor waste is 10% off, plus a few everyday wall and floor tiles. Buy online, or give us a call.",
+  chips: ["Trims, tools & floor wastes", "Aspect, Cottesloe & Foundry tiles"],
+  cta: { label: "Shop the specials", href: "/specials" },
+  badge: { pct: "10%", label: "OFF" },
+  card: { name: "Aspect walls + Cottesloe floor", was: "", now: "Now 10% off" },
   image: "/images/specials/bathroom-bundle.webp",
   tile: "https://onwoodtiles.com.au/images/tileone/aspect-300x450-gloss.webp?v=1",
 };
@@ -366,68 +367,51 @@ export type Special = {
 };
 
 export const SPECIALS_PAGE = {
-  eyebrow: "On now · while stocks last",
-  title: "This month's",
+  eyebrow: "On now · Pre-opening",
+  title: "Pre-opening",
   titleAccent: ".",
-  sub: "A couple of genuine deals from the Baringa showroom right now, plus free delivery across the Sunshine Coast. Supply only, while stocks last.",
-  items: [
-    {
-      pct: "SPECIAL",
-      tag: "300×600mm rectified white gloss",
-      name: "Aspect 36 Gloss White",
-      now: "$16.95/m²",
-      note: "A crisp, bright rectified white gloss, a clean, timeless look for walls and splashbacks at a sharp price.",
-      tile: "https://onwoodtiles.com.au/images/tileone/aspect-300x600-gloss.webp?v=1",
-      room: "https://jwxkc2x6hmfp0lqp.public.blob.vercel-storage.com/website/installed/cmryfhxbu009drkhkg0ckkc0a-1785395853279.jpg",
-      slugs: ["aspect-36-gloss-rectified"],
-    },
-  ] as Special[],
+  sub: "10% off every tile trim, tool and floor waste we sell, plus a few everyday wall and floor tiles, while we get the showroom ready. The prices below already include the discount. Buy online or give us a call.",
+  // A countdown says the offer ends on a date. Only switch it on for a special that really does.
+  countdown: false,
+  // Hand-written feature cards (big room photos). Products on special in OnWood HQ list themselves below.
+  items: [] as Special[],
   freeDelivery: {
-    badge: "Free delivery",
-    title: "Free delivery across the Sunshine Coast.",
-    sub: "We'll get your tiles to site free within our Sunshine Coast delivery zones, just ask us about your suburb when you order.",
-    cta: "Check my suburb",
+    badge: "Delivery or pickup",
+    title: "Delivered to your door, or pick up free.",
+    sub: "Enter your postcode in the cart to see delivery before you pay: local delivery around the Sunshine Coast, Australia Post for small orders and Mainfreight pallets Australia-wide. Or collect free from Baringa.",
+    cta: "Check delivery",
+    href: "/cart",
     image: "/images/specials/delivery-truck.webp",
   },
+  // Not shown on the page (no package deal running). Kept for PackageDeal.tsx.
   package: {
     eyebrow: "Bundle & save",
     title: "Floor-to-Ceiling Package Deal",
     price: "$989",
     priceNote: "inc GST · supply only",
-    sub: "Walls and floor sorted in one go. Crisp Aspect gloss-white wall tiles taken floor to ceiling, paired with our Cottesloe Limestone floor, a clean, contemporary bathroom supplied as one simple package.",
+    sub: "Walls and floor sorted in one go.",
     image: "/images/specials/bathroom-bundle.webp",
-    imageAlt:
-      "Contemporary bathroom with floor-to-ceiling gloss white wall tiles and a light limestone-look tiled floor",
-    features: [
-      "Floor-to-ceiling Aspect 300×450 gloss white wall tiles, all four walls of a 3×3m bathroom",
-      "Cottesloe 45 Limestone 450×450 floor tiles, the full 3×3m floor",
-      "Covers about 28.8m² of walls + 9m² of floor (approx 3×3m bathroom), wastage allowed",
-      "Supply only, collect from our Baringa showroom",
-    ],
+    imageAlt: "Contemporary bathroom with floor-to-ceiling gloss white wall tiles and a light limestone-look tiled floor",
+    features: [] as string[],
     cta: "Reserve this bathroom",
   },
   reserve: {
-    title: "Seen one you like?",
-    sub: "Specials move fast and stock is limited. Reserve your quantity with a quick message and we'll hold it for 7 days.",
-    cta: "Reserve & enquire",
+    title: "Need a hand with quantities?",
+    sub: "Add what you need to your cart and check out online, or call us and we'll work out how many boxes, trims and spacers your job needs.",
+    cta: "Get in touch",
+    href: "/contact",
   },
   disclaimer:
-    "Prices are GST inclusive and supply only. Per-square-metre specials are priced per m², and the Floor-to-Ceiling Package Deal is a fixed package price. Offers valid while advertised stock lasts and may be withdrawn without notice. Not in conjunction with any other offer.",
+    "Prices are GST inclusive. The special applies to the products marked on special and runs until we change or end it. See the terms below.",
   termsTitle: "Specials terms & conditions",
   terms: [
-    "All specials are supply only. Prices are in Australian dollars, GST inclusive, and quoted per square metre (m²) unless stated otherwise.",
-    "Offers are available for a limited time and while advertised stock lasts. OnWood Tiles may change, extend or withdraw any special at any time without notice.",
-    "Timber-look offer: 20% off is calculated on the normal supply price of tiles in our advertised timber-look porcelain range. Selected lines only; ranges and colours are subject to availability.",
-    "Aspect 36 Gloss White is offered at the advertised special price while stocks last. Once current stock is sold, the special ends or moves to the next available batch.",
-    "Floor-to-Ceiling Package Deal ($989): the advertised price is for tiles only (supply only), the floor-to-ceiling wall tiles plus the floor tiles, based on a bathroom of approximately 3m × 3m with 2.4m high walls (about 28.8m² of wall and 9m² of floor, plus wastage, supplied in full boxes). Your actual quantities depend on your room and layout; we'll confirm your exact requirements before you order.",
-    "Floor-to-Ceiling Package Deal is a fixed package price. If your bathroom needs less than the quantities above, the price is not reduced. If it needs more, the additional tiles are supplied at our normal retail (RRP) price.",
-    "The Floor-to-Ceiling Package Deal is supply only and for collection from our Baringa showroom. The price does not include delivery, adhesive, grout, trims, waterproofing, installation, or any tapware, fittings or furniture shown in imagery. Delivery can be arranged and quoted separately.",
-    "Floor-to-Ceiling Package Deal: changing the tiles, colours or finishes shown may change the price. Tiles are batch-made, so please order your full quantity at once and confirm a current physical sample before ordering.",
-    "Free delivery applies to standard tile orders delivered within OnWood Tiles' nominated Sunshine Coast delivery zones. It excludes bulk, oversized or remote-area freight, which may be quoted separately, so please confirm your suburb with us before ordering.",
-    "Tile specials cannot be used in conjunction with the free delivery special offer. All supply-only specials are pickup in store at Baringa.",
-    "Specials cannot be used in conjunction with any other offer, discount or trade pricing, and have no cash value.",
-    "Tiles are a natural, batch-made product. Colour, shade, finish and size can vary between batches, so always confirm with a current physical sample before ordering, and order your full quantity (including wastage) at once where possible.",
-    "Room images are a guide for inspiration only and may not represent the exact tile, colour or layout supplied. Deposits and our standard Terms of Sale apply to all orders. Errors and omissions excepted.",
+    "The pre-opening special takes 10% off the normal website price of the products marked on special: tile trims, tiling tools and supplies, floor wastes, and selected everyday tiles from the Aspect, Cottesloe and Foundry ranges. The special price is shown on each product.",
+    "The special has no set end date. OnWood Tiles may change, extend or end it, or change which products are included, at any time. The price that applies is the one shown when you place your order.",
+    "Prices are in Australian dollars and include GST. Tiles are priced per square metre and sold in full boxes; trims are priced per length; other products are priced per item or pack, as shown.",
+    "Delivery is charged separately and shown at checkout before you pay. Pickup from our Baringa showroom is free.",
+    "Trade partners pay whichever is lower: their trade price or the special price. Specials can't be combined with any other offer or discount and have no cash value.",
+    "Tiles are a natural, batch-made product. Colour, shade, finish and size can vary between batches, so order your full quantity (including wastage) at once where possible.",
+    "Room images are a guide for inspiration only and may not show the exact tile, colour or layout supplied. Our standard Terms of Sale apply to all orders. Errors and omissions excepted.",
   ],
 };
 

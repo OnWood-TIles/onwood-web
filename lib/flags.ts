@@ -6,7 +6,7 @@
 // is advertised that nobody can actually buy yet. Flip back to `true` to restore
 // everything exactly as it was — nothing was deleted. See project_onwood_specials
 // in memory for the full list of what this gates.
-export const SPECIALS_ENABLED = false;
+export const SPECIALS_ENABLED = true;
 
 
 // LATICRETE_ENABLED: master switch for the LATICRETE pages. LATICRETE declined to open an account

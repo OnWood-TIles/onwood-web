@@ -4,10 +4,11 @@ import MarketingFooter from "../components/marketing/MarketingFooter";
 import SpecialsHero from "../components/marketing/SpecialsHero";
 import SpecialsGrid from "../components/marketing/SpecialsGrid";
 import FreeDeliveryBand from "../components/marketing/FreeDeliveryBand";
-import PackageDeal from "../components/marketing/PackageDeal";
 import ReserveBand from "../components/marketing/ReserveBand";
 import SpecialsTerms from "../components/marketing/SpecialsTerms";
 import { redirect } from "next/navigation";
+import Link from "next/link";
+import { RangeCard } from "../components/shop/shared";
 import { SPECIALS_PAGE, type Special } from "../../lib/content";
 import { listRanges, type WebsiteRange } from "../../lib/onbase/client";
 import { SPECIALS_ENABLED } from "../../lib/flags";
@@ -15,7 +16,7 @@ import { SPECIALS_ENABLED } from "../../lib/flags";
 export const metadata: Metadata = {
   title: "Specials",
   description:
-    "This month's tile specials at OnWood Tiles - clearance runs, end-of-line stone and whole-home tile packages. While stocks last.",
+    "OnWood Tiles specials: 10% off tile trims, tiling tools, floor wastes and everyday wall and floor tiles. Buy online with delivery, or pick up free from Baringa.",
   alternates: { canonical: "https://onwoodtiles.com.au/specials" },
 };
 
@@ -60,28 +61,47 @@ function feedToSpecial(r: WebsiteRange): Special | null {
   };
 }
 
+// How products on special are grouped on the page (by website department), in this order.
+const GROUPS: { key: string; title: string; match: (d?: string | null) => boolean; href?: string; hrefLabel?: string }[] = [
+  { key: "tiles", title: "Everyday tiles", match: (d) => d === "tiles", href: "/shop/tiles", hrefLabel: "All tiles" },
+  { key: "trims", title: "Tile trims", match: (d) => d === "trims", href: "/blog/tile-trims-guide", hrefLabel: "Which trim do I need?" },
+  { key: "wastes", title: "Floor wastes", match: (d) => d === "wastes" },
+  { key: "tools", title: "Tools & tiling supplies", match: (d) => d === "accessories" },
+  { key: "other", title: "More specials", match: (d) => !["tiles", "trims", "wastes", "accessories"].includes(d ?? "") },
+];
+
 export default async function SpecialsPage() {
   // Specials are hidden pre-opening (no live offers yet) — send visitors to the shop.
   if (!SPECIALS_ENABLED) redirect("/shop");
-  // Curated cards first, then every OTHER product flagged on special in OnBase —
-  // so adding a special price in OnBase auto-lists it here (and on the catalogue).
+  // Hand-written feature cards first (big room photos), then every OTHER product on special in OnWood HQ as
+  // normal shop cards grouped by department, so a special price set in OnWood HQ lists itself here.
   const feed = await listRanges({ specialsOnly: true });
   const curated = SPECIALS_PAGE.items;
   const claimed = new Set(curated.flatMap((i) => i.slugs ?? []));
-  const auto = feed
-    .filter((r) => !claimed.has(r.slug))
-    .map(feedToSpecial)
-    .filter((x): x is Special => x != null);
-  const items: Special[] = [...curated, ...auto];
+  // Only real discounts (feedToSpecial drops a "special" that isn't cheaper than its was-price).
+  const onSpecial = feed.filter((r) => !claimed.has(r.slug) && feedToSpecial(r) != null);
+  const groups = GROUPS.map((g) => ({ ...g, ranges: onSpecial.filter((r) => g.match(r.department)) })).filter((g) => g.ranges.length);
 
   return (
     <div data-theme="terracotta" style={{ background: "var(--bg)", color: "var(--ink)" }}>
       <MarketingNav />
       <main>
         <SpecialsHero />
-        <SpecialsGrid items={items} />
+        {curated.length > 0 && <SpecialsGrid items={curated} />}
+        {groups.map((g) => (
+          <section key={g.key} style={{ maxWidth: 1240, margin: "0 auto", padding: "8px 28px 44px" }}>
+            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", justifyContent: "space-between", gap: 10, marginBottom: 16 }}>
+              <h2 style={{ fontFamily: "var(--font-archivo)", fontWeight: 800, fontSize: "clamp(22px,2.6vw,30px)", letterSpacing: "-.02em", margin: 0 }}>
+                {g.title} <span style={{ color: "var(--muted)", fontWeight: 600, fontSize: "0.6em" }}>({g.ranges.length})</span>
+              </h2>
+              {g.href && <Link href={g.href} style={{ fontWeight: 800, fontSize: 14, color: "var(--accent)", textDecoration: "none" }}>{g.hrefLabel} <span aria-hidden>→</span></Link>}
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 220px), 1fr))", gap: 18 }}>
+              {g.ranges.map((r) => <RangeCard key={r.id} range={r} />)}
+            </div>
+          </section>
+        ))}
         <FreeDeliveryBand />
-        <PackageDeal />
         <ReserveBand />
         <SpecialsTerms />
       </main>

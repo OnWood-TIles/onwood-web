@@ -41,7 +41,7 @@ export default function ReserveBand() {
       </Reveal>
       <Reveal delay={0.1}>
         <a
-          href="/#contact"
+          href={r.href}
           style={{
             display: "inline-flex",
             alignItems: "center",

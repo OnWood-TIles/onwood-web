@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import Reveal from "../ui/Reveal";
 import { SPECIALS_PAGE } from "../../../lib/content";
 
-// Specials page hero with a live countdown to the end of the current month.
+// Specials page hero. The live countdown to the end of the month only shows when SPECIALS_PAGE.countdown is
+// on (a special that really ends then); an open-ended special must not show a deadline.
 function endOfMonth(): number {
   const now = new Date();
   return new Date(now.getFullYear(), now.getMonth() + 1, 1).getTime();
@@ -128,7 +129,7 @@ export default function SpecialsHero() {
           {SPECIALS_PAGE.sub}
         </p>
       </Reveal>
-      <Reveal delay={0.24}>
+      {SPECIALS_PAGE.countdown && <Reveal delay={0.24}>
         <div
           aria-label="Time left this month"
           style={{
@@ -153,7 +154,7 @@ export default function SpecialsHero() {
           {colon}
           {cell(pad(s), "Sec", true)}
         </div>
-      </Reveal>
+      </Reveal>}
     </section>
   );
 }

@@ -7,7 +7,7 @@ import { join } from "node:path";
 // every route that doesn't define its own opengraph-image. Uses the same
 // Instrument Serif + Space Mono treatment as the OnWood mood-board PDF, so the
 // share card matches the print brand. Re-exported as twitter-image too.
-export const alt = "OnWood Tiles — the Sunshine Coast's home for all things tiles";
+export const alt = "OnWood Tiles, the Sunshine Coast's home for all things tiles";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

@@ -48,13 +48,13 @@ export default function FreeDeliveryBand() {
               {d.sub}
             </p>
             <a
-              href="/contact"
+              href={d.href}
               style={{ display: "inline-flex", alignItems: "center", gap: 8, textDecoration: "none", background: "#fff", color: "var(--ink)", fontWeight: 800, padding: "14px 26px", borderRadius: 100, fontSize: 15 }}
             >
               {d.cta} →
             </a>
             <p style={{ margin: "14px 0 0", fontSize: 12, color: "rgba(255,255,255,.72)" }}>
-              *Terms &amp; conditions apply — see the{" "}
+              *Terms &amp; conditions apply: see the{" "}
               <a href="#terms" style={{ color: "#fff", textDecoration: "underline" }}>terms at the bottom of this page</a>.
             </p>
           </div>

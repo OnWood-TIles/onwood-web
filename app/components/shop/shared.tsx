@@ -631,7 +631,7 @@ export function TechnicalSpecs({
           color: cream,
         }}
       >
-        <div style={eyebrow}>Technical{material ? ` — ${material}` : ""}</div>
+        <div style={eyebrow}>Technical{material ? ` · ${material}` : ""}</div>
 
         {hero.length > 0 && (
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 24, marginTop: 26 }}>

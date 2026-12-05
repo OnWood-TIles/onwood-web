@@ -96,7 +96,7 @@ export default function ProductReviews({
         </div>
       ) : (
         <p style={{ color: "#8a8577", fontSize: 14.5, margin: "0 0 4px" }}>
-          No reviews yet &mdash; if you&rsquo;ve bought this, you could be the first.
+          No reviews yet. If you&rsquo;ve bought this, you could be the first.
         </p>
       )}
 
