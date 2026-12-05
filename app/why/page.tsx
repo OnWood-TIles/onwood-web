@@ -46,7 +46,7 @@ const VALUES = [
   {
     n: "03",
     title: "The complete package",
-    body: "Not just tiles. We finish the whole job with modern accessories, tapware, adhesives, trims and more, so everything comes from one place and actually works together.",
+    body: "Not just tiles. We finish the whole job with trims, floor wastes, tools and custom-made vanities, so everything comes from one place and actually works together.",
   },
   {
     n: "04",

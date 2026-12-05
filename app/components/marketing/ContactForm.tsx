@@ -134,7 +134,7 @@ export default function ContactForm({ defaultMessage }: { defaultMessage?: strin
 
       <div style={{ marginTop: 16 }}>
         <label htmlFor="cf-message" style={label}>Message</label>
-        <textarea id="cf-message" name="message" required rows={5} defaultValue={defaultMessage} placeholder="What can we help you with? Tiles, tapware, a room you're planning, a question about stock..." onFocus={focusOn} onBlur={focusOff} style={{ ...field, resize: "vertical", lineHeight: 1.5 }} />
+        <textarea id="cf-message" name="message" required rows={5} defaultValue={defaultMessage} placeholder="What can we help you with? Tiles, vanities, a room you're planning, a question about stock..." onFocus={focusOn} onBlur={focusOff} style={{ ...field, resize: "vertical", lineHeight: 1.5 }} />
       </div>
 
       {error && (

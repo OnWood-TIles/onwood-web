@@ -52,6 +52,8 @@ export default async function DepartmentPage({
   // The whole department always loads; its subcategories (e.g. Trims, Step Treads)
   // are a "Type" filter rather than separate pages. Old ?c= links pre-tick that filter.
   const allRanges = (await listRanges({ department })).map((r) => ({ ...r, filters: { ...(r.filters ?? {}), [TYPE_GROUP]: r.categories ?? [] } }));
+  // A department with nothing in it (e.g. tapware, no longer sold) would only show its sales copy: send people to the shop.
+  if (allRanges.length === 0) redirect("/shop");
   const typeCounts: Record<string, number> = {};
   for (const r of allRanges) for (const cat of r.categories ?? []) typeCounts[cat] = (typeCounts[cat] ?? 0) + 1;
   const typeValues = dept.categories.filter((x) => typeCounts[x.slug]).map((x) => ({ slug: x.slug, label: x.label, hex: null, size: null }));

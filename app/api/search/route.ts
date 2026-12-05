@@ -11,7 +11,6 @@ const PAGES: { name: string; url: string; kw: string }[] = [
   { name: "Shop all tiles", url: "/shop", kw: "shop catalogue browse products range" },
   { name: "Floor, wall & outdoor tiles", url: "/shop/tiles", kw: "tiles porcelain ceramic floor wall outdoor timber look stone look" },
   { name: "Stone cladding", url: "/shop/stone-cladding", kw: "stone veneer cladding feature wall facade" },
-  { name: "Tapware", url: "/shop/tapware", kw: "tapware mixers" },
   { name: "Tiling supplies", url: "/shop/adhesives", kw: "tiling supplies adhesive grout waterproofing membrane silicone sealant caulk screed self leveller primer cleaner sealer laticrete stonetech" },
   { name: "Waterproofing", url: "/shop/adhesives?c=waterproofing", kw: "waterproofing waterproof membrane hydro ban bond breaker fillet shower balcony wet area" },
   { name: "Cleaners & sealers", url: "/shop/adhesives?c=care", kw: "cleaners sealers grout sealer stone sealer cleaning haze stonetech" },

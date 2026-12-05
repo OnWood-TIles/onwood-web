@@ -7,7 +7,7 @@ import { DepartmentTablet, DEPT_TABLET_CSS, EmptyCatalogue } from "../components
 export const metadata: Metadata = {
   title: "Shop",
   description:
-    "Choose a department - tiles, tapware and more - and browse the OnWood Tiles range live from our Baringa showroom.",
+    "Choose a department (tiles, trims, vanities and more) and browse the OnWood Tiles range live from our Baringa showroom.",
   alternates: { canonical: "https://onwoodtiles.com.au/shop" },
 };
 

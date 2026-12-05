@@ -275,7 +275,7 @@ export const STORY = {
   headA: "We don't just sell tiles.",
   headB: "We help you get the whole room right.",
   p1: "Every OnWood project starts with your space, your light and your budget. We help you choose, match and pull the whole look together, from the tiles to the finishing details, so you end up with a room you'll love for years.",
-  p2: "Not just tiles: we help finish the job with the adhesives, trims, wastes and a select range of tapware to match. Honest advice from a local, family-run Sunshine Coast team with no franchise script, no pushy upsell.",
+  p2: "Not just tiles: we help finish the job with the trims, floor wastes and tools to match, plus custom-made vanities. Honest advice from a local, family-run Sunshine Coast team with no franchise script, no pushy upsell.",
   stats: [
     // liveCount: Story replaces `to` with the live catalogue count (every colourway, as the shop
     // counts them), rounded down to the nearest 50; 450 is only the fallback if the feed is down.
@@ -472,7 +472,6 @@ export const DEPARTMENT_SEO: Record<string, DepartmentSeo> = {
     metaDescription:
       "Tile insert and round grate floor wastes for showers, bathrooms and laundries in chrome, matt black, brushed gold, antique brass, satin nickel and gunmetal. Baringa showroom, Sunshine Coast.",
     links: [
-      { label: "Shop tapware", href: "/shop/tapware" },
       { label: "Shop tiles", href: "/shop/tiles" },
       { label: "Browse the gallery", href: "/gallery" },
     ],
@@ -536,7 +535,6 @@ export const DEPARTMENT_SEO: Record<string, DepartmentSeo> = {
       { label: "Marquis vanities Sunshine Coast", href: "/brands/marquis" },
       { label: "Shop basins", href: "/shop/basins" },
       { label: "Shop mirrors", href: "/shop/mirrors" },
-      { label: "Shop tapware", href: "/shop/tapware" },
       { label: "Shop tiles", href: "/shop/tiles" },
     ],
     stats: { second: "Fully customisable" },
@@ -560,7 +558,6 @@ export const DEPARTMENT_SEO: Record<string, DepartmentSeo> = {
     links: [
       { label: "Marquis vanities Sunshine Coast", href: "/brands/marquis" },
       { label: "Shop vanities", href: "/shop/vanities" },
-      { label: "Shop tapware", href: "/shop/tapware" },
       { label: "Shop mirrors", href: "/shop/mirrors" },
     ],
     faqs: [
@@ -585,7 +582,6 @@ export const DEPARTMENT_SEO: Record<string, DepartmentSeo> = {
       { label: "Marquis vanities Sunshine Coast", href: "/brands/marquis" },
       { label: "Shop vanities", href: "/shop/vanities" },
       { label: "Shop basins", href: "/shop/basins" },
-      { label: "Shop tapware", href: "/shop/tapware" },
     ],
     faqs: [
       { q: "What size mirror should go above my vanity?", a: "As a guide, choose a mirror a little narrower than the vanity, or one mirror per basin over a double vanity. Leave a gap above the tap and hang it so the centre is around eye level." },
@@ -768,7 +764,7 @@ export const SUBURBS: Record<string, SuburbSeo> = {
       },
       {
         title: "Apartments & renovations",
-        body: "Renovating a unit or a bathroom? Large-format, rectified tiles make small coastal spaces feel bigger, and we supply the matching wastes, tapware and trims to finish the job in one place.",
+        body: "Renovating a unit or a bathroom? Large-format, rectified tiles make small coastal spaces feel bigger, and we supply the matching wastes, trims and custom-made vanities to finish the job in one place.",
         href: "/shop",
         hrefLabel: "Shop everything",
       },
@@ -822,7 +818,7 @@ export const SUBURBS: Record<string, SuburbSeo> = {
       },
       {
         title: "Bathrooms & ensuites",
-        body: "Large-format wall and floor tiles make compact new-build bathrooms feel bigger and are quicker for your tiler to lay, with fewer grout lines to keep clean. We carry the matching wastes and tapware too.",
+        body: "Large-format wall and floor tiles make compact new-build bathrooms feel bigger and are quicker for your tiler to lay, with fewer grout lines to keep clean. We carry the matching wastes, trims and custom-made vanities too.",
         href: "/shop/tiles?f=location-use:bathroom",
         hrefLabel: "Bathroom tiles",
       },
@@ -837,7 +833,7 @@ export const SUBURBS: Record<string, SuburbSeo> = {
       { q: "Where is OnWood Tiles in relation to Aura?", a: "We're right inside the Aura community, our showroom is at Baringa, so it's only a few minutes from anywhere in Aura, Nirimba, Banya or Bells Reach. Pop in any time to see full-size boards and take samples home." },
       { q: "Do you deliver tiles in Aura?", a: "Yes, we deliver right across the Aura estate, or you can collect from the showroom since we're local, just tell us your street for a delivery quote." },
       { q: "I've just built in Aura, what tiles suit a new home here?", a: "For new coastal homes we lean on through-body porcelain: it handles salt air and humidity with almost no upkeep. Wood-look and light stone-looks suit the relaxed Aura style, and slip-rated porcelain is ideal for pools, balconies and alfresco areas." },
-      { q: "Can you help match tiles across my whole house?", a: "Absolutely. Bring your plans or a photo into the showroom and we'll help you run a consistent look through floors, bathrooms, laundry, splashback and outdoor areas, with matching wastes, tapware and trims." },
+      { q: "Can you help match tiles across my whole house?", a: "Absolutely. Bring your plans or a photo into the showroom and we'll help you run a consistent look through floors, bathrooms, laundry, splashback and outdoor areas, with matching wastes, trims and custom-made vanities." },
       { q: "Do you supply tilers and builders in Aura?", a: "Yes. As well as retail customers we run a trade partner program for tilers and boutique builders, with trade pricing and online ordering, just get in touch or apply through the Trade area of our site." },
     ],
     nearby: ["Baringa", "Nirimba", "Banya", "Bells Reach", "Pelican Waters", "Little Mountain", "Caloundra", "Bells Creek"],
@@ -890,7 +886,7 @@ export const SUBURBS: Record<string, SuburbSeo> = {
       { q: "Do you deliver tiles to Harmony at Palmview?", a: "Yes, we deliver right across the Harmony estate and Palmview, just tell us your street for a delivery quote, or collect from our Baringa showroom about ten minutes away." },
       { q: "How far is your showroom from Harmony?", a: "About a ten-minute drive south via the Bruce Highway to Baringa, an easy trip to see full-size boards, big-format samples and take a few home." },
       { q: "I've just built in Harmony, what tiles suit a new home here?", a: "For new coastal homes we recommend through-body porcelain: it handles salt air and humidity with almost no upkeep. Wood-look and light stone-looks suit the relaxed Harmony style, and slip-rated porcelain is ideal for alfresco and pool areas." },
-      { q: "Can you help me choose tiles for the whole house?", a: "Yes, bring your plans or a photo in and we'll help you run a consistent look through floors, bathrooms, laundry, splashback and outdoor areas, with matching wastes, tapware and trims." },
+      { q: "Can you help me choose tiles for the whole house?", a: "Yes, bring your plans or a photo in and we'll help you run a consistent look through floors, bathrooms, laundry, splashback and outdoor areas, with matching wastes, trims and custom-made vanities." },
       { q: "Do you supply tilers and builders in Harmony?", a: "Yes. As well as retail customers we run a trade partner program for tilers and boutique builders, with trade pricing and online ordering, just get in touch or apply through the Trade area of our site." },
     ],
     nearby: ["Palmview", "Sippy Downs", "Meridan Plains", "Little Mountain", "Buderim", "Mooloolaba", "Caloundra"],
@@ -927,7 +923,7 @@ export const SUBURBS: Record<string, SuburbSeo> = {
       },
       {
         title: "Bathrooms & ensuites",
-        body: "Redoing a bathroom is the classic Caloundra reno. We carry the wall and floor tiles, plus matching wastes and tapware, to finish an ensuite or main bathroom in one place.",
+        body: "Redoing a bathroom is the classic Caloundra reno. We carry the wall and floor tiles, plus matching wastes, trims and custom-made vanities, to finish an ensuite or main bathroom in one place.",
         href: "/shop/tiles?f=location-use:bathroom",
         hrefLabel: "Bathroom tiles",
       },
@@ -979,7 +975,7 @@ export const SUBURBS: Record<string, SuburbSeo> = {
       },
       {
         title: "Bathrooms & ensuites",
-        body: "For a resort-style ensuite we carry large-format wall and floor tiles, natural stone-looks and the matching wastes and tapware, so a premium Pelican Waters bathroom comes together in one place.",
+        body: "For a resort-style ensuite we carry large-format wall and floor tiles, natural stone-looks and the matching wastes, trims and custom-made vanities, so a premium Pelican Waters bathroom comes together in one place.",
         href: "/shop/tiles?f=location-use:bathroom",
         hrefLabel: "Bathroom tiles",
       },
@@ -994,7 +990,7 @@ export const SUBURBS: Record<string, SuburbSeo> = {
       { q: "Do you deliver tiles to Pelican Waters?", a: "Yes, and we're only about eight minutes away at Baringa, so delivery to Pelican Waters is easy, or you can collect from the showroom. Just tell us your street for a delivery quote." },
       { q: "How far is your showroom from Pelican Waters?", a: "About eight minutes via Pelican Waters Boulevard to Baringa, the closest tile showroom to the estate, handy for seeing full-size boards and taking home samples." },
       { q: "What tiles suit a Pelican Waters home?", a: "Large-format through-body porcelain is the go: understated, low-maintenance and it handles salt air and humidity. Natural stone-looks and slip-rated outdoor porcelain work beautifully around canals and pools." },
-      { q: "Can you help match tiles across a whole build?", a: "Yes, bring your plans or selections in and we'll help you run a consistent look through floors, bathrooms, laundry and outdoor areas, with matching wastes, tapware and trims." },
+      { q: "Can you help match tiles across a whole build?", a: "Yes, bring your plans or selections in and we'll help you run a consistent look through floors, bathrooms, laundry and outdoor areas, with matching wastes, trims and custom-made vanities." },
       { q: "Do you supply builders and tilers in Pelican Waters?", a: "Yes. We run a trade partner program for boutique builders and tilers, with trade pricing and online ordering, ideal for the custom builds common in Pelican Waters. Get in touch or apply through the Trade area of our site." },
     ],
     nearby: ["Golden Beach", "Caloundra", "Aura", "Baringa", "Little Mountain", "Bells Creek", "Currimundi"],
@@ -1031,7 +1027,7 @@ export const SUBURBS: Record<string, SuburbSeo> = {
       },
       {
         title: "Bathrooms & laundries",
-        body: "A bathroom or laundry refresh is the classic Golden Beach reno. We carry the wall and floor tiles, plus matching wastes, trims and a select range of tapware, so more of the job comes from one place.",
+        body: "A bathroom or laundry refresh is the classic Golden Beach reno. We carry the wall and floor tiles, plus matching wastes, trims and custom-made vanities, so more of the job comes from one place.",
         href: "/shop/tiles?f=location-use:bathroom",
         hrefLabel: "Bathroom tiles",
       },
@@ -1083,7 +1079,7 @@ export const SUBURBS: Record<string, SuburbSeo> = {
       },
       {
         title: "Bathrooms & ensuites",
-        body: "A considered bathroom is worth doing once. We carry large-format wall and floor tiles, natural stone-looks and the matching wastes and tapware to pull a Buderim ensuite together.",
+        body: "A considered bathroom is worth doing once. We carry large-format wall and floor tiles, natural stone-looks and the matching wastes, trims and custom-made vanities to pull a Buderim ensuite together.",
         href: "/shop/tiles?f=location-use:bathroom",
         hrefLabel: "Bathroom tiles",
       },
@@ -1181,7 +1177,7 @@ export const SUBURBS: Record<string, SuburbSeo> = {
       },
       {
         title: "Bathrooms & laundries",
-        body: "A bathroom or laundry refresh is the classic Currimundi reno. We carry the wall and floor tiles, plus matching wastes, trims and a select range of tapware, so more of the job comes from one place.",
+        body: "A bathroom or laundry refresh is the classic Currimundi reno. We carry the wall and floor tiles, plus matching wastes, trims and custom-made vanities, so more of the job comes from one place.",
         href: "/shop/tiles?f=location-use:bathroom",
         hrefLabel: "Bathroom tiles",
       },
@@ -1233,7 +1229,7 @@ export const SUBURBS: Record<string, SuburbSeo> = {
       },
       {
         title: "Bathrooms & ensuites",
-        body: "Large-format wall and floor tiles make compact bathrooms feel bigger and are quicker for your tiler to lay, with fewer grout lines to keep clean. We carry the matching wastes and tapware too.",
+        body: "Large-format wall and floor tiles make compact bathrooms feel bigger and are quicker for your tiler to lay, with fewer grout lines to keep clean. We carry the matching wastes, trims and custom-made vanities too.",
         href: "/shop/tiles?f=location-use:bathroom",
         hrefLabel: "Bathroom tiles",
       },
@@ -1306,7 +1302,7 @@ export const SUBURBS: Record<string, SuburbSeo> = {
       { q: "Do you deliver tiles to Meridan Plains?", a: "Yes, we deliver right across Meridan Plains, just tell us your street for a delivery quote, or collect from our Baringa showroom only a few minutes away." },
       { q: "How far is your showroom from Meridan Plains?", a: "About an eight-minute drive via Caloundra Road to Baringa, easy to pop in, see full-size boards and take samples home." },
       { q: "I've just built in Meridan Plains, what tiles suit a new home here?", a: "For new coastal homes we lean on through-body porcelain: it handles salt air and humidity with almost no upkeep. Large-format floors keep open-plan living calm, and slip-rated porcelain is ideal for alfresco and pool areas." },
-      { q: "Can you help match tiles across my whole house?", a: "Yes, bring your plans or a photo in and we'll help you run a consistent look through floors, bathrooms, laundry, splashback and outdoor areas, with matching wastes, tapware and trims." },
+      { q: "Can you help match tiles across my whole house?", a: "Yes, bring your plans or a photo in and we'll help you run a consistent look through floors, bathrooms, laundry, splashback and outdoor areas, with matching wastes, trims and custom-made vanities." },
       { q: "Do you supply tilers and builders in Meridan Plains?", a: "Yes. As well as retail customers we run a trade partner program for tilers and boutique builders, with trade pricing and online ordering, just get in touch or apply through the Trade area of our site." },
     ],
     nearby: ["Little Mountain", "Caloundra West", "Currimundi", "Baringa", "Aura", "Kawana"],
@@ -1358,7 +1354,7 @@ export const SUBURBS: Record<string, SuburbSeo> = {
       { q: "Do you deliver tiles to Birtinya and Kawana?", a: "Yes, we deliver across Birtinya, Bokarina, Wurtulla, Warana and the Kawana suburbs, just tell us your street for a delivery quote, or collect from our Baringa showroom about twelve minutes away." },
       { q: "How far is your showroom from Birtinya?", a: "About a twelve-minute drive via Kawana Way to Baringa, handy for seeing full-size boards, big-format samples and taking a few home." },
       { q: "What tiles suit a new Birtinya home or apartment?", a: "Large-format through-body porcelain is the go: understated, low-maintenance and it handles salt air and humidity. It opens up apartments and townhouses, and slip-rated outdoor porcelain works on balconies and around pools." },
-      { q: "Can you help match tiles across a whole build?", a: "Yes, bring your plans or selections in and we'll help you run a consistent look through floors, bathrooms, laundry and outdoor areas, with matching wastes, tapware and trims." },
+      { q: "Can you help match tiles across a whole build?", a: "Yes, bring your plans or selections in and we'll help you run a consistent look through floors, bathrooms, laundry and outdoor areas, with matching wastes, trims and custom-made vanities." },
       { q: "Do you supply builders and tilers around Kawana?", a: "Yes. We run a trade partner program for boutique builders and tilers, with trade pricing and online ordering, ideal for the new builds and unit fit-outs common around Birtinya. Get in touch or apply through the Trade area of our site." },
     ],
     nearby: ["Bokarina", "Wurtulla", "Warana", "Buddina", "Minyama", "Kawana", "Meridan Plains"],
@@ -1389,7 +1385,7 @@ export const SUBURBS: Record<string, SuburbSeo> = {
       },
       {
         title: "Bathrooms & ensuites",
-        body: "Bathrooms make or break a reno or a rental. We carry the wall and floor tiles, plus matching wastes and tapware, to finish a Sippy Downs bathroom cleanly and on budget.",
+        body: "Bathrooms make or break a reno or a rental. We carry the wall and floor tiles, plus matching wastes, trims and custom-made vanities, to finish a Sippy Downs bathroom cleanly and on budget.",
         href: "/shop/tiles?f=location-use:bathroom",
         hrefLabel: "Bathroom tiles",
       },
@@ -1499,7 +1495,7 @@ export const SUBURBS: Record<string, SuburbSeo> = {
       },
       {
         title: "Bathrooms & laundries",
-        body: "A bathroom or laundry refresh is the classic Coolum reno. We carry the wall and floor tiles, plus matching wastes and tapware, so the room comes together in one delivery.",
+        body: "A bathroom or laundry refresh is the classic Coolum reno. We carry the wall and floor tiles, plus matching wastes, trims and custom-made vanities, so the room comes together in one delivery.",
         href: "/shop/tiles?f=location-use:bathroom",
         hrefLabel: "Bathroom tiles",
       },
@@ -1551,7 +1547,7 @@ export const SUBURBS: Record<string, SuburbSeo> = {
       },
       {
         title: "Resort-style bathrooms",
-        body: "For a Noosa ensuite we carry large-format wall and floor tiles, natural stone-looks and the matching wastes and tapware, so a resort-style bathroom comes together in one considered scheme.",
+        body: "For a Noosa ensuite we carry large-format wall and floor tiles, natural stone-looks and the matching wastes, trims and custom-made vanities, so a resort-style bathroom comes together in one considered scheme.",
         href: "/shop/tiles?f=location-use:bathroom",
         hrefLabel: "Bathroom tiles",
       },
@@ -1566,7 +1562,7 @@ export const SUBURBS: Record<string, SuburbSeo> = {
       { q: "Do you deliver tiles to Noosa and Noosaville?", a: "Yes, we deliver right up to Noosa, Noosaville, Noosa Heads and the surrounding beaches from our Baringa base, just tell us your street for a delivery quote." },
       { q: "How far is your showroom from Noosa?", a: "About a fifty-minute drive south via the Sunshine Motorway to Baringa. Most Noosa customers have their tiles delivered, though you're welcome to visit the showroom to see full-size boards and choose in person first." },
       { q: "What tiles suit a premium Noosa home?", a: "Large-format through-body porcelain and natural stone-looks give the calm, understated Noosa look while handling salt air with almost no upkeep. Slip-rated outdoor porcelain works beautifully around decks and pools." },
-      { q: "Can you help match tiles across a whole build?", a: "Yes, send your plans or selections and we'll help you run a consistent look through floors, bathrooms, laundry and outdoor areas, with matching wastes, tapware and trims, then deliver to Noosa." },
+      { q: "Can you help match tiles across a whole build?", a: "Yes, send your plans or selections and we'll help you run a consistent look through floors, bathrooms, laundry and outdoor areas, with matching wastes, trims and custom-made vanities, then deliver to Noosa." },
       { q: "Do you supply builders and tilers in Noosa?", a: "Yes. We run a trade partner program for boutique builders and tilers, with trade pricing and online ordering, ideal for the custom builds common in Noosa. Get in touch or apply through the Trade area of our site." },
     ],
     nearby: ["Noosa Heads", "Tewantin", "Sunshine Beach", "Sunrise Beach", "Peregian Beach", "Cooroy"],
@@ -1597,7 +1593,7 @@ export const SUBURBS: Record<string, SuburbSeo> = {
       },
       {
         title: "Value bathrooms & laundries",
-        body: "Redoing a bathroom or laundry is the classic Nambour reno. We carry good-value wall and floor tiles, plus matching wastes and tapware, so you finish the room well without overspending.",
+        body: "Redoing a bathroom or laundry is the classic Nambour reno. We carry good-value wall and floor tiles, plus matching wastes, trims and custom-made vanities, so you finish the room well without overspending.",
         href: "/shop/tiles?f=location-use:bathroom",
         hrefLabel: "Bathroom tiles",
       },
@@ -1655,7 +1651,7 @@ export const SUBURBS: Record<string, SuburbSeo> = {
       },
       {
         title: "Character renovations",
-        body: "Palmwoods cottages renovate beautifully. We carry the wall and floor tiles, feature tiles and matching wastes and tapware to give a hinterland home warmth without losing its character.",
+        body: "Palmwoods cottages renovate beautifully. We carry the wall and floor tiles, feature tiles and matching wastes, trims and custom-made vanities to give a hinterland home warmth without losing its character.",
         href: "/shop/tiles?f=location-use:bathroom",
         hrefLabel: "Bathroom tiles",
       },
@@ -1765,7 +1761,7 @@ export const SUBURBS: Record<string, SuburbSeo> = {
       },
       {
         title: "One stop for the whole job",
-        body: "Floors, bathroom walls, splashbacks, laundry and the matching wastes and tapware, all from one place, so your Beerwah project comes together without chasing parts across town.",
+        body: "Floors, bathroom walls, splashbacks, laundry and the matching wastes, trims and custom-made vanities, all from one place, so your Beerwah project comes together without chasing parts across town.",
         href: "/shop",
         hrefLabel: "Shop everything",
       },
@@ -1917,7 +1913,7 @@ export const SUBURBS: Record<string, SuburbSeo> = {
       },
       {
         title: "Easy bathrooms & laundries",
-        body: "Large-format wall and floor tiles make compact new-build bathrooms and laundries feel bigger and quicker to lay, with fewer grout lines to keep clean. We carry the matching wastes and tapware too.",
+        body: "Large-format wall and floor tiles make compact new-build bathrooms and laundries feel bigger and quicker to lay, with fewer grout lines to keep clean. We carry the matching wastes, trims and custom-made vanities too.",
         href: "/shop/tiles?f=location-use:bathroom",
         hrefLabel: "Bathroom tiles",
       },
@@ -1975,7 +1971,7 @@ export const SUBURBS: Record<string, SuburbSeo> = {
       },
       {
         title: "Ensuites & bathrooms",
-        body: "Large-format walls and floors make ensuites feel like a retreat, with fewer grout lines and a clean, calm look. We carry the matching wastes and tapware to finish the scheme.",
+        body: "Large-format walls and floors make ensuites feel like a retreat, with fewer grout lines and a clean, calm look. We carry the matching wastes, trims and custom-made vanities to finish the scheme.",
         href: "/shop/tiles?f=location-use:bathroom",
         hrefLabel: "Bathroom tiles",
       },
@@ -2027,7 +2023,7 @@ export const SUBURBS: Record<string, SuburbSeo> = {
       },
       {
         title: "Splashbacks & features",
-        body: "A glass mosaic or a subway splashback adds a coastal accent to a kitchen or bathroom. We carry the feature tiles and the matching wastes and tapware to pull the beach-house look together.",
+        body: "A glass mosaic or a subway splashback adds a coastal accent to a kitchen or bathroom. We carry the feature tiles and the matching wastes, trims and custom-made vanities to pull the beach-house look together.",
         href: "/shop/tiles?f=location-use:splashback",
         hrefLabel: "Splashback tiles",
       },
