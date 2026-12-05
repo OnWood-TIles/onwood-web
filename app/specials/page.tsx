@@ -16,7 +16,7 @@ import { SPECIALS_ENABLED } from "../../lib/flags";
 export const metadata: Metadata = {
   title: "Specials",
   description:
-    "OnWood Tiles specials: 10% off tile trims, tiling tools, floor wastes and everyday wall and floor tiles. Buy online with delivery, or pick up free from Baringa.",
+    "OnWood Tiles specials on Aspect, Arco, Norcia, Sirolo and Relic tiles and selected tiling tools. Buy online with delivery, or pick up free from Baringa.",
   alternates: { canonical: "https://onwoodtiles.com.au/specials" },
 };
 
@@ -63,10 +63,10 @@ function feedToSpecial(r: WebsiteRange): Special | null {
 
 // How products on special are grouped on the page (by website department), in this order.
 const GROUPS: { key: string; title: string; match: (d?: string | null) => boolean; href?: string; hrefLabel?: string }[] = [
-  { key: "tiles", title: "Everyday tiles", match: (d) => d === "tiles", href: "/shop/tiles", hrefLabel: "All tiles" },
+  { key: "tiles", title: "Tiles", match: (d) => d === "tiles", href: "/shop/tiles", hrefLabel: "All tiles" },
   { key: "trims", title: "Tile trims", match: (d) => d === "trims", href: "/blog/tile-trims-guide", hrefLabel: "Which trim do I need?" },
   { key: "wastes", title: "Floor wastes", match: (d) => d === "wastes" },
-  { key: "tools", title: "Tools & tiling supplies", match: (d) => d === "accessories" },
+  { key: "tools", title: "Tiling tools", match: (d) => d === "accessories" },
   { key: "other", title: "More specials", match: (d) => !["tiles", "trims", "wastes", "accessories"].includes(d ?? "") },
 ];
 

@@ -235,14 +235,14 @@ export const COLLECTIONS: Collection[] = [
 
 // Homepage specials band. The pre-opening special (2026-12-05): no end date, runs until Reagan changes it.
 export const SPECIALS_TEASER = {
-  eyebrow: "On now · Pre-opening special",
-  headA: "10% off trims,",
-  headB: "tools & everyday tiles.",
-  sub: "While we get the Baringa showroom ready, every tile trim, tool and floor waste is 10% off, plus a few everyday wall and floor tiles. Buy online, or give us a call.",
-  chips: ["Trims, tools & floor wastes", "Aspect, Cottesloe & Foundry tiles"],
+  eyebrow: "On now · Pre-opening specials",
+  headA: "Tile specials",
+  headB: "& tiler's tools.",
+  sub: "While we get the Baringa showroom ready, we've marked down Aspect, Arco, Norcia, Sirolo and Relic tiles, plus a few of the tools tilers reach for every day. Buy online, or give us a call.",
+  chips: ["Aspect, Arco, Norcia, Sirolo & Relic", "Selected tiling tools"],
   cta: { label: "Shop the specials", href: "/specials" },
   badge: { pct: "10%", label: "OFF" },
-  card: { name: "Aspect walls + Cottesloe floor", was: "", now: "Now 10% off" },
+  card: { name: "Aspect white wall tiles", was: "", now: "Now on special" },
   image: "/images/specials/bathroom-bundle.webp",
   tile: "https://onwoodtiles.com.au/images/tileone/aspect-300x450-gloss.webp?v=1",
 };
@@ -370,7 +370,7 @@ export const SPECIALS_PAGE = {
   eyebrow: "On now · Pre-opening",
   title: "Pre-opening",
   titleAccent: ".",
-  sub: "10% off every tile trim, tool and floor waste we sell, plus a few everyday wall and floor tiles, while we get the showroom ready. The prices below already include the discount. Buy online or give us a call.",
+  sub: "Selected tiles and tiling tools, marked down while we get the showroom ready. The prices below already include the discount. Buy online or give us a call.",
   // A countdown says the offer ends on a date. Only switch it on for a special that really does.
   countdown: false,
   // Hand-written feature cards (big room photos). Products on special in OnWood HQ list themselves below.
@@ -405,7 +405,7 @@ export const SPECIALS_PAGE = {
     "Prices are GST inclusive. The special applies to the products marked on special and runs until we change or end it. See the terms below.",
   termsTitle: "Specials terms & conditions",
   terms: [
-    "The pre-opening special takes 10% off the normal website price of the products marked on special: tile trims, tiling tools and supplies, floor wastes, and selected everyday tiles from the Aspect, Cottesloe and Foundry ranges. The special price is shown on each product.",
+    "Specials apply only to the products marked on special: selected tiles from the Aspect, Arco, Norcia, Sirolo and Relic ranges, and selected tiling tools. The special price, and the normal price it replaces, are shown on each product.",
     "The special has no set end date. OnWood Tiles may change, extend or end it, or change which products are included, at any time. The price that applies is the one shown when you place your order.",
     "Prices are in Australian dollars and include GST. Tiles are priced per square metre and sold in full boxes; trims are priced per length; other products are priced per item or pack, as shown.",
     "Delivery is charged separately and shown at checkout before you pay. Pickup from our Baringa showroom is free.",
