@@ -501,27 +501,6 @@ export const DEPARTMENT_SEO: Record<string, DepartmentSeo> = {
       { q: "Can stone cladding go on an existing wall?", a: "In many cases yes, with the right preparation and adhesive for the surface. Talk to us about your wall and we'll advise on what's needed." },
     ],
   },
-  tapware: {
-    eyebrow: "Shop tapware",
-    h1: "Kitchen & Bathroom Tapware",
-    intro: [
-      "Pull the room together with tapware that matches your tiles and finishes: designer kitchen and bathroom mixer taps, including statement bridge mixers, in classic chrome, warm brushed brass and copper. Chosen to coordinate with our wastes, tiles and accessories so your fittings feel considered.",
-    ],
-    metaTitle: "Tapware | Kitchen & Bathroom Mixer Taps",
-    metaDescription:
-      "Designer kitchen and bathroom tapware, including mixer taps and bridge mixers in chrome, brushed brass and copper. Supply only from our Sunshine Coast showroom.",
-    links: [
-      { label: "Shop wastes & grates", href: "/shop/wastes" },
-      { label: "Shop tiles", href: "/shop/tiles" },
-      { label: "Browse the gallery", href: "/gallery" },
-    ],
-    faqs: [
-      { q: "What finishes does your tapware come in?", a: "Chrome, brushed brass and brushed copper, chosen to coordinate with our wastes, grates and tiles so your fittings feel like a set." },
-      { q: "Do you have tapware for both the kitchen and bathroom?", a: "Yes. Our range covers kitchen mixers and statement bridge mixers as well as bathroom tapware, all in coordinating finishes." },
-      { q: "Can you help me match tapware to my tiles?", a: "Absolutely. Bring your tile selections into the Baringa showroom and we'll help you coordinate finishes across your taps, wastes and tiles." },
-      { q: "Are you supply only?", a: "Yes, we're supply only across the Sunshine Coast, with delivery to your suburb or collection from Baringa. We don't install, but we're always happy to help you choose." },
-    ],
-  },
   vanities: {
     eyebrow: "Shop vanities",
     h1: "Bathroom Vanities, Built Your Way",

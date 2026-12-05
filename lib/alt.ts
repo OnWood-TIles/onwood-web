@@ -11,7 +11,6 @@ const DEPT_NOUN: Record<string, string> = {
   tiles: "tile",
   flooring: "flooring",
   carpet: "carpet",
-  tapware: "tapware",
   basins: "basin",
   trims: "trim tile",
   adhesives: "adhesive",

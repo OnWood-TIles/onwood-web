@@ -66,7 +66,7 @@ export default function VisionBoardTeaser() {
         </Reveal>
         <Reveal delay={0.1}>
           <p style={{ color: "#4a5560", fontSize: 16, lineHeight: 1.7, margin: "0 auto", maxWidth: 600 }}>
-            Watch real tiles, natural stone, timber and tapware fly onto a live Antikella-topped board and come together, look by look. Start from a warm Mediterranean or coastal collection, or build your own.
+            Watch real tiles, natural stone, timber and benchtops fly onto a live Antikella-topped board and come together, look by look. Start from a warm Mediterranean or coastal collection, or build your own.
           </p>
         </Reveal>
 

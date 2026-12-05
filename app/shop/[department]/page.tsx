@@ -89,7 +89,7 @@ export default async function DepartmentPage({
   // mega-menu "in focus" tile in lib/onbase/client.ts). No href = no "In focus" chip (tools, trims, wastes:
   // the photo is the whole kit or a styled scene, not one product).
   const FIXED_HERO: Record<string, { image: string; alt: string; name?: string; href?: string }> = {
-    trims: { image: "/images/bat/trims/guide-hob.webp", alt: "Solid brass half round tile trim finishing a green tiled bath hob, with matching brass tapware" },
+    trims: { image: "/images/bat/trims/guide-hob.webp", alt: "Solid brass half round tile trim finishing a green tiled bath hob" },
     wastes: { image: "/images/bat/wastes/round-insert-chrome.webp?v=2", alt: "A chrome round tile insert floor waste set flush in a tiled shower floor" },
     accessories: { image: "/images/bat/tools/range-tools.webp", alt: "Tiling tools on a freshly tiled floor: notched trowel, grout float, levelling clips and pliers, caulking gun, tile nippers, knee pads, sponge and grout clean-up bucket" },
   };
@@ -154,7 +154,7 @@ export default async function DepartmentPage({
   // Closing utility panels (the trio the design finishes on).
   const UTILITY = [
     { name: "Tile calculator", tagline: "How many boxes will you need?", body: "Give us your square metres, we will add the cuts and wastage.", cta: "Work out my order", href: "/calculator" },
-    { name: "Vision board", tagline: "Build the whole room, tile by tile", body: "Tiles, stone, timber and tapware on one live board you can share.", cta: "Start a board", href: "/vision-board" },
+    { name: "Vision board", tagline: "Build the whole room, tile by tile", body: "Tiles, stone, timber and benchtops on one live board you can share.", cta: "Start a board", href: "/vision-board" },
     { name: "Baringa showroom", tagline: "See the finishes in the flesh", body: `New showroom opening soon at ${SHOP.street}, ${SHOP.suburb}. Get in touch and we will help you match finishes and organise samples.`, cta: "Book a visit", href: "/book" },
   ];
 

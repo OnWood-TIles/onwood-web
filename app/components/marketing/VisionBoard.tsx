@@ -2465,7 +2465,7 @@ export default function VisionBoard({
             >
               {abiData === null
                 ? ""
-                : `${metalResults.length} ABI Interiors finishes for tapware, handles & hardware. Colours are a guide only.`}
+                : `${metalResults.length} metal finishes for handles and hardware. Colours are a guide only.`}
             </p>
           </div>
         ) : activeTab === "tiles" ? (

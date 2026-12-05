@@ -7,7 +7,7 @@ import VisionBoard from "../components/marketing/VisionBoard";
 export const metadata: Metadata = {
   title: "Vision Board — design your space online",
   description:
-    "Build your look with OnWood Tiles' free vision board: lay real tiles, natural stone, timber, benchtops and tapware onto a live board and see it come together. A Sunshine Coast tile studio in Baringa.",
+    "Build your look with OnWood Tiles' free vision board: lay real tiles, natural stone, timber, benchtops and paint colours onto a live board and see it come together. A Sunshine Coast tile studio in Baringa.",
 };
 
 const eyebrow: React.CSSProperties = {
@@ -36,7 +36,7 @@ export default function VisionBoardPage() {
           </Reveal>
           <Reveal delay={0.12}>
             <p style={{ color: "#5a6067", fontSize: 17, lineHeight: 1.7, margin: "20px auto 0", maxWidth: 620 }}>
-              Lay real tiles, natural stone, timber, benchtops and tapware onto a live board and see the whole look come together. Pick from across the range, arrange your board, then send it to yourself or bring it in to the showroom.
+              Lay real tiles, natural stone, timber, benchtops and paint colours onto a live board and see the whole look come together. Pick from across the range, arrange your board, then send it to yourself or bring it in to the showroom.
             </p>
           </Reveal>
         </section>

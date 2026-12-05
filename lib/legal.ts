@@ -41,7 +41,7 @@ export const TERMS_OF_SERVICE: LegalDoc = {
   eyebrow: "Terms of Service",
   title: "Terms of Service",
   intro:
-    "These terms apply when you buy tiles, flooring, tapware, accessories or related products from OnWood Tiles. They explain how we quote, take orders, take payment and stand behind what we sell. Please read them before you place an order. Nothing in these terms takes away any rights you have under the Australian Consumer Law.",
+    "These terms apply when you buy tiles, flooring, vanities, accessories or related products from OnWood Tiles. They explain how we quote, take orders, take payment and stand behind what we sell. Please read them before you place an order. Nothing in these terms takes away any rights you have under the Australian Consumer Law.",
   sections: [
     {
       id: "about",
