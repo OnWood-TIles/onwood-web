@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { autoNotCounted } from "../../lib/noTrack";
 
 // Login form with a show/hide toggle so the $ in the password is visible, and
 // autofill disabled so a previously-saved password can't be submitted silently.
@@ -8,7 +9,8 @@ export default function StaffLoginForm({ next }: { next: string }) {
   const [show, setShow] = useState(false);
 
   return (
-    <form action="/api/preview-login" method="post" autoComplete="off">
+    // Signing in as staff also stops this device being counted in the visitor numbers (lib/noTrack.ts).
+    <form action="/api/preview-login" method="post" autoComplete="off" onSubmit={() => autoNotCounted()}>
       <input type="hidden" name="next" value={next} />
       <div style={{ position: "relative", marginBottom: 12 }}>
         <input

@@ -1,11 +1,13 @@
 "use client";
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { notCounted } from "../../lib/noTrack";
 
 // Fires a lightweight "I'm here" heartbeat so staff can see live visitors on
 // /admin/analytics. One random id per tab (sessionStorage), a ping on every
 // route change and every 15s while the tab is visible. Internal areas are
-// skipped so the count reflects real customers, not staff / trade partners.
+// skipped so the count reflects real customers, not staff / trade partners, and so are staff devices
+// (lib/noTrack.ts).
 
 const SKIP = ["/admin", "/staff", "/trade", "/debug", "/kitchen-sink", "/floor-scores-editor"];
 
@@ -27,7 +29,7 @@ export default function PresenceBeacon() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (SKIP.some((p) => pathname === p || pathname.startsWith(p + "/"))) return;
+    if (notCounted() || SKIP.some((p) => pathname === p || pathname.startsWith(p + "/"))) return;
     const id = getSessionId();
 
     const ping = () => {

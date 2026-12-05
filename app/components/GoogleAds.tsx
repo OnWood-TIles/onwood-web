@@ -3,9 +3,10 @@ import { useEffect, useRef, useState } from "react";
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { ADS_ID, adsOptedOut, adsSkipped, trackConversion } from "../../lib/ads";
+import { notCounted } from "../../lib/noTrack";
 
 // Loads the Google tag for Google Ads (lib/ads.ts) on public pages, unless this browser turned advertising
-// cookies off on the Privacy Policy page. Counts page views as the visitor moves around (for remarketing)
+// cookies off on the Privacy Policy page or is a staff device (lib/noTrack.ts). Counts page views as the visitor moves around (for remarketing)
 // and a "call" conversion whenever a phone number link is tapped.
 
 export default function GoogleAds() {
@@ -14,7 +15,7 @@ export default function GoogleAds() {
   const first = useRef(true);
 
   useEffect(() => {
-    if (ADS_ID && !adsOptedOut() && !adsSkipped(pathname)) setOn(true);
+    if (ADS_ID && !adsOptedOut() && !notCounted() && !adsSkipped(pathname)) setOn(true);
   }, [pathname]);
 
   // The tag counts the first page itself; later client-side navigations are sent here.

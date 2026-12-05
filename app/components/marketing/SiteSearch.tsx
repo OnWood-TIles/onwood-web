@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { cartSessionKey } from "../../../lib/cartTracking";
+import { notCounted } from "../../../lib/noTrack";
 
 // Global storefront search: a nav trigger that opens an overlay searching
 // products, guides and pages via /api/search (debounced, grouped results). Each finished search (the final
@@ -30,7 +31,7 @@ export default function SiteSearch({ variant = "icon" }: { variant?: "icon" | "m
   const flush = (clicked?: Result) => {
     const p = pending.current;
     pending.current = null;
-    if (!p) return;
+    if (!p || notCounted()) return; // staff device (lib/noTrack.ts)
     try {
       fetch("/api/search-log", {
         method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,

@@ -10,6 +10,8 @@
 // What we send matches the Privacy Policy (section 6): the action, plus the order number and value for a
 // purchase. Never names, emails or phone numbers (no enhanced conversions).
 
+import { notCounted } from "./noTrack";
+
 const DEFAULT_ADS_ID = "AW-18614503276";
 const DEFAULT_CONVERSIONS = "purchase=MteVCLipvsUdEOyOi6xF,lead=TY5qCJH-usUdEOyOi6xF,call=8X7sCKyEwMUdEOyOi6xF";
 
@@ -60,7 +62,7 @@ export function setAdsOptOut(off: boolean) {
 
 export function trackConversion(kind: Conversion, opts: { value?: number; transactionId?: string } = {}) {
   const g = gtag();
-  if (!ADS_ID || !g || adsOptedOut()) return;
+  if (!ADS_ID || !g || adsOptedOut() || notCounted()) return;
   const label = LABELS[kind] ?? (kind === "purchase" || kind === "call" ? undefined : LABELS.lead);
   if (!label) return;
   g("event", "conversion", {

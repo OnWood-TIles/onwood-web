@@ -4,6 +4,7 @@ import MarketingNav from "../components/marketing/MarketingNav";
 import MarketingFooter from "../components/marketing/MarketingFooter";
 import { getNav, getTaxonomy } from "../../lib/onbase/client";
 import NavDesigner from "./NavDesigner";
+import CountThisDevice from "./CountThisDevice";
 
 export const metadata: Metadata = { title: "Site Admin", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
@@ -36,6 +37,7 @@ export default async function AdminPage() {
           Design the site&apos;s main menu. An item can be a simple link, or a popup with entries built from your
           OnBase shop departments and categories. Changes go live the moment you save.
         </p>
+        <CountThisDevice />
         <NavDesigner initialItems={items} taxonomy={taxonomy} />
       </main>
       <MarketingFooter />

@@ -1,4 +1,5 @@
 "use client";
+import { notCounted } from "./noTrack";
 
 // Cart + checkout progress for Reports -> Online shop in OnBase (and the abandoned cart reminders once the
 // customer types their email at checkout). A random id per browser cart, kept in localStorage; each step
@@ -9,6 +10,7 @@ export type CartStep = "CART" | "CHECKOUT" | "DETAILS" | "DELIVERY" | "PAY" | "P
 const KEY = "ow_cart_sid";
 
 export function cartSessionKey(): string {
+  if (notCounted()) return ""; // staff device (lib/noTrack.ts): no cart events, searches or PAID mark
   try {
     let k = window.localStorage.getItem(KEY);
     if (!k || !/^[A-Za-z0-9_-]{12,64}$/.test(k)) {
