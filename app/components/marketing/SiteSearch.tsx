@@ -48,7 +48,7 @@ export default function SiteSearch({ variant = "icon" }: { variant?: "icon" | "m
   useEffect(() => {
     if (!open) return;
     const t = setTimeout(() => inputRef.current?.focus(), 30);
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { flush(); setOpen(false); } };
     window.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
     return () => { clearTimeout(t); window.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
