@@ -62,12 +62,14 @@ export default async function RegionPage({ params }: { params: Promise<Params> }
   const where = regionIn(r);
   const townList = r.towns.map((t) => t.name);
   const townsText = townList.length > 1 ? `${townList.slice(0, -1).join(", ")} and ${townList[townList.length - 1]}` : townList[0];
-  const sampleText = s ? `${s.quantity} m² of ${s.name} (600 x 600 mm) porcelain floor tiles: ${s.boxes} boxes, about ${s.weightKg} kg, on ${(s.pallets || 1) === 1 ? "one pallet" : `${s.pallets} pallets`}` : "about 20 m² of porcelain floor tiles (600 x 600 mm) on one pallet";
+  const sampleName = s ? `${s.quantity} m² of ${s.name} (600 x 600 mm) porcelain floor tiles` : "about 20 m² of porcelain floor tiles (600 x 600 mm)";
+  const pallets = (s?.pallets || 1) === 1 ? "one pallet" : `${s!.pallets} pallets`;
+  const sampleDetail = s ? `${s.boxes} boxes weighing about ${s.weightKg} kg on ${pallets}` : "on one pallet";
 
   // Price questions answered from the live table, so the FAQ never disagrees with it.
   const priceFaqs = priced.slice(0, 3).map((t) => ({
     q: `How much is tile delivery to ${t.name}?`,
-    a: `For ${sampleText}, delivery to a home in ${t.name} is ${money(t.home)} including GST, ${money(t.business)} to a business with a forklift, or ${money(t.site)} to a building site without a forklift. Your exact price shows in the cart as soon as you enter your postcode, and bigger orders cost less per square metre to send.`,
+    a: `For ${sampleName} (${s ? `${s.boxes} boxes on ${pallets}` : "one pallet"}), delivery to a home in ${t.name} is ${money(t.home)} including GST, ${money(t.business)} to a business with a forklift, or ${money(t.site)} to a building site without a forklift. Your exact price shows in the cart as soon as you enter your postcode, and bigger orders cost less per square metre to send.`,
   }));
   const faqs = [...priceFaqs, ...r.faqs];
 
@@ -147,7 +149,7 @@ export default async function RegionPage({ params }: { params: Promise<Params> }
           <p style={eyebrow}>Real delivery prices</p>
           <h2 style={h2}>What delivery costs to {where}</h2>
           <p style={lead}>
-            Example order: {sampleText}, delivered by Mainfreight. Prices include GST and come from the same calculator as our checkout, updated daily.
+            Example order: {sampleName}, {sampleDetail}, delivered by Mainfreight. Prices include GST and come from the same calculator as our checkout, updated daily.
           </p>
           <div className="rg-table" role="table" aria-label={`Delivery prices to ${where}`}>
             <div className="rg-row rg-head" role="row">
