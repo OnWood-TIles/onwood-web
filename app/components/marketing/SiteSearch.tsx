@@ -2,9 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { cartSessionKey } from "../../../lib/cartTracking";
 
 // Global storefront search: a nav trigger that opens an overlay searching
-// products, guides and pages via /api/search (debounced, grouped results).
+// products, guides and pages via /api/search (debounced, grouped results). Each finished search (the final
+// words, how many results, which one they opened) goes to Reports -> Online shop via /api/search-log.
 type Result = { name: string; url: string; sub?: string; image?: string | null };
 type Res = { products: Result[]; guides: Result[]; pages: Result[] };
 const EMPTY: Res = { products: [], guides: [], pages: [] };
@@ -23,6 +25,25 @@ export default function SiteSearch({ variant = "icon" }: { variant?: "icon" | "m
   const [res, setRes] = useState<Res>(EMPTY);
   const [loading, setLoading] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  // The search being typed: logged when they open a result, close the search, start a different search or leave.
+  const pending = useRef<{ term: string; results: number } | null>(null);
+  const flush = (clicked?: Result) => {
+    const p = pending.current;
+    pending.current = null;
+    if (!p) return;
+    try {
+      fetch("/api/search-log", {
+        method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
+        body: JSON.stringify({ sessionKey: cartSessionKey(), term: p.term, results: p.results, clicked: clicked?.name, clickedUrl: clicked?.url }),
+      }).catch(() => {});
+    } catch { /* offline */ }
+  };
+  useEffect(() => {
+    if (!open) return;
+    const onHide = () => flush();
+    window.addEventListener("pagehide", onHide);
+    return () => window.removeEventListener("pagehide", onHide);
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -40,14 +61,18 @@ export default function SiteSearch({ variant = "icon" }: { variant?: "icon" | "m
     const t = setTimeout(async () => {
       try {
         const r = await fetch(`/api/search?q=${encodeURIComponent(term)}`);
-        setRes(await r.json());
+        const data = (await r.json()) as Res;
+        setRes(data);
+        const p = pending.current, lower = term.toLowerCase();
+        if (p && !(lower.startsWith(p.term.toLowerCase()) || p.term.toLowerCase().startsWith(lower))) flush(); // a new search, not more letters
+        pending.current = { term, results: (data.products?.length ?? 0) + (data.guides?.length ?? 0) + (data.pages?.length ?? 0) };
       } catch { setRes(EMPTY); }
       setLoading(false);
     }, 180);
     return () => clearTimeout(t);
   }, [q]);
 
-  const close = () => { setOpen(false); setQ(""); setRes(EMPTY); };
+  const close = () => { flush(); setOpen(false); setQ(""); setRes(EMPTY); };
   const total = res.products.length + res.guides.length + res.pages.length;
   const short = q.trim().length < 2;
 
@@ -56,7 +81,7 @@ export default function SiteSearch({ variant = "icon" }: { variant?: "icon" | "m
       <div className="ss-group">
         <div className="ss-gtitle">{title}</div>
         {items.map((it) => (
-          <a key={it.url} href={it.url} className="ss-row" onClick={close}>
+          <a key={it.url} href={it.url} className="ss-row" onClick={() => { flush(it); close(); }}>
             {thumb ? (
               <span className="ss-thumb">
                 {it.image ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={it.image} alt="" /> : null}

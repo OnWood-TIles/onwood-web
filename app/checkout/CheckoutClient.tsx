@@ -106,13 +106,13 @@ export default function CheckoutClient({ pickupAddress, cancelled }: { pickupAdd
   const validEmail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email.trim());
   useEffect(() => {
     if (!ready || !validEmail || !items.length) return;
-    const t = setTimeout(() => trackCart("DETAILS", { email: d.email.trim(), name: d.name.trim(), phone: d.phone.trim(), items }), 1500);
+    const t = setTimeout(() => trackCart("DETAILS", { email: d.email.trim(), name: d.name.trim(), phone: d.phone.trim(), company: d.company.trim(), items }), 1500);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ready, validEmail, d.email, d.name, d.phone]);
+  }, [ready, validEmail, d.email, d.name, d.phone, d.company]);
   useEffect(() => {
     if (!preview || (delivering && !preview.freight)) return;
-    trackCart("DELIVERY", { fulfilment: d.fulfilment, postcode: delivering ? pc : undefined, delivery: delivering ? d.delivery : undefined, freightInc: preview.freightInc, items });
+    trackCart("DELIVERY", { fulfilment: d.fulfilment, postcode: delivering ? pc : undefined, suburb: delivering ? d.suburb.trim() : undefined, delivery: delivering ? d.delivery : undefined, freightInc: preview.freightInc, items });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [preview]);
 
@@ -127,7 +127,7 @@ export default function CheckoutClient({ pickupAddress, cancelled }: { pickupAdd
     if (!preview) return fail(previewErr || "We're still working out your total. Please try again in a moment.");
     if (!agree) return fail("Please tick to agree to our Terms of Sale.");
     setPaying(true);
-    trackCart("PAY", { email: d.email.trim(), name: d.name.trim(), phone: d.phone.trim(), items });
+    trackCart("PAY", { email: d.email.trim(), name: d.name.trim(), phone: d.phone.trim(), company: d.company.trim(), suburb: delivering ? d.suburb.trim() : undefined, wantedBy: d.when === "date" ? d.neededBy : "asap", notes: d.notes.trim(), items });
     try {
       const r = await fetch("/api/checkout", {
         method: "POST", headers: { "Content-Type": "application/json" },

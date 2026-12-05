@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useQuoteCart, updateQuote, removeQuote, clearQuote, replaceQuote, type QuoteItem } from "../../lib/quoteCart";
-import { adoptCartSession } from "../../lib/cartTracking";
+import { adoptCartSession, trackCart } from "../../lib/cartTracking";
 import { trackConversion } from "../../lib/ads";
 import { coveragePerUnit, hasBoxes, roundUpToBox, stepQty, unitLabel, unitsForArea, boxesFor } from "../../lib/boxQty";
 import MarketingConsent, { MARKETING_CONSENT_TEXT } from "../components/marketing/MarketingConsent";
@@ -109,6 +109,13 @@ export default function CartClient({ pickupAddress }: { pickupAddress: string })
   const [freight, setFreight] = useState<FreightResult | null>(null);
   const [showQuote, setShowQuote] = useState(false);
   useEffect(() => { const d = loadDraft(); setPostcode(d.postcode); setDelivery(d.delivery); setFulfilment(d.fulfilment); }, []);
+  // Reports -> Online shop: where this shopper is and what delivery cost them (lib/cartTracking.ts)
+  useEffect(() => {
+    if (!freight || !items.length) return;
+    const delivering = fulfilment === "DELIVERY";
+    trackCart("CART", { items, postcode: freight.postcode, area: freight.location ?? undefined, fulfilment, delivery: delivering ? freight.delivery : undefined, freightInc: delivering ? bestDelivery(freight)?.priceInc : undefined });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [freight, fulfilment]);
   // "Return to your cart" from a reminder email: /cart?restore=<token> rebuilds the saved cart
   const [restored, setRestored] = useState<"" | "ok" | "paid" | "fail">("");
   useEffect(() => {
