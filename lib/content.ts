@@ -245,6 +245,18 @@ export const SPECIALS_TEASER = {
   card: { name: "Aspect white wall tiles", was: "", now: "Now on special" },
   image: "/images/specials/bathroom-bundle.webp",
   tile: "https://onwoodtiles.com.au/images/tileone/aspect-300x450-gloss.webp?v=1",
+  // While this product is on special the band leads with its LIVE price (app/page.tsx fills {now} {was} {pct}).
+  lead: {
+    slug: "aspect-36-gloss-rectified",
+    eyebrow: "On now · Super specials",
+    headA: "Aspect white gloss,",
+    headB: "now {now}/m².",
+    sub: "Our crisp 300 x 600 rectified white wall tile at its sharpest price, plus 30% off every Sirolo tile and a super price on Relic 45. Buy online, or give us a call.",
+    chips: ["Sirolo · 30% off every size", "Relic 45 · super special"],
+    cta: { label: "See the super specials", href: "/specials" },
+    badge: { pct: "{pct}%", label: "OFF" },
+    card: { name: "Aspect 36 White Gloss Rectified", was: "{was}/m²", now: "{now}/m²" },
+  },
 };
 
 export const SHOWROOM = {
@@ -375,6 +387,17 @@ export const SPECIALS_PAGE = {
   countdown: false,
   // Hand-written feature cards (big room photos). Products on special in OnWood HQ list themselves below.
   items: [] as Special[],
+  // The loud cards at the top. Prices and % off come live from each product's special in OnWood HQ; a card
+  // only shows while its product is on special. `range` = every product whose slug starts with it ("from" price).
+  superSpecials: {
+    eyebrow: "Super specials",
+    title: "Our sharpest prices",
+    items: [
+      { slug: "aspect-36-gloss-rectified", title: "Aspect 36 White Gloss", size: "300 x 600 mm rectified wall tile", line: "The crisp white wall tile every bathroom, laundry and splashback needs, at our sharpest price.", cta: "Shop Aspect" },
+      { slug: "sirolo-60-matt", range: "sirolo-", title: "Sirolo: 30% off every size", size: "Australian-made porcelain", line: "Calm Champagne Beige, Grey and White in a soft matt finish, from 300 x 300 to 600 x 600 mm, for floors and walls.", cta: "See all sizes", href: "/specials#tiles" },
+      { slug: "relic-45", title: "Relic 45", size: "450 x 450 mm floor and wall tile", line: "A grippy, matt concrete look in Pebble, Sand and Coal that's easy to live with in busy living areas.", cta: "Shop Relic 45" },
+    ] as { slug: string; range?: string; title: string; size: string; line: string; cta: string; href?: string }[],
+  },
   freeDelivery: {
     badge: "Delivery or pickup",
     title: "Delivered to your door, or pick up free.",

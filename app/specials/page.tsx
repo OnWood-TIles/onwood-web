@@ -3,6 +3,7 @@ import MarketingNav from "../components/marketing/MarketingNav";
 import MarketingFooter from "../components/marketing/MarketingFooter";
 import SpecialsHero from "../components/marketing/SpecialsHero";
 import SpecialsGrid from "../components/marketing/SpecialsGrid";
+import SuperSpecials, { type SuperSpecialCard } from "../components/marketing/SuperSpecials";
 import FreeDeliveryBand from "../components/marketing/FreeDeliveryBand";
 import ReserveBand from "../components/marketing/ReserveBand";
 import SpecialsTerms from "../components/marketing/SpecialsTerms";
@@ -81,15 +82,34 @@ export default async function SpecialsPage() {
   // Only real discounts (feedToSpecial drops a "special" that isn't cheaper than its was-price).
   const onSpecial = feed.filter((r) => !claimed.has(r.slug) && feedToSpecial(r) != null);
   const groups = GROUPS.map((g) => ({ ...g, ranges: onSpecial.filter((r) => g.match(r.department)) })).filter((g) => g.ranges.length);
+  const priceOf = (r: WebsiteRange) => {
+    const sp = r.special ?? r.swatches.find((s) => s.special)?.special ?? null;
+    if (sp?.price == null) return null;
+    const was = sp.was ?? r.price ?? null;
+    return { now: sp.price, was: was != null && was > sp.price ? was : null };
+  };
+  const superCards: SuperSpecialCard[] = SPECIALS_PAGE.superSpecials.items.flatMap((c) => {
+    const r = feed.find((x) => x.slug === c.slug);
+    const p = r ? priceOf(r) : null;
+    if (!r || !p) return [];
+    const family = c.range ? feed.filter((x) => x.slug.startsWith(c.range!)).map((x) => ({ x, p: priceOf(x) })).filter((y) => y.p) : [];
+    const low = family.length ? family.reduce((a, b) => (b.p!.now < a.p!.now ? b : a)) : null;
+    const now = low ? low.p!.now : p.now;
+    const was = low ? low.p!.was : p.was;
+    const pct = was ? Math.round((1 - now / was) * 100) : 0;
+    const image = r.swatches.find((s) => s.installedImage)?.installedImage ?? r.heroImage ?? r.swatches.find((s) => s.image)?.image ?? null;
+    return [{ key: c.slug, title: c.title, size: c.size, line: c.line, image, now: `${low ? "from " : ""}${money(now)}${unitSuffix(r.unit)}`, was: was ? `${money(was)}${unitSuffix(r.unit)}` : null, pct, href: c.href ?? `/product/${r.slug}`, cta: c.cta }];
+  });
 
   return (
     <div data-theme="terracotta" style={{ background: "var(--bg)", color: "var(--ink)" }}>
       <MarketingNav />
       <main>
         <SpecialsHero />
+        <SuperSpecials eyebrow={SPECIALS_PAGE.superSpecials.eyebrow} title={SPECIALS_PAGE.superSpecials.title} items={superCards} />
         {curated.length > 0 && <SpecialsGrid items={curated} />}
         {groups.map((g) => (
-          <section key={g.key} style={{ maxWidth: 1240, margin: "0 auto", padding: "8px 28px 44px" }}>
+          <section key={g.key} id={g.key} style={{ maxWidth: 1240, margin: "0 auto", padding: "8px 28px 44px", scrollMarginTop: 96 }}>
             <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", justifyContent: "space-between", gap: 10, marginBottom: 16 }}>
               <h2 style={{ fontFamily: "var(--font-archivo)", fontWeight: 800, fontSize: "clamp(22px,2.6vw,30px)", letterSpacing: "-.02em", margin: 0 }}>
                 {g.title} <span style={{ color: "var(--muted)", fontWeight: 600, fontSize: "0.6em" }}>({g.ranges.length})</span>

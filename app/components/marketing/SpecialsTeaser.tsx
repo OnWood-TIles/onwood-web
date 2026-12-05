@@ -9,9 +9,12 @@ import { SPECIALS_TEASER } from "../../../lib/content";
 // .refwork/tiles-sections/05-section-specials.html (exact radii, gradients,
 // shadows). The white CTA carries the reference's data-magnetic lean-to-cursor
 // behaviour (disabled under prefers-reduced-motion).
-export default function SpecialsTeaser() {
+type Lead = Partial<Pick<typeof SPECIALS_TEASER, "eyebrow" | "headA" | "headB" | "sub" | "chips" | "cta" | "badge" | "card" | "image">>;
+
+export default function SpecialsTeaser({ lead }: { lead?: Lead | null }) {
+  // lead = a product's live special (app/page.tsx); otherwise the general copy.
   const { eyebrow, headA, headB, sub, chips, cta, badge, card, image } =
-    SPECIALS_TEASER;
+    { ...SPECIALS_TEASER, ...(lead ?? {}) };
   const ctaRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
