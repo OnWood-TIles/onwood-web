@@ -25,13 +25,15 @@ const AI_SCRAPERS = [
 
 // Let search engines crawl the public pages and point them at the sitemap.
 // Private/internal areas (trade portal, staff /admin, debug tools, APIs) stay out
-// of search. Bulk AI scrapers get a blanket disallow.
+// of search, except the product photo proxy (/api/img): Google Shopping turns products down when it can't
+// fetch their photos (67 Marquis items, 2026-12-06), and the longer Allow wins over Disallow /api/.
+// Bulk AI scrapers get a blanket disallow.
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
+        allow: ["/", "/api/img"],
         disallow: ["/trade/", "/admin", "/debug", "/kitchen-sink", "/api/"],
       },
       {
