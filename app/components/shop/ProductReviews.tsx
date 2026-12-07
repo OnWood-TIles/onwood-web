@@ -5,6 +5,7 @@ import ReviewForm from "./ReviewForm";
 // Reviews section for a product page (server component). Renders the aggregate
 // header + each approved review (with any photos + a business reply), then the
 // review form below. Shown even with zero reviews so a shopper can be the first.
+// When the sizes of a product share reviews (groupName), each review names the size it was for.
 
 function formatDate(iso: string): string {
   const d = new Date(iso);
@@ -12,7 +13,7 @@ function formatDate(iso: string): string {
   return d.toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" });
 }
 
-function ReviewCard({ review }: { review: ProductReview }) {
+function ReviewCard({ review, showProduct }: { review: ProductReview; showProduct: boolean }) {
   return (
     <article style={{ padding: "24px 0", borderTop: "1px solid var(--line)" }}>
       <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
@@ -28,6 +29,12 @@ function ReviewCard({ review }: { review: ProductReview }) {
           <span style={{ fontSize: 12.5, color: "#8a8577", marginLeft: "auto" }}>{formatDate(review.createdAt)}</span>
         )}
       </div>
+
+      {showProduct && review.productName && (
+        <div style={{ marginTop: 8, fontSize: 12.5, color: "#8a8577" }}>
+          Reviewed: <span style={{ fontWeight: 700, color: "#5c5a52" }}>{review.productName}</span>
+        </div>
+      )}
 
       {review.title && (
         <h3 style={{ margin: "12px 0 0", fontFamily: "var(--font-archivo)", fontWeight: 800, fontSize: 17, letterSpacing: "-.01em" }}>
@@ -71,12 +78,14 @@ export default function ProductReviews({
   reviews,
   average,
   count,
+  groupName = null,
 }: {
   productId: string;
   productName: string;
   reviews: ProductReview[];
   average: number;
   count: number;
+  groupName?: string | null;
 }) {
   return (
     <section id="reviews" style={{ marginTop: 64, scrollMarginTop: 96 }} aria-label="Customer reviews">
@@ -91,19 +100,21 @@ export default function ProductReviews({
             {average.toFixed(1)}
           </span>
           <span style={{ fontSize: 14, color: "#8a8577" }}>
-            based on {count} {count === 1 ? "review" : "reviews"}
+            based on {count} {count === 1 ? "review" : "reviews"}{groupName ? ` across every ${groupName} size` : ""}
           </span>
         </div>
       ) : (
         <p style={{ color: "#8a8577", fontSize: 14.5, margin: "0 0 4px" }}>
-          No reviews yet. If you&rsquo;ve bought this, you could be the first.
+          {groupName
+            ? <>No reviews yet for any {groupName} size. If you&rsquo;ve bought one, you could be the first.</>
+            : <>No reviews yet. If you&rsquo;ve bought this, you could be the first.</>}
         </p>
       )}
 
       {count > 0 && (
         <div style={{ marginTop: 12, maxWidth: 780 }}>
           {reviews.map((r) => (
-            <ReviewCard key={r.id} review={r} />
+            <ReviewCard key={r.id} review={r} showProduct={!!groupName} />
           ))}
         </div>
       )}

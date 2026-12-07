@@ -312,6 +312,8 @@ export async function saveBlog(posts: BlogPost[]): Promise<BlogPost[]> {
 // whether the review was actually accepted so it can tell the customer).
 export type ProductReview = {
   id: string;
+  productId?: string; // the product it was left on (several when a group shares reviews)
+  productName?: string | null;
   authorName: string;
   rating: number; // 1-5
   title: string | null;
@@ -325,12 +327,14 @@ export type ProductReview = {
 
 export type ReviewSummary = { reviews: ProductReview[]; average: number; count: number };
 
-/** Approved reviews + aggregate for one product. Fails open to an empty summary. */
-export function getReviews(productId: string): Promise<ReviewSummary> {
+/** Approved reviews + aggregate for one product, or for a group of products that share
+ *  reviews (lib/reviewGroup). Fails open to an empty summary. */
+export function getReviews(productIds: string[]): Promise<ReviewSummary> {
   const empty: ReviewSummary = { reviews: [], average: 0, count: 0 };
+  const query = productIds.length === 1 ? `productId=${encodeURIComponent(productIds[0])}` : `productIds=${encodeURIComponent(productIds.join(","))}`;
   return onbaseGet<ReviewSummary>(
-    `/api/v1/website/reviews?productId=${encodeURIComponent(productId)}`,
-    { revalidate: TTL_STOCK, tags: ["reviews", `reviews:${productId}`] },
+    `/api/v1/website/reviews?${query}`,
+    { revalidate: TTL_STOCK, tags: ["reviews", ...productIds.map((id) => `reviews:${id}`)] },
     empty,
   ).then((r) =>
     r && Array.isArray(r.reviews)

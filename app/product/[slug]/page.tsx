@@ -5,6 +5,7 @@ import MarketingFooter from "../../components/marketing/MarketingFooter";
 import { getRange, getReviews, getTaxonomy, listPairCandidates } from "../../../lib/onbase/client";
 import { pickPairs } from "../../../lib/pairs";
 import { buildSizeItems } from "../../../lib/family";
+import { reviewGroup } from "../../../lib/reviewGroup";
 import ProductView from "../../components/shop/ProductView";
 import ProductReviews from "../../components/shop/ProductReviews";
 import OptionsProductView from "../../components/shop/OptionsProductView";
@@ -86,9 +87,11 @@ export default async function ProductPage({
   ]);
   if (!range) notFound();
 
-  // Approved reviews for this product (keyed off the range/product id). Fails
-  // open to an empty summary, so a hiccup never breaks the product render.
-  const { reviews, average, count } = await getReviews(range.id);
+  // Approved reviews for this product (keyed off the range/product id), or for every size
+  // of it when its sizes share reviews (trims). Fails open to an empty summary, so a
+  // hiccup never breaks the product render.
+  const group = reviewGroup(range, allRanges);
+  const { reviews, average, count } = await getReviews(group ? group.members.map((m) => m.id) : [range.id]);
 
   const dept = taxonomy.find((d) => d.slug === range.department);
   const catLabels = range.categories
@@ -178,20 +181,34 @@ export default async function ProductPage({
           },
         }
       : {};
-  const productLd = {
-    "@context": "https://schema.org",
+  // The maker for supplier-built products (Marquis vanities via their options, Marquis basins /
+  // mirrors by slug); our own brand otherwise.
+  const brand = { "@type": "Brand", name: range.options?.source?.supplier || (slug.startsWith("marquis-") ? "Marquis" : "OnWood Tiles") };
+  const product = {
     "@type": "Product",
     name: range.name,
     ...(image ? { image } : {}),
     ...(description ? { description } : {}),
-    // The maker for supplier-built products (Marquis vanities via their options, Marquis basins /
-    // mirrors by slug); our own brand otherwise.
-    brand: { "@type": "Brand", name: range.options?.source?.supplier || (slug.startsWith("marquis-") ? "Marquis" : "OnWood Tiles") },
+    brand,
     ...(category ? { category } : {}),
+    ...(group && range.size ? { size: range.size } : {}),
     ...offerLd,
-    ...reviewLd,
     url: `${SITE}/product/${slug}`,
   };
+  // Sizes that share reviews are one ProductGroup (Google's multi-page variant markup): the rating
+  // sits on the group, this size is the full variant, and the other sizes are listed by URL only.
+  const productLd = group
+    ? {
+        "@context": "https://schema.org",
+        "@type": "ProductGroup",
+        name: group.name,
+        productGroupID: group.id,
+        variesBy: ["https://schema.org/size"],
+        brand,
+        ...reviewLd,
+        hasVariant: group.members.map((m) => (m.id === range.id ? product : { url: `${SITE}/product/${m.slug}` })),
+      }
+    : { "@context": "https://schema.org", ...product, ...reviewLd };
 
   // BreadcrumbList structured data: Home -> Shop -> Department -> Product, using
   // absolute URLs. The Department step is only included when the range resolves
@@ -233,7 +250,7 @@ export default async function ProductPage({
             deptSlug={dept?.slug ?? null}
             query={Object.fromEntries(Object.entries(sp).flatMap(([k, v]) => (typeof v === "string" ? [[k, v]] : [])))}
             specsSlot={<TechnicalSpecs specs={range.specs} material={null} documents={range.documents} />}
-            reviewsSlot={<ProductReviews productId={range.id} productName={range.name} reviews={reviews} average={average} count={count} />}
+            reviewsSlot={<ProductReviews productId={range.id} productName={range.name} reviews={reviews} average={average} count={count} groupName={group?.name ?? null} />}
           />
         ) : (
         <ProductView
@@ -259,6 +276,7 @@ export default async function ProductPage({
               reviews={reviews}
               average={average}
               count={count}
+              groupName={group?.name ?? null}
             />
           }
         />
