@@ -479,9 +479,11 @@ export default function ProductView({
                 quantity: swatch?.boxQuantity ?? 1,
               }}
               wishItem={{ href: `/product/${range.slug}`, name: range.name, colour: swatch?.colour, image: main ?? undefined }}
-              enquireHref={`/contact?product=${encodeURIComponent(range.name)}`}
-              enquireLabel={`Enquire about ${range.swatches.length > 1 ? "this range" : "this product"}`}
-              brochureHref={`/brochure/${familySlug(range)}`}
+              enquire={{ href: `/contact?product=${encodeURIComponent(range.name)}`, label: `Enquire about ${range.swatches.length > 1 ? "this range" : "this product"}` }}
+              tiles={[
+                { href: "/book", icon: "pin", title: "See it in the showroom", sub: "Book a visit in Baringa" },
+                { href: `/brochure/${familySlug(range)}`, icon: "doc", title: "Download brochure", sub: "Print or save it as a PDF" },
+              ]}
             />
           )}
 

@@ -7,8 +7,7 @@ import {
   choicePrice, describeOptions, groupShown, isAvailable, many, normalizeSelection, priceOptions,
   type OptionGroup, type OptionSelection,
 } from "../../../lib/options";
-import SaveButton from "../wishlist/SaveButton";
-import AddToQuoteButton from "../quote/AddToQuoteButton";
+import ProductActions from "./ProductActions";
 
 // Compact picker for a product with only a few options (e.g. a frameless mirror: 2-4
 // sizes and an LED backlight). Sits beside the photos under the name, like the colour
@@ -110,15 +109,16 @@ export default function OptionsQuickPick({ range, query, description }: { range:
       })}
       {!priced.ok && <p className="vb-fine" style={{ color: "#b42318" }}>{priced.errors[0]}</p>}
       {description}
-      <div className="vb-ctas">
-        {priced.ok && (
-          <AddToQuoteButton label="Add to cart" item={{
-            kind: "options", href: url || `/product/${range.slug}`, name: range.name, image: range.heroImage ?? null, rangeId: range.id,
-            unit: "Per Unit", boxQuantity: 1, coverageM2: null, unitPrice: onRequest ? null : priced.total, quantity: 1, options: sel, spec,
-          }} />
-        )}
-        <SaveButton variant="inline" item={{ href: url || `/product/${range.slug}`, name: range.name }} />
-      </div>
+      {/* Same buy box as standard product pages; Add to cart is greyed out until every required choice is made. */}
+      <ProductActions
+        cartItem={priced.ok ? {
+          kind: "options", href: url || `/product/${range.slug}`, name: range.name, image: range.heroImage ?? null, rangeId: range.id,
+          unit: "Per Unit", boxQuantity: 1, coverageM2: null, unitPrice: onRequest ? null : priced.total, quantity: 1, options: sel, spec,
+        } : null}
+        wishItem={{ href: url || `/product/${range.slug}`, name: range.name }}
+        enquire={{ href: `/contact?product=${encodeURIComponent(range.name)}`, label: "Enquire about this product" }}
+        tiles={[{ href: "/book", icon: "pin", title: "See it in the showroom", sub: "Book a visit in Baringa" }]}
+      />
       <p className="vb-fine">{supply ? (o.source?.edition ? `${o.source.edition} ` : "") : o.source?.supplier ? `Made to order by ${o.source.supplier}. ` : ""}We confirm stock and timing after you order.</p>
     </div>
   );

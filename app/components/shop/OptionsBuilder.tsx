@@ -1,14 +1,12 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
 import type { WebsiteRange } from "../../../lib/onbase/client";
 import {
   choicePrice, defaultSelection, describeOptions, drawMeta, groupShown, isAvailable, many, normalizeSelection, one, priceOptions,
   type OptionChoice, type OptionGroup, type OptionSelection, type ProductOptions,
 } from "../../../lib/options";
-import SaveButton from "../wishlist/SaveButton";
-import AddToQuoteButton from "../quote/AddToQuoteButton";
+import ProductActions from "./ProductActions";
 import OptionsDrawing from "./OptionsDrawing";
 import { DuluxNameInput, duluxPicked, findDulux, solidSwatch, useDulux } from "./dulux";
 import { addressWithoutBuild, clearBuild, queryRecord, readBuild, saveBuild } from "./savedBuild";
@@ -328,28 +326,29 @@ export default function OptionsBuilder({ range, query, trade }: { range: Website
               Email me my vanity, with 3D views
             </a>
           )}
-          {trade ? (
-            null
-          ) : (<>
-          <div className="vb-ctas">
-            {priced.ok && (
-              <AddToQuoteButton label="Add build to quote" item={{
+          {!trade && (
+            // Same buy box as standard product pages, inside the summary card. Add is greyed out
+            // until the build is complete; the brochure (vanities + tallboys) moved here from the heading.
+            <ProductActions
+              bare
+              cartLabel="Add build to cart"
+              cartItem={priced.ok ? {
                 kind: "options", href: url || `/product/${range.slug}`, name: range.name, image: range.heroImage ?? null, rangeId: range.id,
                 unit: "Per Unit", boxQuantity: 1, coverageM2: null, unitPrice: priced.total, quantity: 1, options: sel, spec,
-              }} />
-            )}
-            <SaveButton variant="inline" item={{ href: url || `/product/${range.slug}`, name: `${range.name} (your build)` }} />
-          </div>
-          {priced.ok && range.department === "vanities" && (
-            // Opens the 3D builder with the email form up: the renders are made there.
-            <a href={`/product/${range.slug}/3d?email=1`} className="vb-link" style={{ display: "block", fontWeight: 700 }}
-              onClick={(e) => { e.preventDefault(); const q = new URLSearchParams(window.location.search); q.set("email", "1"); window.location.href = `/product/${range.slug}/3d?${q}`; }}>
-              Email me my vanity, with 3D views
-            </a>
+              } : null}
+              wishItem={{ href: url || `/product/${range.slug}`, name: `${range.name} (your build)` }}
+              enquire={{ href: enquire, label: "Ask us about this build" }}
+              tiles={[
+                ...(priced.ok && range.department === "vanities" ? [{
+                  // Opens the 3D builder with the email form up: the renders are made there.
+                  href: `/product/${range.slug}/3d?email=1`, icon: "cube" as const, title: "Email me my vanity", sub: "With 3D views of your build",
+                  onClick: (e: React.MouseEvent<HTMLAnchorElement>) => { e.preventDefault(); const q = new URLSearchParams(window.location.search); q.set("email", "1"); window.location.href = `/product/${range.slug}/3d?${q}`; },
+                }] : []),
+                { href: "/book", icon: "pin", title: "See it in the showroom", sub: "Book a visit in Baringa" },
+                ...(o.drawing === "vanity" || o.drawing === "tallboy" ? [{ href: `/brochure/${range.slug}`, icon: "doc" as const, title: "Download brochure", sub: "Every size and option, with drawings", newTab: true }] : []),
+              ]}
+            />
           )}
-          <Link href={enquire} className="vb-link" style={{ display: "block" }}>Or ask us a question about this build</Link>
-          <Link href="/book" className="vb-link">See it in the showroom</Link>
-          </>)}
         </div>
       </aside>
 
