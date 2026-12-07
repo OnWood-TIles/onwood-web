@@ -262,6 +262,26 @@ export default async function DepartmentPage({
           )}
         </div>
 
+        {/* Made-to-length linear drains are designed in Stormtech's configurator, not sold as listings here. */}
+        {dept.slug === "wastes" && (
+          <Link href="/brands/stormtech" className="ow-st-callout">
+            <span className="ow-st-icon" aria-hidden>
+              <svg viewBox="0 0 48 20" width="46" height="20"><rect x="1" y="4" width="46" height="12" rx="2" fill="#dfe4e6" stroke="#9aa3a8" />{[6, 11, 16, 21, 26, 31, 36, 41].map((x) => <rect key={x} x={x} y="7" width="2.6" height="6" rx="1" fill="#5d676d" />)}</svg>
+            </span>
+            <span style={{ flex: 1, minWidth: 0 }}>
+              <span style={{ display: "block", fontFamily: "var(--font-archivo)", fontWeight: 800, fontSize: 17 }}>Need a linear drain? Stormtech, made to your length</span>
+              <span style={{ display: "block", fontSize: 14, color: "#5a6067", marginTop: 3 }}>316 marine grade stainless, Australian made. Design it online and we will send you a price.</span>
+            </span>
+            <span className="ow-st-go">Design your drain <span aria-hidden>→</span></span>
+            <style>{`
+              .ow-st-callout { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 0 0 26px; padding: 16px 20px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: border-color .2s ease, transform .15s ease; }
+              .ow-st-callout:hover { border-color: color-mix(in oklab, var(--accent) 55%, transparent); transform: translateY(-1px); }
+              .ow-st-icon { flex: none; width: 64px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: color-mix(in oklab, var(--accent) 10%, #fff); }
+              .ow-st-go { flex: none; font-weight: 800; font-size: 14.5px; color: #fff6ee; background: var(--accent); padding: 11px 20px; border-radius: 999px; }
+            `}</style>
+          </Link>
+        )}
+
         <DepartmentShop
           allRanges={gridRanges}
           groups={shownGroups}
