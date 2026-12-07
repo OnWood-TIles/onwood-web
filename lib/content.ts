@@ -85,6 +85,11 @@ export const NAV_LINKS = [
 // hrefs pointing at real routes so nothing dead-links. Company details, logo and
 // open hours are added by MarketingFooter separately (live from OnBase).
 export type FooterLink = { href: string; label: string };
+// OnWood's Stormtech "Customer Enquiry Link" (made in the Stormtech distributor dashboard,
+// 2026-12-07): reusable, and every drain designed through it is locked to OnWood Tiles.
+// Stormtech blocks framing (X-Frame-Options SAMEORIGIN), so always open it in a new tab.
+export const STORMTECH_ENQUIRY_URL = "https://configurator.stormtech.com.au/enqlnk/bb4ab066-7ce3-446f-a6bd-2f36a298a5bd";
+
 export type FooterColumn = { title: string; links: FooterLink[] };
 
 export const FOOTER_COLUMNS: FooterColumn[] = [
@@ -96,6 +101,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       { href: "/specials", label: "Monthly Specials" },
       { href: "/sunshine-coast", label: "Tiles Sunshine Coast" },
       { href: "/brands/marquis", label: "Marquis Vanities" },
+      { href: "/brands/stormtech", label: "Stormtech Drains" },
       { href: "/adhesive-and-grout-guide", label: "LATICRETE Adhesives & Grout" },
       { href: "/tile-shop", label: "Areas We Service" },
       { href: "/tiles-delivered", label: "Country Delivery" },
@@ -495,10 +501,12 @@ export const DEPARTMENT_SEO: Record<string, DepartmentSeo> = {
     metaDescription:
       "Tile insert and round grate floor wastes for showers, bathrooms and laundries in chrome, matt black, brushed gold, antique brass, satin nickel and gunmetal. Baringa showroom, Sunshine Coast.",
     links: [
+      { label: "Stormtech drains made to length", href: "/brands/stormtech" },
       { label: "Shop tiles", href: "/shop/tiles" },
       { label: "Browse the gallery", href: "/gallery" },
     ],
     faqs: [
+      { q: "Can I get a linear drain made to length?", a: "Yes. We supply Stormtech linear drains, made to your length in 316 marine grade stainless steel. Design yours online on our Stormtech page and we will send you a price." },
       { q: "What's the difference between a tile-insert waste and a standard floor waste?", a: "A tile-insert waste has a recessed tray you fill with your own floor tile, so the drain almost disappears into the floor. A standard floor waste or channel shows its metal finish as a deliberate design feature. It comes down to whether you want the drain to blend in or stand out." },
       { q: "What finishes do your floor wastes come in?", a: "Chrome, matt black, brushed gold, antique brass, satin nickel and gunmetal, so you can match your tapware and the rest of your fittings." },
       { q: "Which outlet size do I need?", a: "Check the size of the pipe your plumber has set in the floor: most showers are 80 mm or 100 mm. Ask your plumber, or tell us and we will match the waste to it." },

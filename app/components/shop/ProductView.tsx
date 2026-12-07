@@ -461,6 +461,11 @@ export default function ProductView({
               <Link href="/blog/tile-trims-guide" style={{ color: "var(--accent)", fontWeight: 600 }}>New to trims? Read our guide to sizes, finishes and grades →</Link>
             </p>
           )}
+          {range.department === "wastes" && (
+            <p style={{ marginTop: 10, fontSize: 14 }}>
+              <Link href="/brands/stormtech" style={{ color: "var(--accent)", fontWeight: 600 }}>Need a linear drain? Design a Stormtech drain made to your length →</Link>
+            </p>
+          )}
           {range.categories.includes("spacers-levelling") && range.slug !== "tile-wedges" && (
             <p style={{ marginTop: 10, fontSize: 14 }}>
               <Link href={`/clip-and-spacer-calculator${spacerJoint ? `?joint=${spacerJoint}` : ""}`} style={{ color: "var(--accent)", fontWeight: 600 }}>How many do I need? Use our clip and spacer calculator →</Link>
