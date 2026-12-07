@@ -51,6 +51,9 @@ export default function OptionsProductView({ range, deptLabel, deptSlug, query, 
               description, then the buttons (price straight under the title). */}
           {!quick && <p>{range.description || (trade ? "Choose your options and watch your price update as you go, then add the build to your order." : "Choose your options and watch the price update as you go. Add the build to your cart to order it online, or save it for later.")}</p>}
           {quick && <OptionsQuickPick range={range} query={query} description={range.description ? <p>{range.description}</p> : null} />}
+          {range.options?.source?.supplier === "Stormtech" && (
+            <p className="vb-guide"><Link href="/blog/stormtech-drain-guide">Not sure which grate or finish? Read our Stormtech drain guide <span aria-hidden>→</span></Link></p>
+          )}
           {!quick && range.options?.drawing === "vanity" && (
             <p className="vb-3d"><Open3DButton slug={range.slug} base={trade?.base} className="vb-3d-btn" /><span>Turn it round, open the drawers and see your colours in 3D. Same options and {trade ? "your prices" : "prices"}.</span></p>
           )}

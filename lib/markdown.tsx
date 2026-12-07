@@ -161,7 +161,10 @@ export function Markdown({ source, directives }: { source: string; directives?: 
     if (h) {
       const lvl = h[1].length;
       const txt = inline(h[2], k());
-      out.push(lvl === 1 ? <h2 key={k()} className="bl-h2">{txt}</h2> : lvl === 2 ? <h3 key={k()} className="bl-h3">{txt}</h3> : <h4 key={k()} className="bl-h4">{txt}</h4>);
+      // An anchor from the heading's words ("Living near the coast" -> #living-near-the-coast), so a
+      // page can link straight to a section.
+      const id = stripMarkdown(h[2], 200).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || undefined;
+      out.push(lvl === 1 ? <h2 key={k()} id={id} className="bl-h2">{txt}</h2> : lvl === 2 ? <h3 key={k()} id={id} className="bl-h3">{txt}</h3> : <h4 key={k()} id={id} className="bl-h4">{txt}</h4>);
       i++; continue;
     }
 

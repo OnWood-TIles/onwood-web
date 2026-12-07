@@ -6,8 +6,20 @@ import MarketingFooter from "../../components/marketing/MarketingFooter";
 import { getBlog, type BlogPost } from "../../../lib/onbase/client";
 import { Markdown, stripMarkdown } from "../../../lib/markdown";
 import FloorScores from "../FloorScores";
+import { StormtechCompare, StormtechFacts, StormtechFinishes, StormtechGrates } from "../StormtechGuide";
+import StormtechFinishFinder from "../StormtechFinishFinder";
 
 export const dynamic = "force-dynamic";
+
+// Components a post can place on a line of its own as [[name]] (only rendered where used).
+const DIRECTIVES = {
+  "floor-scores": <FloorScores />,
+  "stormtech-facts": <StormtechFacts />,
+  "stormtech-grates": <StormtechGrates />,
+  "stormtech-compare": <StormtechCompare />,
+  "stormtech-finishes": <StormtechFinishes />,
+  "stormtech-finish-finder": <StormtechFinishFinder />,
+};
 
 type Params = { slug: string };
 
@@ -101,7 +113,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
 
           {/* ── BODY ── */}
           <div className="bl-prose" style={{ maxWidth: 720, margin: "0 auto", padding: "40px 24px 20px" }}>
-            <Markdown source={post.body} directives={{ "floor-scores": <FloorScores /> }} />
+            <Markdown source={post.body} directives={DIRECTIVES} />
           </div>
 
           <div style={{ maxWidth: 720, margin: "10px auto 0", padding: "0 24px" }}>
@@ -139,6 +151,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
       <style>{`
         .bl-prose{font-family:var(--font-manrope),system-ui,sans-serif;font-size:17.5px;line-height:1.75;color:#3a444a}
         .bl-prose .bl-p{margin:0 0 20px}
+        .bl-prose .bl-h2,.bl-prose .bl-h3{scroll-margin-top:110px}
         .bl-prose .bl-h2{font-family:var(--font-archivo);font-weight:800;letter-spacing:-.02em;font-size:clamp(24px,3vw,32px);line-height:1.15;margin:40px 0 14px;color:var(--ink)}
         .bl-prose .bl-h3{font-family:var(--font-archivo);font-weight:800;letter-spacing:-.015em;font-size:22px;margin:32px 0 12px;color:var(--ink)}
         .bl-prose .bl-h4{font-family:var(--font-archivo);font-weight:700;font-size:18px;margin:26px 0 10px;color:var(--ink)}

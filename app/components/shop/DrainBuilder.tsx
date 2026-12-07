@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { WebsiteRange } from "../../../lib/onbase/client";
 import type { OptionSelection } from "../../../lib/options";
@@ -184,7 +185,7 @@ export default function DrainBuilder({ range, query, trade }: { range: WebsiteRa
         </section>
 
         <section className="vb-step open">
-          <div className="vb-step-h"><span className="vb-num done">{++n}</span><span className="vb-step-t"><strong>Finish</strong><small>{st.finish.lead ? `${st.finish.label}: allow about ${st.finish.lead} to make.` : "Coloured finishes take longer to make."}</small></span></div>
+          <div className="vb-step-h"><span className="vb-num done">{++n}</span><span className="vb-step-t"><strong>Finish</strong><small>{st.finish.lead ? `${st.finish.label}: allow about ${st.finish.lead} to make.` : "Coloured finishes take longer to make."} <Link href="/blog/stormtech-drain-guide#st-finishes" className="db-guide">Which finish suits you?</Link></small></span></div>
           <div className="vb-step-b"><div className="db-fins">
             {fins.map((f) => {
               const on = f.key === st.finish.key;
@@ -308,6 +309,7 @@ const DRAIN_CSS = `
 .db-sub{margin-top:14px}
 .db-label{font-size:13px;font-weight:700;color:#4f565c;margin:4px 0 8px}
 .db-label b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#b42318;color:#fff;font-size:11px;margin-right:6px}
+.db-guide{color:var(--accent);font-weight:700;white-space:nowrap}
 .db-fins{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
 .db-fin{font:inherit;display:grid;grid-template-columns:30px 1fr;column-gap:10px;align-items:center;text-align:left;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
 .db-fin i{grid-row:span 2;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}

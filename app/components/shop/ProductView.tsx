@@ -463,7 +463,9 @@ export default function ProductView({
           )}
           {range.department === "wastes" && (
             <p style={{ marginTop: 10, fontSize: 14 }}>
-              <Link href="/brands/stormtech" style={{ color: "var(--accent)", fontWeight: 600 }}>Need a linear drain? Design a Stormtech drain made to your length →</Link>
+              {range.slug.startsWith("stormtech-")
+                ? <Link href="/blog/stormtech-drain-guide" style={{ color: "var(--accent)", fontWeight: 600 }}>Choosing a Stormtech drain? Read our guide to the grates, finishes and care →</Link>
+                : <Link href="/brands/stormtech" style={{ color: "var(--accent)", fontWeight: 600 }}>Need a linear drain? Build a Stormtech drain made to your length →</Link>}
             </p>
           )}
           {range.categories.includes("spacers-levelling") && range.slug !== "tile-wedges" && (

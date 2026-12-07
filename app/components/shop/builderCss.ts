@@ -81,6 +81,9 @@ export const BUILDER_CSS = `
 .vb-opt small{font-size:12.5px;color:#6a7075;line-height:1.4}
 .vb-opt span{font-size:13.5px;font-weight:700;color:var(--accent);margin-top:2px}
 .vb-opt:disabled{opacity:.45;cursor:not-allowed}
+.vb-guide{margin:12px 0 0;font-size:14px}
+.vb-guide a{color:var(--accent);font-weight:700;text-decoration:none}
+.vb-guide a:hover{text-decoration:underline}
 .vb-3d{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 0}
 .vb-3d span{font-size:13px;color:#6a7075}
 .vb-3d-btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;padding:11px 18px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none}

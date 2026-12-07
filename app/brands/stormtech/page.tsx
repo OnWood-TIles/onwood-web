@@ -39,19 +39,20 @@ const money = (n: number) => `$${n.toLocaleString("en-AU", { minimumFractionDigi
 const FINISHES: [string, string, string][] = [
   ["Stainless steel", "10 years", "Yes"],
   ["Electropolished", "10 years", "Yes"],
-  ["PVD coating", "5 years", "Yes"],
-  ["Powder coat", "5 years", "No"],
-  ["Electroplated (copper, brass, bronze)", "5 years", "No"],
+  ["Brass (PVD coating)", "5 years", "Yes"],
+  ["Matte black, gun metal grey (powder coat)", "5 years", "No"],
+  ["Bronze, copper (electroplated)", "5 years", "No"],
+  ["Wave grate colours (anodised)", "7 years", "Yes"],
 ];
 
 const FAQS = [
   { q: "Who makes Stormtech drains?", a: "Stormtech is a proudly Australian, family-owned business that has led linear drainage design since 1989. They invented the first linear drain for showers, and their products are Australian made." },
   { q: "What are Stormtech drains made from?", a: "Stormtech channels and grates are made from low carbon 316 marine grade stainless steel, which stands up far better to salt air than standard stainless. That makes it a smart choice for homes near the coast." },
   { q: "Can I get a drain made to my exact length?", a: "Yes. Stormtech's made-to-length drains are built to the length you need, to the millimetre, with the outlets where your plumber wants them. Build yours on our website: the drawing and price update as you go." },
-  { q: "Which finish is best near the beach?", a: "Stainless steel and electropolished finishes carry Stormtech's longest residential warranty (10 years) and suit outdoor areas. Powder coat and electroplated finishes are better kept indoors, and electroplated copper, brass and bronze will tarnish and change over time with use." },
+  { q: "Which finish is best near the beach?", a: "Electropolished. Stormtech recommends it for every home within 5 km of the ocean and around every pool, because it best resists the tea staining that salt and chlorine cause. Stainless steel and electropolished drains also carry Stormtech's longest warranty for homes (10 years). Powder coat (matte black, gun metal grey) and the electroplated bronze and copper are for indoors. Our Stormtech drain guide compares every finish." },
   { q: "How do I order a Stormtech drain from OnWood Tiles?", a: "Choose a grate below and build your drain: the size, finish, length and outlets. The price includes GST and updates as you go. Add it to your cart and check out, or send it to us with any questions first. Stormtech makes it to your length, then collect it from Baringa or we can deliver it." },
   { q: "How long does a made-to-length drain take?", a: "Coloured finishes take longer to make: allow about 3 weeks for matte black or gun metal grey, and about 4 weeks for electropolished, brass, bronze or copper. We confirm the timing with you after you order." },
-  { q: "What warranty do Stormtech drains have?", a: "Stormtech covers workmanship for 10 years. Finishes vary: stainless steel and electropolished finishes have 10 years, and PVD, powder coat and electroplated finishes have 5 years for homes. Drains must be installed to Stormtech's instructions and the plumbing code." },
+  { q: "What warranty do Stormtech drains have?", a: "Stormtech covers workmanship for 10 years. Finishes vary: stainless steel and electropolished finishes have 10 years, the anodised Wave grate 7 years, and PVD, powder coat and electroplated finishes 5 years for homes. Drains must be installed to Stormtech's instructions and the plumbing code." },
 ];
 
 const eyebrow: React.CSSProperties = { fontSize: 12, fontWeight: 800, letterSpacing: ".2em", textTransform: "uppercase", color: "var(--accent)" };
@@ -178,7 +179,7 @@ export default async function StormtechBrandPage() {
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
               {design()}
-              <Link href={`/contact?product=${encodeURIComponent("Stormtech drain")}`} style={ctaOutline}>Ask us a question <span aria-hidden>→</span></Link>
+              <Link href="/blog/stormtech-drain-guide" style={ctaOutline}>Read the drain guide <span aria-hidden>→</span></Link>
             </div>
           </div>
           <div className="st-hero-art">
@@ -223,6 +224,19 @@ export default async function StormtechBrandPage() {
               <div className="st-cards">{thresholds.map((r) => <Card key={r.slug} r={r} cta="Ask for a price" />)}</div>
             </>
           )}
+        </section>
+
+        {/* The drain guide */}
+        <section style={{ marginTop: 56 }}>
+          <Link href="/blog/stormtech-drain-guide" className="st-guide">
+            <img src="/images/stormtech/100ari20mtl.jpg" alt="" loading="lazy" />
+            <span className="st-guide-b">
+              <span style={eyebrow}>Before you choose</span>
+              <strong>The Stormtech drain guide</strong>
+              <span>The pros and cons of every grate, every finish compared, a finish finder for your home, what living near the sea means for your drain, and how to look after it.</span>
+              <em>Read the guide <span aria-hidden>→</span></em>
+            </span>
+          </Link>
         </section>
 
         {/* How it works + finishes */}
@@ -270,7 +284,10 @@ export default async function StormtechBrandPage() {
               </tbody>
             </table>
             <p style={{ fontSize: 13, color: "#8a8577", margin: "10px 0 0" }}>
-              Residential warranties from Stormtech. Electroplated finishes tarnish and change over time with use. Near the ocean, stainless steel or electropolished is the safest choice.
+              Residential warranties from Stormtech. Bronze and copper are living finishes that darken over time. Within 5 km of the sea or around a pool, Stormtech recommends electropolished.
+            </p>
+            <p style={{ fontSize: 14.5, margin: "12px 0 0" }}>
+              <Link href="/blog/stormtech-drain-guide#st-finishes" style={{ color: "var(--accent)", fontWeight: 700 }}>Compare every finish, with a finish finder <span aria-hidden>→</span></Link>
             </p>
           </div>
         </section>
@@ -288,6 +305,7 @@ export default async function StormtechBrandPage() {
             <div style={{ display: "flex", flexDirection: "column", gap: 12, alignSelf: "center" }}>
               <a href="#st-build" style={{ ...ctaSolid, justifyContent: "center" }}>Build your drain <span aria-hidden>↑</span></a>
               <Link href="/shop/tiles" style={{ ...ctaSolid, justifyContent: "center", background: "rgba(255,246,238,.1)", border: "1px solid rgba(255,246,238,.24)", boxShadow: "none" }}>Shop tiles <span aria-hidden>→</span></Link>
+              <Link href={`/contact?product=${encodeURIComponent("Stormtech drain")}`} style={{ ...ctaSolid, justifyContent: "center", background: "rgba(255,246,238,.1)", border: "1px solid rgba(255,246,238,.24)", boxShadow: "none" }}>Ask us a question <span aria-hidden>→</span></Link>
             </div>
           </div>
         </section>
@@ -323,6 +341,13 @@ export default async function StormtechBrandPage() {
           .st-steps li { display: flex; gap: 14px; align-items: flex-start; font-size: 16px; line-height: 1.6; color: #3a444a; }
           .st-step-n { flex: none; width: 30px; height: 30px; border-radius: 999px; display: grid; place-items: center; background: color-mix(in oklab, var(--accent) 12%, #fff); color: var(--accent); font-family: var(--font-archivo); font-weight: 800; font-size: 14px; margin-top: -2px; }
           .st-band { display: grid; grid-template-columns: 1fr; gap: 22px; }
+          .st-guide { display: grid; grid-template-columns: 1fr; border-radius: 22px; overflow: hidden; background: #fff; border: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: border-color .2s ease, box-shadow .2s ease; }
+          .st-guide:hover { border-color: color-mix(in oklab, var(--accent) 55%, transparent); box-shadow: 0 18px 40px -28px rgba(30,20,10,.45); }
+          .st-guide img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--surface); }
+          .st-guide-b { display: flex; flex-direction: column; gap: 8px; padding: 22px 24px 24px; justify-content: center; }
+          .st-guide-b strong { font-family: var(--font-archivo); font-weight: 800; font-size: clamp(22px, 2.6vw, 30px); letter-spacing: -.02em; line-height: 1.1; }
+          .st-guide-b > span:not(:first-child) { font-size: 15.5px; line-height: 1.6; color: #3a444a; max-width: 60ch; }
+          .st-guide-b em { font-style: normal; font-weight: 800; font-size: 15px; color: var(--accent); margin-top: 4px; }
           .st-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
           .st-card { display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: #fff; border: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: border-color .2s ease, transform .15s ease, box-shadow .2s ease; }
           .st-card:hover { border-color: color-mix(in oklab, var(--accent) 55%, transparent); transform: translateY(-2px); box-shadow: 0 18px 40px -28px rgba(30,20,10,.45); }
@@ -337,6 +362,8 @@ export default async function StormtechBrandPage() {
             .st-facts { grid-template-columns: repeat(4, 1fr); }
             .st-two { grid-template-columns: 1.1fr 1fr; gap: 56px; }
             .st-band { grid-template-columns: minmax(0, 1.4fr) minmax(0, auto); align-items: center; gap: 40px; }
+            .st-guide { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
+            .st-guide img { height: 100%; aspect-ratio: auto; min-height: 240px; }
           }
         `}</style>
       </main>
