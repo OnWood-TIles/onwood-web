@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import MarketingNav from "../../components/marketing/MarketingNav";
 import MarketingFooter from "../../components/marketing/MarketingFooter";
-import { SHOP, STORMTECH_ENQUIRY_URL, showroomAddress } from "../../../lib/content";
+import { SHOP, showroomAddress } from "../../../lib/content";
+import { listRanges, type WebsiteRange } from "../../../lib/onbase/client";
 
-// Brand page for Stormtech linear drains (made to length, 316 stainless). Customers design
-// their drain in Stormtech's own configurator through OnWood's enquiry link (new tab: the
-// configurator can't be framed), the enquiry comes to us and we quote it. Facts only from
-// stormtech.com.au (home, about-us, support/warranty-and-care, custom-products) and the
-// configurator itself, checked 2026-12-07. No Stormtech photos until they say we can use them.
+// Brand page for Stormtech drains (316 stainless). The drains are built on our own product pages
+// (DrainBuilder: made to length, live prices, add to cart), the square floor wastes picked like any
+// options product, thresholds by enquiry; this page introduces the brand and lists them all live
+// from the catalogue (slugs stormtech-*). Facts only from stormtech.com.au (home, about-us,
+// support/warranty-and-care) and the configurator, checked 2026-12-07.
 
 export const dynamic = "force-dynamic";
 
@@ -18,17 +19,21 @@ const URL_ = `${SITE}/brands/stormtech`;
 export const metadata: Metadata = {
   title: { absolute: "Stormtech Drains Sunshine Coast | Made-to-Length Linear Drains | OnWood Tiles" },
   description:
-    "Design a Stormtech linear drain made to your length in 316 marine grade stainless steel, then send it to us for a price. Australian made, supplied from Baringa on the Sunshine Coast.",
+    "Build a Stormtech linear drain made to your length online, with live prices, in 316 marine grade stainless steel. Matching square floor wastes and threshold drains. Baringa, Sunshine Coast.",
   alternates: { canonical: URL_ },
   openGraph: {
     title: "Stormtech Drains Sunshine Coast | OnWood Tiles",
-    description: "Design a made-to-length Stormtech linear drain online and send it to us for a price.",
+    description: "Build a made-to-length Stormtech linear drain online, with live prices, and order it from OnWood Tiles.",
     url: URL_,
     type: "website",
   },
 };
 
-const GRATES = ["Architectural", "Wave", "Tile Insert", "Punched Slot", "Punched Angle Slot", "Punched Perpendicular Slot", "Standard", "Flat Top", "Marc Newson Design"];
+// Display order of the builders / wastes on this page (by slug).
+const DRAIN_ORDER = ["tile-insert", "premium-tile-insert", "single-slot-tile", "architectural", "traditional", "marc-newson", "punched-slot", "wave"];
+const kind = (r: WebsiteRange) => DRAIN_ORDER.findIndex((k) => r.slug.startsWith(`stormtech-${k}-`));
+const byKind = (a: WebsiteRange, b: WebsiteRange) => kind(a) - kind(b) || a.name.localeCompare(b.name);
+const money = (n: number) => `$${n.toLocaleString("en-AU", { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
 
 // stormtech.com.au/support/warranty-and-care (residential): finish, warranty, suits outdoors.
 const FINISHES: [string, string, string][] = [
@@ -42,9 +47,10 @@ const FINISHES: [string, string, string][] = [
 const FAQS = [
   { q: "Who makes Stormtech drains?", a: "Stormtech is a proudly Australian, family-owned business that has led linear drainage design since 1989. They invented the first linear drain for showers, and their products are Australian made." },
   { q: "What are Stormtech drains made from?", a: "Stormtech channels and grates are made from low carbon 316 marine grade stainless steel, which stands up far better to salt air than standard stainless. That makes it a smart choice for homes near the coast." },
-  { q: "Can I get a drain made to my exact length?", a: "Yes. Stormtech's made-to-length drains are built to the length you need, with the outlet where your plumber wants it. Design yours in the configurator and we will check it with you before it is made." },
+  { q: "Can I get a drain made to my exact length?", a: "Yes. Stormtech's made-to-length drains are built to the length you need, to the millimetre, with the outlets where your plumber wants them. Build yours on our website: the drawing and price update as you go." },
   { q: "Which finish is best near the beach?", a: "Stainless steel and electropolished finishes carry Stormtech's longest residential warranty (10 years) and suit outdoor areas. Powder coat and electroplated finishes are better kept indoors, and electroplated copper, brass and bronze will tarnish and change over time with use." },
-  { q: "How do I order a Stormtech drain from OnWood Tiles?", a: "Click Design your drain, build it in Stormtech's configurator and send it. Your design comes straight to OnWood Tiles, we email you a price, and once you approve it we order it made to length. Collect it from Baringa or we can deliver it." },
+  { q: "How do I order a Stormtech drain from OnWood Tiles?", a: "Choose a grate below and build your drain: the size, finish, length and outlets. The price includes GST and updates as you go. Add it to your cart and check out, or send it to us with any questions first. Stormtech makes it to your length, then collect it from Baringa or we can deliver it." },
+  { q: "How long does a made-to-length drain take?", a: "Coloured finishes take longer to make: allow about 3 weeks for matte black or gun metal grey, and about 4 weeks for electropolished, brass, bronze or copper. We confirm the timing with you after you order." },
   { q: "What warranty do Stormtech drains have?", a: "Stormtech covers workmanship for 10 years. Finishes vary: stainless steel and electropolished finishes have 10 years, and PVD, powder coat and electroplated finishes have 5 years for homes. Drains must be installed to Stormtech's instructions and the plumbing code." },
 ];
 
@@ -64,7 +70,6 @@ const pill: React.CSSProperties = {
   display: "inline-flex", alignItems: "center", padding: "8px 15px", borderRadius: 999,
   background: "var(--surface)", border: "1px solid var(--line)", fontSize: 13.5, fontWeight: 700, color: "var(--ink)",
 };
-const away = { target: "_blank", rel: "noopener noreferrer" };
 
 // Drawn linear drain (top view + section), so the page needs no supplier photos.
 function DrainIllustration() {
@@ -104,7 +109,25 @@ function DrainIllustration() {
   );
 }
 
-export default function StormtechBrandPage() {
+/** A product card: photo, name and price (live from the catalogue). */
+function Card({ r, cta }: { r: WebsiteRange; cta: string }) {
+  return (
+    <Link href={`/product/${r.slug}`} className="st-card">
+      {r.heroImage ? <img src={r.heroImage} alt="" loading="lazy" /> : <span className="st-card-blank" />}
+      <span className="st-card-b">
+        <strong>{r.name.replace(/^Stormtech /, "")}</strong>
+        <span>{r.price ? `${r.priceFrom ? "from " : ""}${money(r.price)}` : "Price on request"}</span>
+        <em>{cta} <span aria-hidden>→</span></em>
+      </span>
+    </Link>
+  );
+}
+
+export default async function StormtechBrandPage() {
+  const all = (await listRanges().catch(() => [] as WebsiteRange[])).filter((r) => r.slug.startsWith("stormtech-"));
+  const drains = all.filter((r) => r.slug.endsWith("-linear-drain")).sort(byKind);
+  const wastes = all.filter((r) => r.slug.endsWith("-square-floor-waste")).sort(byKind);
+  const thresholds = all.filter((r) => r.slug.includes("threshold"));
   const faqLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -120,9 +143,9 @@ export default function StormtechBrandPage() {
     ],
   };
   const ld = (o: object) => <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(o).replace(/</g, "\\u003c") }} />;
-  const design = (label = "Design your drain") => (
-    <a href={STORMTECH_ENQUIRY_URL} {...away} style={ctaSolid}>
-      {label} <span aria-hidden>↗</span>
+  const design = (label = "Build your drain") => (
+    <a href="#st-build" style={ctaSolid}>
+      {label} <span aria-hidden>↓</span>
     </a>
   );
 
@@ -151,13 +174,12 @@ export default function StormtechBrandPage() {
               Stormtech is the Australian family business that invented the linear shower drain, and has led linear drainage design since 1989. Their drains are made from 316 marine grade stainless steel, which copes far better with salt air than standard stainless, so they suit homes right on the coast.
             </p>
             <p style={{ ...body, fontSize: 16.5 }}>
-              Design your drain online in Stormtech&rsquo;s configurator: the channel, grate style, finish, length and outlet position. It comes straight to us, and we send you a price.
+              Build your drain right here: pick the grate, size and finish, type in the length and place the outlets. A drawing to scale and the price update as you go. Order it online, or ask us first.
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
               {design()}
               <Link href={`/contact?product=${encodeURIComponent("Stormtech drain")}`} style={ctaOutline}>Ask us a question <span aria-hidden>→</span></Link>
             </div>
-            <p style={{ fontSize: 13, color: "#8a8577", margin: "12px 0 0" }}>Opens Stormtech&rsquo;s configurator in a new tab. Your design is sent to OnWood Tiles.</p>
           </div>
           <div className="st-hero-art">
             <DrainIllustration />
@@ -179,16 +201,28 @@ export default function StormtechBrandPage() {
           ))}
         </section>
 
-        {/* What you choose */}
-        <section style={{ marginTop: 60 }}>
-          <p style={eyebrow}>What you choose</p>
-          <h2 style={h2}>Your drain, your way</h2>
+        {/* The drains, wastes and thresholds, live from the catalogue */}
+        <section id="st-build" style={{ marginTop: 60, scrollMarginTop: 110 }}>
+          <p style={eyebrow}>Build it online</p>
+          <h2 style={h2}>Choose your grate</h2>
           <p style={body}>
-            Start with a standard linear drain, one with built-in wall and floor flanges, or a square floor waste. Then pick a 100 mm or 65 mm wide grate in the style you like, your finish, the length and where the outlet goes.
+            Every drain is made to your length, in a 100 mm or 65 mm channel (some grates come in 38 mm too), with a wall flange option for drains along a wall. Pick a grate to start: prices include GST and update as you build.
           </p>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 9 }}>
-            {GRATES.map((g) => <span key={g} style={pill}>{g}</span>)}
-          </div>
+          <div className="st-cards">{drains.map((r) => <Card key={r.slug} r={r} cta="Build it" />)}</div>
+          {wastes.length > 0 && (
+            <>
+              <h2 style={{ ...h2, marginTop: 44 }}>Matching square floor wastes</h2>
+              <p style={body}>The same grates and finishes in a square waste, for the rest of the bathroom or the laundry. Choose the outlet size and finish.</p>
+              <div className="st-cards">{wastes.map((r) => <Card key={r.slug} r={r} cta="Choose" />)}</div>
+            </>
+          )}
+          {thresholds.length > 0 && (
+            <>
+              <h2 style={{ ...h2, marginTop: 44 }}>Threshold drains</h2>
+              <p style={body}>For doorways, balconies and alfresco areas, made to your length. Tell us the opening and the door type and we&rsquo;ll price it for you.</p>
+              <div className="st-cards">{thresholds.map((r) => <Card key={r.slug} r={r} cta="Ask for a price" />)}</div>
+            </>
+          )}
         </section>
 
         {/* How it works + finishes */}
@@ -198,10 +232,10 @@ export default function StormtechBrandPage() {
             <h2 style={h2}>Ordering a Stormtech drain from us</h2>
             <ol className="st-steps">
               {[
-                ["Design it.", "Open the configurator and choose your channel, grate, finish, length and outlet position."],
-                ["Send it to us.", "Your design is linked to OnWood Tiles, so it comes straight to our team."],
-                ["Get your price.", "We check your design and email you a quote, with the lead time."],
-                ["Made for you.", `Once you approve and pay, Stormtech makes it to your length. Collect it from ${SHOP.suburb}, or we can deliver it.`],
+                ["Build it.", "Choose your grate, channel size, finish and length, and place the outlets. The drawing and price update as you go."],
+                ["Order it.", "Add it to your cart and pay online, or send it to us with your questions first."],
+                ["Made for you.", "Stormtech makes it to your length. Coloured finishes take about 3 to 4 weeks."],
+                ["Collect or delivered.", `Pick it up from our ${SHOP.suburb} showroom, or we can deliver it.`],
               ].map(([t, d], i) => (
                 <li key={t}>
                   <span className="st-step-n" aria-hidden>{i + 1}</span>
@@ -209,7 +243,7 @@ export default function StormtechBrandPage() {
                 </li>
               ))}
             </ol>
-            {design("Start designing")}
+            {design("Start building")}
             <p style={{ fontSize: 13.5, color: "#8a8577", margin: "14px 0 0", maxWidth: "56ch" }}>
               Not sure of the length or outlet position? Ask your plumber or tiler, or send us your plans and we will help you work it out.
             </p>
@@ -247,12 +281,12 @@ export default function StormtechBrandPage() {
             <div>
               <h2 style={{ ...h2, color: "#fff6ee", margin: "0 0 12px" }}>Building or renovating a bathroom?</h2>
               <p style={{ fontSize: 16, lineHeight: 1.7, color: "rgba(255,246,238,.82)", maxWidth: "52ch", margin: "0 0 10px" }}>
-                Pair your Stormtech drain with the tiles around it. Builders and plumbers can use the same configurator link for every job.
+                Pair your Stormtech drain with the tiles around it. Builders and plumbers with a trade account can build and order drains in the trade portal.
               </p>
               <p style={{ fontSize: 15, lineHeight: 1.6, color: "rgba(255,246,238,.72)", margin: 0 }}>{SHOP.name}, {showroomAddress()}. {SHOP.email}</p>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 12, alignSelf: "center" }}>
-              <a href={STORMTECH_ENQUIRY_URL} {...away} style={{ ...ctaSolid, justifyContent: "center" }}>Design your drain <span aria-hidden>↗</span></a>
+              <a href="#st-build" style={{ ...ctaSolid, justifyContent: "center" }}>Build your drain <span aria-hidden>↑</span></a>
               <Link href="/shop/tiles" style={{ ...ctaSolid, justifyContent: "center", background: "rgba(255,246,238,.1)", border: "1px solid rgba(255,246,238,.24)", boxShadow: "none" }}>Shop tiles <span aria-hidden>→</span></Link>
             </div>
           </div>
@@ -289,6 +323,14 @@ export default function StormtechBrandPage() {
           .st-steps li { display: flex; gap: 14px; align-items: flex-start; font-size: 16px; line-height: 1.6; color: #3a444a; }
           .st-step-n { flex: none; width: 30px; height: 30px; border-radius: 999px; display: grid; place-items: center; background: color-mix(in oklab, var(--accent) 12%, #fff); color: var(--accent); font-family: var(--font-archivo); font-weight: 800; font-size: 14px; margin-top: -2px; }
           .st-band { display: grid; grid-template-columns: 1fr; gap: 22px; }
+          .st-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+          .st-card { display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: #fff; border: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: border-color .2s ease, transform .15s ease, box-shadow .2s ease; }
+          .st-card:hover { border-color: color-mix(in oklab, var(--accent) 55%, transparent); transform: translateY(-2px); box-shadow: 0 18px 40px -28px rgba(30,20,10,.45); }
+          .st-card img, .st-card-blank { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--surface); }
+          .st-card-b { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px 16px; }
+          .st-card-b strong { font-family: var(--font-archivo); font-weight: 800; font-size: 16.5px; line-height: 1.25; }
+          .st-card-b span { font-size: 14px; color: #5a6067; }
+          .st-card-b em { font-style: normal; font-weight: 800; font-size: 14px; color: var(--accent); margin-top: 4px; }
           @media (min-width: 640px) { .st-facts { grid-template-columns: 1fr 1fr; } }
           @media (min-width: 900px) {
             .st-hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: clamp(28px, 4vw, 52px); align-items: center; }

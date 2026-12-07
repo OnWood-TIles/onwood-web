@@ -32,7 +32,8 @@ export default function OptionsProductView({ range, deptLabel, deptSlug, query, 
   const drain = !!range.options?.drain;
   const quick = !trade && !drain && isQuickPick(range.options, range.department);
   // Brands with their own landing page (app/brands/*): linked from the crumbs and the eyebrow.
-  const brandHref = !trade && range.options?.source?.supplier === "Marquis" ? "/brands/marquis" : null;
+  const BRAND_PAGES: Record<string, string> = { Marquis: "/brands/marquis", Stormtech: "/brands/stormtech" };
+  const brandHref = !trade ? BRAND_PAGES[range.options?.source?.supplier ?? ""] ?? null : null;
   return (
     <>
       <style>{BUILDER_CSS}</style>

@@ -262,7 +262,7 @@ export default async function DepartmentPage({
           )}
         </div>
 
-        {/* Made-to-length linear drains are designed in Stormtech's configurator, not sold as listings here. */}
+        {/* Made-to-length Stormtech drains: the brand page lists every grate to build online. */}
         {dept.slug === "wastes" && (
           <Link href="/brands/stormtech" className="ow-st-callout">
             <span className="ow-st-icon" aria-hidden>
@@ -270,9 +270,9 @@ export default async function DepartmentPage({
             </span>
             <span style={{ flex: 1, minWidth: 0 }}>
               <span style={{ display: "block", fontFamily: "var(--font-archivo)", fontWeight: 800, fontSize: 17 }}>Need a linear drain? Stormtech, made to your length</span>
-              <span style={{ display: "block", fontSize: 14, color: "#5a6067", marginTop: 3 }}>316 marine grade stainless, Australian made. Design it online and we will send you a price.</span>
+              <span style={{ display: "block", fontSize: 14, color: "#5a6067", marginTop: 3 }}>316 marine grade stainless, Australian made. Build it online with live prices.</span>
             </span>
-            <span className="ow-st-go">Design your drain <span aria-hidden>→</span></span>
+            <span className="ow-st-go">Build your drain <span aria-hidden>→</span></span>
             <style>{`
               .ow-st-callout { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 0 0 26px; padding: 16px 20px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: border-color .2s ease, transform .15s ease; }
               .ow-st-callout:hover { border-color: color-mix(in oklab, var(--accent) 55%, transparent); transform: translateY(-1px); }

@@ -82,7 +82,7 @@ export default function DrainDrawing({ d, sel, state, width = 640, compact = fal
         {walls.includes("left") && <path d={`M-3 -4V${Dp + 4}`} stroke={INK} strokeWidth="3" />}
         {walls.includes("right") && <path d={`M${Lp + 3} -4V${Dp + 4}`} stroke={INK} strokeWidth="3" />}
         {/* outlets, under the grate */}
-        {st.outlets.map((o, i) => (
+        {!lengthMm && st.outlets.map((o, i) => (
           <g key={i}>
             <circle cx={o.pos * s} cy={o.off * s} r={Math.max((o.size / 2) * s, 3)} fill="#fff" fillOpacity=".55" stroke="#b42318" strokeWidth="1.4" strokeDasharray="3 2" />
             {!compact && <text x={o.pos * s} y={o.off * s + 3.5} textAnchor="middle" fontSize="10" fontWeight="700" fill="#b42318">{i + 1}</text>}
