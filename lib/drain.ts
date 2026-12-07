@@ -251,6 +251,14 @@ export function mapDrainPrices(d: DrainOptions, f: (n: number) => number): Drain
 /** What the website may see: no supplier codes. */
 export const publicDrain = (d: DrainOptions): DrainOptions => ({ ...d, profiles: d.profiles.map((p) => ({ ...p, codes: undefined })) });
 
+/** The build's own grate, size and finish only (no supplier codes): frozen on a document line
+ *  (LineConfig.drain) so quotes and POs can draw the plan after prices or sizes change. */
+export function drainForLine(d: DrainOptions, sel: OptionSelection): DrainOptions {
+  const st = drainState(d, sel);
+  const { codes: _codes, ...profile } = st.profile; // eslint-disable-line @typescript-eslint/no-unused-vars
+  return { ...d, grates: [st.grate], profiles: [profile], finishes: [st.finish], matching: undefined };
+}
+
 /** One built drain as shipped: weight and carton (channels over sectionMm come in sections). */
 export function drainParcel(d: DrainOptions, sel: OptionSelection): { kg: number; lengthCm: number; widthCm: number; heightCm: number } {
   const st = drainState(d, sel);

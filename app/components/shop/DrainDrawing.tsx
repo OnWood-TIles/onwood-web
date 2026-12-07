@@ -1,4 +1,3 @@
-import { useId } from "react";
 import { drainState, flange, type DrainOptions, type DrainState } from "../../../lib/drain";
 import type { OptionSelection } from "../../../lib/options";
 
@@ -47,7 +46,6 @@ export default function DrainDrawing({ d, sel, state, width = 640, compact = fal
   d: DrainOptions; sel: OptionSelection; state?: DrainState; width?: number; compact?: boolean;
   lengthMm?: number; // draw this length instead (e.g. a short sample of the grate on a choice card)
 }) {
-  const uid = useId().replace(/:/g, "");
   const st0 = state ?? drainState(d, sel);
   const st = lengthMm ? { ...st0, length: lengthMm } : st0;
   const L = st.length, W = st.profile.fullWidth;
@@ -66,6 +64,8 @@ export default function DrainDrawing({ d, sel, state, width = 640, compact = fal
   const gx = fl.left * s + frame, gy = fl.rear * s + frame, gw = (L - fl.left - fl.right) * s - frame * 2, gh = W * s - frame * 2;
   const walls = st.channel === "MTLF" ? st.walls : [];
   const fmt = (mm: number) => `${Math.round(mm).toLocaleString("en-AU")} mm`;
+  // Pattern id from what the pattern depends on (no hooks: this also renders on printed documents).
+  const uid = [st.grate.code, st.finish.key, Math.round(s * 1e4), dark ? 1 : 0].join("-").replace(/[^\w-]/g, "");
   return (
     <svg viewBox={`0 0 ${width} ${h}`} width="100%" role="img" aria-label={`Plan of a ${L} mm drain with ${st.outlets.length} outlet${st.outlets.length > 1 ? "s" : ""}`} style={{ display: "block", maxWidth: width }}>
       <defs><GratePattern id={`g${uid}`} code={st.grate.code} s={s} metal={metal} ink={dark ? "#f4f4f4" : INK} /></defs>

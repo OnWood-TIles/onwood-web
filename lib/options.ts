@@ -126,6 +126,7 @@ export interface LineConfig {
   drawing?: { style: DrawingStyle; meta: DrawMeta } | null;
   code?: string | null; // supplier order code of the chosen combination (price table)
   rrpDiscount?: number | null; // % taken off the build's RRP for this line (trade partners)
+  drain?: DrainOptions | null; // a drain build's own grate / size / finish, so documents can draw its plan
 }
 
 /** Supplier order code for the chosen combination, when the price table has codes. */
