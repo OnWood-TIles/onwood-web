@@ -95,6 +95,9 @@ export default function DrainBuilder({ range, query, trade }: { range: WebsiteRa
   const sizes = outletSizesFor(d, st);
   const perMetre = (p = st.profile, f = st.finish) => (p.rates[f.key] ?? 0) + (f.perMetre && !p.inCode?.includes(f.key) ? f.perMetre : 0);
   const enquire = `/contact?product=${encodeURIComponent(range.name)}&build=${encodeURIComponent([...spec, `Price shown: ${money(total)} incl. GST`, url ? `https://onwoodtiles.com.au${url}` : ""].filter(Boolean).join("\n"))}`;
+  // The square floor waste that matches this grate, opened in the same finish (and slot pattern).
+  const match = d.matching?.[st.grate.key];
+  const matchHref = match ? `/product/${match.slug}?o_finish=${st.finish.key}${match.pattern ? `&o_pattern=${st.grate.key}` : ""}` : null;
   const reset = () => { setSel(drainDefaults(d)); document.getElementById("vb-builder")?.scrollIntoView({ behavior: "smooth", block: "start" }); };
   let n = 0;
 
@@ -277,7 +280,10 @@ export default function DrainBuilder({ range, query, trade }: { range: WebsiteRa
               } : null}
               wishItem={{ href: url || `/product/${range.slug}`, name: `${range.name} (${st.length} mm)` }}
               enquire={{ href: enquire, label: "Ask us about this drain" }}
-              tiles={[{ href: "/book", icon: "pin", title: "See it in the showroom", sub: "Book a visit in Baringa" }]}
+              tiles={[
+                ...(match && matchHref ? [{ href: matchHref, icon: "grate" as const, title: "Matching floor waste", sub: `${match.name} in ${st.finish.label.toLowerCase()}` }] : []),
+                { href: "/book", icon: "pin", title: "See it in the showroom", sub: "Book a visit in Baringa" },
+              ]}
             />
           )}
         </div>

@@ -48,6 +48,7 @@ export interface DrainOptions {
   minLengthMm: number;
   maxLengthMm: number;
   sectionMm?: number; // channels longer than this come in sections with a joiner
+  matching?: Record<string, { slug: string; name: string; pattern?: boolean }>; // grate key -> the matching square floor waste product
 }
 
 export const DRAIN_SIDES = ["left", "rear", "right"] as const;
