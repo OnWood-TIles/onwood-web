@@ -5,8 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import type { WebsiteRange, Swatch } from "../../../lib/onbase/client";
 import { AvailabilityPill, Watermark, ColourwayCard, priceUnitSuffix } from "./shared";
-import SaveButton from "../wishlist/SaveButton";
-import AddToQuoteButton from "../quote/AddToQuoteButton";
+import ProductActions from "./ProductActions";
 import { pairSwatch } from "../../../lib/pairs";
 import { familySlug, type SizeItem } from "../../../lib/family";
 import { imageAlt } from "../../../lib/alt";
@@ -472,69 +471,18 @@ export default function ProductView({
           {renderActions ? (
             renderActions({ range, swatch, selectedIndex: selected })
           ) : (
-            <>
-              {/* Primary action + Save together, then the secondary buttons below. */}
-              <div style={{ display: "flex", gap: 12, marginTop: 32, flexWrap: "wrap", alignItems: "center" }}>
-                <Link
-                  href={`/contact?product=${encodeURIComponent(range.name)}`}
-                  style={{
-                    textDecoration: "none",
-                    background: "var(--accent)",
-                    color: "#fff6ee",
-                    fontWeight: 700,
-                    fontSize: 15,
-                    padding: "14px 26px",
-                    borderRadius: 99,
-                  }}
-                >
-                  Enquire about {range.swatches.length > 1 ? "this range" : "this product"} →
-                </Link>
-                <SaveButton variant="inline" item={{ href: `/product/${range.slug}`, name: range.name, colour: swatch?.colour, image: main ?? undefined }} />
-              </div>
-              <div style={{ marginTop: 12 }}>
-                <AddToQuoteButton item={{
-                  kind: "standard", href: `/product/${range.slug}`, name: range.name, colour: swatch?.colour ?? null, image: main ?? null, rangeId: range.id,
-                  unit: swatch?.unit ?? range.unit ?? "m2", boxQuantity: swatch?.boxQuantity ?? 1, coverageM2: swatch?.coverageM2 ?? range.coverageM2 ?? null,
-                  unitPrice: swatch?.special?.price ?? range.special?.price ?? swatch?.price ?? range.price ?? null,
-                  quantity: swatch?.boxQuantity ?? 1,
-                }} />
-              </div>
-              <div style={{ display: "flex", gap: 12, marginTop: 12, flexWrap: "wrap" }}>
-                <Link
-                  href="/book"
-                  style={{
-                    textDecoration: "none",
-                    background: "#fff",
-                    color: "var(--ink)",
-                    fontWeight: 700,
-                    fontSize: 15,
-                    padding: "14px 26px",
-                    borderRadius: 99,
-                    border: "1px solid var(--line)",
-                  }}
-                >
-                  See it in the showroom
-                </Link>
-                <Link
-                  href={`/brochure/${familySlug(range)}`}
-                  style={{
-                    textDecoration: "none",
-                    background: "#fff",
-                    color: "var(--ink)",
-                    fontWeight: 700,
-                    fontSize: 15,
-                    padding: "14px 26px",
-                    borderRadius: 99,
-                    border: "1px solid var(--line)",
-                  }}
-                >
-                  Download brochure ↓
-                </Link>
-              </div>
-              <p style={{ marginTop: 14, fontSize: 12.5, color: "#8a8577" }}>
-                Call or drop in to the Baringa showroom and we will have it ready to view.
-              </p>
-            </>
+            <ProductActions
+              cartItem={{
+                kind: "standard", href: `/product/${range.slug}`, name: range.name, colour: swatch?.colour ?? null, image: main ?? null, rangeId: range.id,
+                unit: swatch?.unit ?? range.unit ?? "m2", boxQuantity: swatch?.boxQuantity ?? 1, coverageM2: swatch?.coverageM2 ?? range.coverageM2 ?? null,
+                unitPrice: swatch?.special?.price ?? range.special?.price ?? swatch?.price ?? range.price ?? null,
+                quantity: swatch?.boxQuantity ?? 1,
+              }}
+              wishItem={{ href: `/product/${range.slug}`, name: range.name, colour: swatch?.colour, image: main ?? undefined }}
+              enquireHref={`/contact?product=${encodeURIComponent(range.name)}`}
+              enquireLabel={`Enquire about ${range.swatches.length > 1 ? "this range" : "this product"}`}
+              brochureHref={`/brochure/${familySlug(range)}`}
+            />
           )}
 
           {/* Imagery disclosure: last, under the buttons (Reagan 2026-11-12: the least important
