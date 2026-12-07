@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { WebsiteRange } from "../../../lib/onbase/client";
 import { BUILDER_CSS } from "./builderCss";
 import OptionsBuilder from "./OptionsBuilder";
+import DrainBuilder from "./DrainBuilder";
 import PhotoGallery from "./OptionsPhotoGallery";
 import OptionsQuickPick from "./OptionsQuickPick";
 import { isQuickPick, SUPPLY } from "./quickPick";
@@ -27,7 +28,9 @@ export default function OptionsProductView({ range, deptLabel, deptSlug, query, 
   const steps = (range.options?.groups ?? []).filter((g) => g.type !== "text").slice(0, 5).map((g) => g.label.toLowerCase());
   const photos = [...new Set([range.heroImage, ...(range.images ?? [])].filter((x): x is string => !!x))].slice(0, 5);
   // A few options only (e.g. a mirror's sizes + LED): pick them beside the photo, no builder.
-  const quick = !trade && isQuickPick(range.options, range.department);
+  // A made-to-length drain has its own builder (length, outlets and a plan drawn to scale).
+  const drain = !!range.options?.drain;
+  const quick = !trade && !drain && isQuickPick(range.options, range.department);
   // Brands with their own landing page (app/brands/*): linked from the crumbs and the eyebrow.
   const brandHref = !trade && range.options?.source?.supplier === "Marquis" ? "/brands/marquis" : null;
   return (
@@ -53,7 +56,7 @@ export default function OptionsProductView({ range, deptLabel, deptSlug, query, 
           {!quick && steps.length >= 3 && <p className="vb-custom-note">Fully customisable: choose your {steps.join(", ").replace(/, ([^,]*)$/, " and $1")} below. Photos show one example build.</p>}
         </header>
       </div>
-      {!quick && <OptionsBuilder range={range} query={query} trade={trade} />}
+      {!quick && (drain ? <DrainBuilder range={range} query={query} trade={trade} /> : <OptionsBuilder range={range} query={query} trade={trade} />)}
       {MADE_TO_ORDER.has(range.department ?? "") && (() => {
         const faq = FAQ_CATEGORIES.find((c) => c.slug === "vanities");
         return faq ? (

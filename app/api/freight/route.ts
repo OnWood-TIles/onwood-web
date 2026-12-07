@@ -12,7 +12,7 @@ const ONBASE_API_KEY = process.env.ONBASE_API_KEY;
 // estimates re-run as the postcode / quantities change, so allow more than a form
 const RL_FREIGHT: RateRule[] = [{ limit: 30, windowMs: 60_000 }, { limit: 300, windowMs: 3_600_000 }];
 
-type InItem = { rangeId?: unknown; productId?: unknown; colour?: unknown; quantity?: unknown };
+type InItem = { rangeId?: unknown; productId?: unknown; colour?: unknown; quantity?: unknown; options?: unknown };
 
 export async function POST(request: Request) {
   const rl = checkRateLimit(request, "freight", RL_FREIGHT);
@@ -28,7 +28,7 @@ export async function POST(request: Request) {
       body: JSON.stringify({
         postcode: typeof b.postcode === "string" ? b.postcode.trim().slice(0, 4) : "",
         delivery: b.delivery,
-        items: items.map((i) => ({ rangeId: i.rangeId, productId: i.productId, colour: i.colour, quantity: i.quantity })),
+        items: items.map((i) => ({ rangeId: i.rangeId, productId: i.productId, colour: i.colour, quantity: i.quantity, options: i.options && typeof i.options === "object" ? i.options : undefined })),
       }),
       cache: "no-store",
     });

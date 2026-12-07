@@ -133,7 +133,7 @@ export default function CartClient({ pickupAddress }: { pickupAddress: string })
   const total = priced.reduce((s, i) => s + (i.unitPrice ?? 0) * i.quantity, 0);
   const onRequest = items.length - priced.length;
   const boxed = (i: QuoteItem) => (i.kind === "standard" ? roundUpToBox(i.quantity, i.boxQuantity) : i.quantity);
-  const freightItems = items.map((i) => ({ rangeId: i.rangeId, colour: i.colour, quantity: boxed(i) }));
+  const freightItems = items.map((i) => ({ rangeId: i.rangeId, colour: i.colour, quantity: boxed(i), options: i.options ?? null }));
   const pickingUp = fulfilment === "PICKUP";
   const del = pickingUp ? null : bestDelivery(freight);
 

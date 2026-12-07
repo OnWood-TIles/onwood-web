@@ -1,6 +1,9 @@
 // Product options - an exact copy of OnBase lib/configPricing.ts (pure pricing /
 // availability / spec logic), so the website builder prices a build exactly like
 // OnBase does. Prices arrive GST-INCLUSIVE from the feed. Keep the two in sync.
+// A made-to-length drain (ProductOptions.drain) is priced by lib/drain.ts instead (length, outlets,
+// finish per metre). Every function below hands a drain over to it.
+import { describeDrain, drainCode, drainFrom, mapDrainPrices, normalizeDrain, priceDrain, type DrainOptions } from "./drain";
 
 export type DrawingStyle = "none" | "vanity" | "tallboy" | "shaver" | "mirror";
 export const DRAWING_STYLES: { value: DrawingStyle; label: string }[] = [
@@ -105,6 +108,7 @@ export interface ProductOptions {
   groups: OptionGroup[];
   table?: PriceTable | null;
   source?: { supplier?: string; document?: string; edition?: string | null };
+  drain?: DrainOptions | null; // a made-to-length drain (groups/table unused)
 }
 
 export type OptionSelection = Record<string, string | string[] | undefined>;
@@ -126,6 +130,7 @@ export interface LineConfig {
 
 /** Supplier order code for the chosen combination, when the price table has codes. */
 export function comboCode(o: ProductOptions, sel: OptionSelection): string | null {
+  if (o.drain) return drainCode(o.drain, sel);
   if (!o.table?.codes) return null;
   return o.table.codes[o.table.groups.map((g) => one(sel[g]) ?? "").join("|")] ?? null;
 }
@@ -191,6 +196,7 @@ export function isAvailable(o: ProductOptions, g: OptionGroup, c: OptionChoice, 
  * fill required single groups with their first offered choice. Used after every pick.
  */
 export function normalizeSelection(o: ProductOptions, input: OptionSelection, fillAll = false): OptionSelection {
+  if (o.drain) return normalizeDrain(o.drain, input);
   const sel: OptionSelection = { ...input };
   for (let pass = 0; pass < 2; pass++) {
     for (const g of o.groups) {
@@ -219,6 +225,7 @@ export function defaultSelection(o: ProductOptions): OptionSelection {
 }
 
 export function priceOptions(o: ProductOptions, sel: OptionSelection): PricedOptions {
+  if (o.drain) return priceDrain(o.drain, sel);
   const errors: string[] = [];
   const lines: PricedLine[] = [];
   if (o.basePrice) lines.push({ label: "Base price", amount: o.basePrice });
@@ -253,6 +260,7 @@ export function priceOptions(o: ProductOptions, sel: OptionSelection): PricedOpt
 
 /** Cheapest complete build - the "from" price. */
 export function fromPrice(o: ProductOptions): number {
+  if (o.drain) return drainFrom(o.drain);
   let best = Infinity;
   const skip = (g: string, k: string) => !!o.groups.find((x) => x.key === g)?.choices.find((c) => c.key === k)?.notInFrom;
   const combos = o.table
@@ -271,6 +279,7 @@ export function fromPrice(o: ProductOptions): number {
 
 /** Spec lines for documents: "Size: Camden 14 (1500mm · double basin)", "Extras: LED, Legs". */
 export function describeOptions(o: ProductOptions, sel: OptionSelection): string[] {
+  if (o.drain) return describeDrain(o.drain, sel);
   const out: string[] = [];
   for (const g of o.groups) {
     if (!groupShown(g, sel)) continue;
@@ -298,6 +307,7 @@ export function mapPrices(o: ProductOptions, f: (n: number) => number): ProductO
   const m = (v: number | null | undefined) => (v == null ? v : f(v));
   return {
     ...o,
+    ...(o.drain ? { drain: mapDrainPrices(o.drain, f) } : {}),
     basePrice: f(o.basePrice),
     table: o.table ? { ...o.table, cells: Object.fromEntries(Object.entries(o.table.cells).map(([k, v]) => [k, m(v) ?? null])) } : o.table,
     groups: o.groups.map((g) => ({ ...g, choices: g.choices.map((c) => ({

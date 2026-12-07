@@ -183,7 +183,7 @@ export default function CartView() {
           <div style={{ borderTop: "1px solid var(--line)", paddingTop: 12 }}>
             <p style={{ fontSize: 12.5, fontWeight: 700, color: "#5a6067", margin: "0 0 8px" }}>Delivery estimate</p>
             <DeliveryEstimate
-              items={lines.map((l) => ({ productId: l.productId, colour: l.colour ?? null, quantity: l.quantity }))}
+              items={lines.map((l) => ({ productId: l.productId, colour: l.colour ?? null, quantity: l.quantity, options: l.options ?? null }))}
               postcode={postcode} onPostcode={setPostcode} delivery={delivery} onDelivery={setDelivery} onResult={setFreight}
             />
           </div>

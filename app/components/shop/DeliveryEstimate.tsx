@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from "react";
 // trade cart lines (productId).
 
 export type DeliveryType = "home" | "business" | "business_tailgate";
-export type FreightItem = { rangeId?: string; productId?: string; colour?: string | null; quantity: number };
+export type FreightItem = { rangeId?: string; productId?: string; colour?: string | null; quantity: number; options?: Record<string, string | string[] | undefined> | null }; // options: a build (sizes a drain's parcel)
 type Option = { id: "pickup" | "local" | "auspost" | "mainfreight"; label: string; priceInc: number; detail: string; best?: boolean };
 export type FreightResult = { postcode: string; delivery: DeliveryType; location: string | null; weightKg: number; options: Option[]; notes: string[] };
 
@@ -42,7 +42,7 @@ export default function DeliveryEstimate({ items, postcode, onPostcode, delivery
   const cb = useRef(onResult);
   useEffect(() => { cb.current = onResult; });
   const pc = postcode.replace(/\D/g, "").slice(0, 4);
-  const ask = JSON.stringify(items.map((i) => [i.rangeId ?? "", i.productId ?? "", i.colour ?? "", i.quantity]));
+  const ask = JSON.stringify(items.map((i) => [i.rangeId ?? "", i.productId ?? "", i.colour ?? "", i.quantity, i.options ?? null]));
 
   useEffect(() => {
     if (pickup || pc.length !== 4 || !items.length) { setRes(null); setErr(""); cb.current?.(null); return; }
