@@ -237,7 +237,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
       },
       {
         q: "What are your opening hours?",
-        a: "We are open Monday to Saturday. Current hours are always shown at the bottom of the website.",
+        a: "We are open Tuesday to Friday 10am to 5pm, and Saturday 10am to 4pm. We are closed on Sundays and Mondays. Current hours are always shown at the bottom of the website.",
       },
       {
         q: "Can I bring my plans and other finishes?",

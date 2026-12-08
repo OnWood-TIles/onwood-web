@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getFamilyBrochure } from "../../../lib/brochure";
 import { getOptionsBrochure } from "../../../lib/optionsBrochure";
 import { getBusiness } from "../../../lib/onbase/client";
-import { showroomAddress } from "../../../lib/content";
+import { SHOP, showroomAddress } from "../../../lib/content";
 import FamilyBrochure, { type BrochureContact } from "../../components/brochure/FamilyBrochure";
 import OptionsBrochure from "../../components/brochure/OptionsBrochure";
 
@@ -36,7 +36,7 @@ export default async function BrochurePage({ params }: { params: Promise<Params>
     address,
     phone: business?.phone || "",
     email: business?.email || "hello@onwoodtiles.com.au",
-    hours: business?.openHoursSummary || "Mon to Fri, by appointment",
+    hours: business?.openHoursSummary || SHOP.hours,
     abn: "41 522 687 021",
     bookUrl: "/book",
   };

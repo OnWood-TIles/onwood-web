@@ -27,14 +27,15 @@ const PURPOSES = [
   { key: "trade", name: "Trade / bulk order", desc: "Pricing and lead times for the trade." },
 ];
 
-const DEFAULT_HOURS: DayHours[] = [
-  { day: "Monday", closed: false, open: "09:00", close: "17:00" },
-  { day: "Tuesday", closed: false, open: "09:00", close: "17:00" },
-  { day: "Wednesday", closed: false, open: "09:00", close: "17:00" },
-  { day: "Thursday", closed: false, open: "09:00", close: "17:00" },
-  { day: "Friday", closed: false, open: "09:00", close: "17:00" },
-  { day: "Saturday", closed: false, open: "09:00", close: "13:00" },
-  { day: "Sunday", closed: true, open: "09:00", close: "17:00" },
+// Only used if OnBase can't be reached: the real hours come from Admin > Business.
+export const DEFAULT_HOURS: DayHours[] = [
+  { day: "Monday", closed: true, open: "10:00", close: "17:00" },
+  { day: "Tuesday", closed: false, open: "10:00", close: "17:00" },
+  { day: "Wednesday", closed: false, open: "10:00", close: "17:00" },
+  { day: "Thursday", closed: false, open: "10:00", close: "17:00" },
+  { day: "Friday", closed: false, open: "10:00", close: "17:00" },
+  { day: "Saturday", closed: false, open: "10:00", close: "16:00" },
+  { day: "Sunday", closed: true, open: "10:00", close: "17:00" },
 ];
 
 const minutes = (t: string) => { const m = /^(\d{1,2}):(\d{2})$/.exec(t); return m ? +m[1] * 60 + +m[2] : 0; };

@@ -12,6 +12,7 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 import type { ProductOptions } from "../options";
 import { SPECIALS_ENABLED } from "../flags";
+import type { HireData } from "../hire";
 
 const BASE = process.env.ONBASE_API_URL || "https://hq.onwoodtiles.com.au";
 const KEY = process.env.ONBASE_API_KEY;
@@ -608,6 +609,22 @@ export const getBusiness = unstable_cache(
   { revalidate: TTL_CATALOGUE, tags: ["business"] },
 );
 
+
+// ── Tile cutter hire ─────────────────────────────────────────────────────────
+/** Rates, opening hours and which days each cutter is out or being checked (lib/hire.ts). Never cached:
+ *  the calendar has to be live. With the personal link's token, also the customer's name / email / phone. */
+export async function getHire(invite?: string | null): Promise<HireData | null> {
+  if (!KEY) return null;
+  try {
+    const q = invite && /^[A-Za-z0-9_-]{10,100}$/.test(invite) ? `?invite=${encodeURIComponent(invite)}` : "";
+    const res = await fetch(`${BASE}/api/v1/hire${q}`, { headers: { Authorization: `Bearer ${KEY}` }, cache: "no-store" });
+    if (!res.ok) { console.error(`[onbase] GET /api/v1/hire -> ${res.status}`); return null; }
+    return (await res.json()) as HireData;
+  } catch (err) {
+    console.error("[onbase] GET /api/v1/hire failed:", err);
+    return null;
+  }
+}
 
 /** Admin -> Shop: products to suggest in the cart for each website department (feed range ids). */
 export function getShopSuggestions(): Promise<Record<string, string[]>> {

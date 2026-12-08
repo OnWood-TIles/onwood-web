@@ -31,7 +31,8 @@ export const SHOP: ShopDetails = {
   state: "QLD",
   postcode: "4551",
   email: "sales@onwoodtiles.com.au",
-  hours: "Mon-Sat",
+  // Fallback only: the live hours come from OnBase (Admin > Business). Keep in step with the JSON-LD in app/layout.tsx.
+  hours: "Tue-Fri 10am-5pm, Sat 10am-4pm",
   socials: {
     instagram: "https://www.instagram.com/onwood_tiles",
     facebook: "https://www.facebook.com/share/18qX1BsNrf/",
@@ -101,6 +102,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       { href: "/tile-shop", label: "Areas We Service" },
       { href: "/tiles-delivered", label: "Country Delivery" },
       { href: "/book", label: "Book a Visit" },
+      { href: "/tile-cutter-hire", label: "Tile Cutter Hire" },
     ],
   },
   {
@@ -630,6 +632,7 @@ export const DEPARTMENT_SEO: Record<string, DepartmentSeo> = {
     metaDescription:
       "Tiling tools on the Sunshine Coast: tile spacers, levelling clips, notched trowels, grout floats, sponges, caulking guns and diamond drill bits, plus step treads and tactiles. Baringa showroom.",
     links: [
+      { label: "Tile cutter hire", href: "/tile-cutter-hire" },
       { label: "Clip & spacer calculator", href: "/clip-and-spacer-calculator" },
       { label: "Shop tiles", href: "/shop/tiles" },
       { label: "Shop wastes & grates", href: "/shop/wastes" },

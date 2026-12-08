@@ -17,7 +17,7 @@ const DEFAULT_CONVERSIONS = "purchase=MteVCLipvsUdEOyOi6xF,lead=TY5qCJH-usUdEOyO
 
 export const ADS_ID = (process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || DEFAULT_ADS_ID).trim();
 
-export type Conversion = "purchase" | "quote" | "book" | "enquiry" | "trade" | "call";
+export type Conversion = "purchase" | "quote" | "book" | "hire" | "enquiry" | "trade" | "call";
 
 const LABELS: Record<string, string> = Object.fromEntries(
   (process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSIONS || DEFAULT_CONVERSIONS)
