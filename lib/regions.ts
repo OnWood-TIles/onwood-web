@@ -28,11 +28,11 @@ export type Region = {
 const commonFaqs = (area: string, town: string) => [
   {
     q: `How long does tile delivery to ${town} take?`,
-    a: "We confirm stock and batch within one business day of your order, and orders are usually packed and ready to go within 1 to 5 business days. Mainfreight then usually takes 1 to 3 business days to reach you, so allow about 2 to 8 business days from order to delivery. If you need it on a certain date, choose \"not before a date\" at checkout and we'll hold it until then.",
+    a: "We confirm stock and batch within one business day of your order, and orders are usually packed and ready to go within 1 to 5 business days. The truck then usually takes 1 to 3 business days to reach you, so allow about 2 to 8 business days from order to delivery. If you need it on a certain date, choose \"not before a date\" at checkout and we'll hold it until then.",
   },
   {
     q: `Do you deliver to farms and acreage around ${area}?`,
-    a: "Yes, as long as a truck can get in. Tell us about gates, long or steep driveways and soft ground in the delivery notes and we'll check with Mainfreight. If access is tricky, a work or business address in town with a forklift is often easier and cheaper.",
+    a: "Yes, as long as a truck can get in. Tell us about gates, long or steep driveways and soft ground in the delivery notes and we'll check with our freight company. If access is tricky, a work or business address in town with a forklift is often easier and cheaper.",
   },
   {
     q: "What if something arrives damaged?",
@@ -58,7 +58,7 @@ export const REGIONS: Record<string, Region> = {
     metaDescription: "Porcelain floor and wall tiles delivered by pallet to Chinchilla, Miles, Tara, Jandowae and Dalby. Real delivery prices, stock checked in one business day, order online or by phone.",
     intro: [
       "Building or renovating in Chinchilla, Miles, Tara or Jandowae? When the nearest tile shop is hours away, choosing tiles shouldn't mean a day on the road.",
-      "Order online or over the phone and we'll pack your tiles on a pallet at our Sunshine Coast showroom. Mainfreight delivers it to your home, farm or building site.",
+      "Order online or over the phone and we'll pack your tiles on a pallet at our Sunshine Coast showroom and deliver it to your home, farm or building site.",
     ],
     towns: [
       { name: "Chinchilla", postcode: "4413" },
@@ -104,7 +104,7 @@ export const REGIONS: Record<string, Region> = {
     metaDescription: "Porcelain floor and wall tiles delivered by pallet to Kingaroy, Nanango, Murgon, Wondai, Blackbutt and Proston. Real delivery prices, stock checked in one business day, order online or by phone.",
     intro: [
       "Tiling a new build, a farmhouse bathroom or a verandah in the South Burnett? You shouldn't have to give up a day driving to a tile shop to get a good range.",
-      "Order online or over the phone and we'll pack your tiles on a pallet at our Sunshine Coast showroom. Mainfreight delivers it to your door in Kingaroy, Nanango, Murgon, Wondai, Blackbutt, Proston and the farms around them.",
+      "Order online or over the phone and we'll pack your tiles on a pallet at our Sunshine Coast showroom and deliver it to your door in Kingaroy, Nanango, Murgon, Wondai, Blackbutt, Proston and the farms around them.",
     ],
     towns: [
       { name: "Kingaroy", postcode: "4610" },
@@ -151,7 +151,7 @@ export const REGIONS: Record<string, Region> = {
     metaDescription: "Porcelain floor and wall tiles delivered by pallet to Kilcoy, Toogoolawah and Esk, or collect free from our Sunshine Coast showroom about an hour from Kilcoy. Real delivery prices.",
     intro: [
       "Renovating a Queenslander in Esk, building on acreage near Toogoolawah or tiling a verandah in Kilcoy? We deliver tiles by pallet across the Upper Brisbane Valley.",
-      "Order online or by phone and Mainfreight brings it to your door. Kilcoy is only about an hour from our Baringa showroom, so you can also come and see the tiles, then collect your order for free.",
+      "Order online or by phone and we'll bring it to your door. Kilcoy is only about an hour from our Baringa showroom, so you can also come and see the tiles, then collect your order for free.",
     ],
     towns: [
       { name: "Kilcoy", postcode: "4515" },

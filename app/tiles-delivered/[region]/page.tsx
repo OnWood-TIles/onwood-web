@@ -100,7 +100,7 @@ export default async function RegionPage({ params }: { params: Promise<Params> }
     { n: "1", title: "Order online or call us", body: `Add tiles to your cart and enter your postcode to see delivery before you pay, or call ${phone} and we'll put the order together with you.` },
     { n: "2", title: "We check stock and batch", body: "Within one business day we confirm everything is in stock and from one batch, so the shade matches across the whole job. If anything can't be supplied, we call you." },
     { n: "3", title: "Packed on a pallet", body: "Tiles are packed and wrapped on a pallet. Pallets going to a home are kept under 750 kg so they can come off the truck's tailgate." },
-    { n: "4", title: "Mainfreight delivers", body: `Orders are usually packed and ready to go within 1 to 5 business days. Mainfreight then usually takes 1 to 3 business days to reach you. ${r.deliveryNote ?? ""}`.trim() },
+    { n: "4", title: "Delivered to your door", body: `Orders are usually packed and ready to go within 1 to 5 business days. The truck then usually takes 1 to 3 business days to reach you. ${r.deliveryNote ?? ""}`.trim() },
   ];
 
   return (
@@ -149,7 +149,7 @@ export default async function RegionPage({ params }: { params: Promise<Params> }
           <p style={eyebrow}>Real delivery prices</p>
           <h2 style={h2}>What delivery costs to {where}</h2>
           <p style={lead}>
-            Example order: {sampleName}, {sampleDetail}, delivered by Mainfreight. Prices include GST and come from the same calculator as our checkout, updated daily.
+            Example order: {sampleName}, {sampleDetail}, delivered on a pallet. Prices include GST and come from the same calculator as our checkout, updated daily.
           </p>
           <div className="rg-table" role="table" aria-label={`Delivery prices to ${where}`}>
             <div className="rg-row rg-head" role="row">

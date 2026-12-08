@@ -402,7 +402,7 @@ export const SPECIALS_PAGE = {
   freeDelivery: {
     badge: "Delivery or pickup",
     title: "Delivered to your door, or pick up free.",
-    sub: "Enter your postcode in the cart to see delivery before you pay: local delivery around the Sunshine Coast, Australia Post for small orders and Mainfreight pallets Australia-wide. Or collect free from Baringa.",
+    sub: "Enter your postcode in the cart to see delivery before you pay: local delivery around the Sunshine Coast, Australia Post for small orders and pallet delivery Australia-wide. Or collect free from Baringa.",
     cta: "Check delivery",
     href: "/cart",
     image: "/images/specials/delivery-truck.webp",

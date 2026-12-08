@@ -59,7 +59,7 @@ export default async function TilesDeliveredHub() {
               No tile shop in town? {serif("We'll bring them to you.")}
             </h1>
             <p style={{ fontSize: 17.5, lineHeight: 1.7, color: "#3a444a", maxWidth: "58ch", margin: "18px 0 0" }}>
-              OnWood Tiles packs your order on a pallet at our Baringa showroom and Mainfreight delivers it to your door, farm or building site across country Queensland.
+              OnWood Tiles packs your order on a pallet at our Baringa showroom and delivers it to your door, farm or building site across country Queensland.
             </p>
             <p style={{ fontSize: 15.5, lineHeight: 1.7, color: "#4a545a", maxWidth: "60ch", margin: "12px 0 0" }}>
               Every price on these pages comes from the same calculator as our checkout, so what you see here is what you pay. Pick your area below, or check your own postcode.
