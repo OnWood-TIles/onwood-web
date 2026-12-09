@@ -5,6 +5,7 @@ import MarketingFooter from "../components/marketing/MarketingFooter";
 import ContactForm from "../components/marketing/ContactForm";
 import Reveal from "../components/ui/Reveal";
 import { getBusiness } from "../../lib/onbase/client";
+import ClosureNotice from "../components/marketing/ClosureNotice";
 import { SHOP, showroomAddress, BARINGA_DIRECTIONS, SHOWROOM_MAP_EMBED } from "../../lib/content";
 
 export const metadata: Metadata = {
@@ -174,6 +175,7 @@ ${build.trim().slice(0, 1500)}`
                   ) : (
                     <div style={{ fontSize: 15, color: "var(--ink)" }}>{hoursSummary}</div>
                   )}
+                  <ClosureNotice closures={business?.closures} style={{ marginTop: 12 }} />
                 </div>
                 <div style={{ fontSize: 13.5, color: "var(--muted)", lineHeight: 1.6 }}>
                   We&rsquo;re setting up our new Baringa showroom now. In the meantime, call or email and we&rsquo;ll help you choose tiles and organise samples.

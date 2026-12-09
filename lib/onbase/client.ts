@@ -13,6 +13,7 @@ import { unstable_cache } from "next/cache";
 import type { ProductOptions } from "../options";
 import { SPECIALS_ENABLED } from "../flags";
 import type { HireData } from "../hire";
+import type { Closure } from "../closures";
 
 const BASE = process.env.ONBASE_API_URL || "https://hq.onwoodtiles.com.au";
 const KEY = process.env.ONBASE_API_KEY;
@@ -596,6 +597,7 @@ export type Business = {
   addressLine2: string;
   openHours: DayHours[];
   openHoursSummary: string;
+  closures?: Closure[]; // holiday / one-off closures not over yet (lib/closures.ts)
 };
 
 /** Business name/contact/address + structured opening hours (drives the footer,

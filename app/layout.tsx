@@ -9,9 +9,10 @@ import ShowroomBanner from "./components/marketing/ShowroomBanner";
 import PresenceBeacon from "./components/PresenceBeacon";
 import SiteAnalytics from "./components/SiteAnalytics";
 import GoogleAds from "./components/GoogleAds";
-import { getNav, getShopMenu } from "../lib/onbase/client";
+import { getNav, getShopMenu, getBusiness } from "../lib/onbase/client";
 import { laticreteLinkOk } from "../lib/flags";
 import { GOOGLE_PROFILE_URL } from "../lib/content";
+import { isAllDay, todayInBrisbane } from "../lib/closures";
 
 // Headings / labels
 const archivo = Archivo({
@@ -125,7 +126,13 @@ export default async function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   // /admin-designed navigation (cached ~5 min; [] -> built-in nav fallback) +
   // the shop taxonomy that drives the Shop mega-menu.
-  const [rawNavItems, shopDepts] = await Promise.all([getNav(), getShopMenu()]);
+  const [rawNavItems, shopDepts, business] = await Promise.all([getNav(), getShopMenu(), getBusiness()]);
+  // Holiday closures from OnWood HQ go into the structured data too, so Google can show "Closed" on those days.
+  const today = todayInBrisbane();
+  const shut = (business?.closures ?? []).filter((c) => isAllDay(c) && c.endDate >= today);
+  const ld = shut.length
+    ? { ...jsonLd, specialOpeningHoursSpecification: shut.map((c) => ({ "@type": "OpeningHoursSpecification", validFrom: c.startDate, validThrough: c.endDate, opens: "00:00", closes: "00:00" })) }
+    : jsonLd;
   // LATICRETE links come out here on the server, so they are not even in the page source (lib/flags.ts).
   const navItems = rawNavItems
     .filter((i) => laticreteLinkOk(i.href ?? ""))
@@ -144,7 +151,7 @@ export default async function RootLayout({
         </noscript>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }}
         />
       </head>
       <body>

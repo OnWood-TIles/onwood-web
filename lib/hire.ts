@@ -10,6 +10,7 @@ export type HireDayHours = { day: string; closed: boolean; open: string; close: 
 export type HireData = {
   enabled: boolean; itemName: string; dayRateInc: number; weekRateInc: number; maxDays: number; weekLength: number;
   today: string; firstDate: string; lastDate: string; hours: HireDayHours[]; blockedDates: string[];
+  closedDates?: string[]; // all-day showroom closures (holidays): treated like a closed weekday
   units: { busy: string[]; check: string[] }[];
   prefill: { name: string; email: string; phone: string } | null;
 };
@@ -44,7 +45,7 @@ export function fmtTime(t: string): string {
 }
 
 const hoursOf = (h: HireData, d: string) => h.hours.find((x) => x.day === weekdayOf(d));
-export const isOpenDay = (h: HireData, d: string) => !(hoursOf(h, d)?.closed ?? true);
+export const isOpenDay = (h: HireData, d: string) => !(hoursOf(h, d)?.closed ?? true) && !h.closedDates?.includes(d);
 export const isHireDay = (h: HireData, d: string) => isOpenDay(h, d) && !h.blockedDates.includes(d);
 export function nextHireDay(h: HireData, d: string): string | null {
   for (let i = 1; i <= 21; i++) { const x = addDays(d, i); if (isHireDay(h, x)) return x; }

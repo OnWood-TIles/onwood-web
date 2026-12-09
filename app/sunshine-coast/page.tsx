@@ -3,8 +3,9 @@ import Link from "next/link";
 import MarketingNav from "../components/marketing/MarketingNav";
 import MarketingFooter from "../components/marketing/MarketingFooter";
 import { RangeCard } from "../components/shop/shared";
-import { listRanges, type WebsiteRange } from "../../lib/onbase/client";
+import { getBusiness, listRanges, type WebsiteRange } from "../../lib/onbase/client";
 import { SHOP, SUBURB_LIST, COLLECTION_LIST, showroomAddress, BARINGA_DIRECTIONS } from "../../lib/content";
+import ClosureNotice from "../components/marketing/ClosureNotice";
 
 export const dynamic = "force-dynamic";
 
@@ -35,6 +36,7 @@ const FAQS = [
 ];
 
 export default async function SunshineCoastPage() {
+  const business = await getBusiness(); // live hours + any holiday closures
   let popular: WebsiteRange[] = [];
   try {
     const all = await listRanges({ department: "tiles" });
@@ -195,7 +197,8 @@ export default async function SunshineCoastPage() {
                 <p style={{ fontSize: 16, lineHeight: 1.7, color: "rgba(255,246,238,.82)", maxWidth: "52ch", margin: "0 0 10px" }}>
                   Order online for delivery across the Sunshine Coast, or come and stand on the full-size boards and take samples home. We supply tiles only and do not install.
                 </p>
-                <p style={{ fontSize: 15, lineHeight: 1.6, color: "rgba(255,246,238,.72)", margin: 0 }}>{SHOP.name}, {address}<br />Open {SHOP.hours}. {SHOP.email}</p>
+                <p style={{ fontSize: 15, lineHeight: 1.6, color: "rgba(255,246,238,.72)", margin: 0 }}>{SHOP.name}, {address}<br />Open {business?.openHoursSummary || SHOP.hours}. {SHOP.email}</p>
+                <ClosureNotice closures={business?.closures} tone="dark" style={{ marginTop: 12 }} />
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 12, alignSelf: "center" }}>
                 <Link href="/book" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 10, background: "var(--accent)", color: "#fff6ee", fontWeight: 800, fontSize: 15.5, textDecoration: "none", padding: "15px 28px", borderRadius: 999 }}>Book a visit <span aria-hidden>→</span></Link>

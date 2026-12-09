@@ -4,8 +4,9 @@ import { notFound } from "next/navigation";
 import MarketingNav from "../../components/marketing/MarketingNav";
 import MarketingFooter from "../../components/marketing/MarketingFooter";
 import { RangeCard, ColourwayCard } from "../../components/shop/shared";
-import { listRanges, type WebsiteRange, type Swatch } from "../../../lib/onbase/client";
+import { getBusiness, listRanges, type WebsiteRange, type Swatch } from "../../../lib/onbase/client";
 import { getCollection, COLLECTION_LIST, SHOP, showroomAddress, type TileCollection } from "../../../lib/content";
+import ClosureNotice from "../../components/marketing/ClosureNotice";
 
 export const dynamic = "force-dynamic";
 
@@ -102,6 +103,7 @@ const eyebrow: React.CSSProperties = {
 };
 
 export default async function CollectionPage({ params }: { params: Promise<Params> }) {
+  const business = await getBusiness(); // live hours + any holiday closures
   const { collection } = await params;
   const c = await getCollection(collection);
   if (!c) notFound();
@@ -307,8 +309,9 @@ export default async function CollectionPage({ params }: { params: Promise<Param
                   Order online for delivery from our Baringa base, or collect in store. Tell us your suburb for a delivery quote. We supply tiles only and do not install.
                 </p>
                 <p style={{ fontSize: 15, lineHeight: 1.6, color: "rgba(255,246,238,.72)", margin: 0 }}>
-                  {SHOP.name}, {address}<br />Open {SHOP.hours}. {SHOP.email}
+                  {SHOP.name}, {address}<br />Open {business?.openHoursSummary || SHOP.hours}. {SHOP.email}
                 </p>
+                <ClosureNotice closures={business?.closures} tone="dark" style={{ marginTop: 12 }} />
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 12, alignSelf: "center" }}>
                 <Link href="/book" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 10, background: "var(--accent)", color: "#fff6ee", fontWeight: 800, fontSize: 15.5, textDecoration: "none", padding: "15px 28px", borderRadius: 999 }}>Book a visit <span aria-hidden>→</span></Link>

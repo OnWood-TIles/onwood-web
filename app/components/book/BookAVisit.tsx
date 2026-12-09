@@ -6,6 +6,8 @@ import type { Business, DayHours } from "../../../lib/onbase/client";
 import { showroomAddress, BARINGA_DIRECTIONS, SHOWROOM_MAP_EMBED } from "../../../lib/content";
 import MarketingConsent, { MARKETING_CONSENT_TEXT } from "../marketing/MarketingConsent";
 import { trackConversion } from "../../../lib/ads";
+import { closedDates, isAllDay } from "../../../lib/closures";
+import ClosureNotice from "../marketing/ClosureNotice";
 
 // Book-a-Visit flow (adapted from the Claude Design, on the OnWood theme):
 // 01 purpose -> 02 pick a day (calendar, availability from open hours) + time
@@ -67,10 +69,13 @@ export default function BookAVisit({ business }: { business: Business | null }) 
   const [consent, setConsent] = useState(false);
 
   const today = useMemo(() => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; }, []);
+  // Holiday closures from OnWood HQ: an all-day one closes the day, a part-day one removes those times.
+  const closed = useMemo(() => closedDates(business?.closures), [business]);
+  const ymd = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
   const dayStatus = (d: Date): "closed" | "open" => {
     const h = hours[monIndex(d)];
-    return !h || h.closed ? "closed" : "open";
+    return !h || h.closed || closed.has(ymd(d)) ? "closed" : "open";
   };
 
   // Calendar grid for the displayed month (Mon-first).
@@ -92,10 +97,12 @@ export default function BookAVisit({ business }: { business: Business | null }) 
     if (!h || h.closed) return { morning: [] as number[], afternoon: [] as number[] };
     const openH = Math.floor(minutes(h.open) / 60);
     const closeH = Math.floor(minutes(h.close) / 60);
+    const part = (business?.closures ?? []).filter((c) => !isAllDay(c) && c.startDate === ymd(date));
+    const shut = (hr: number) => part.some((c) => hr * 60 + 59 >= minutes(c.from || h.open) && hr * 60 < minutes(c.to || h.close));
     const all: number[] = [];
-    for (let hr = openH; hr < closeH; hr++) all.push(hr);
+    for (let hr = openH; hr < closeH; hr++) if (!shut(hr)) all.push(hr);
     return { morning: all.filter((hr) => hr < 12), afternoon: all.filter((hr) => hr >= 12) };
-  }, [date, hours]);
+  }, [date, hours, business]);
   const pad2 = (n: number) => String(n).padStart(2, "0");
   const fmtHour = (hr: number) => `${hr % 12 || 12}${hr < 12 ? "am" : "pm"}`;
 
@@ -169,6 +176,7 @@ export default function BookAVisit({ business }: { business: Business | null }) 
         <p style={{ color: "#5a6067", fontSize: 15.5, maxWidth: 560, marginTop: 12, lineHeight: 1.6 }}>
           Over 400 tiles on display at our Baringa showroom. Pick a time that suits and we'll have the space ready for you.
         </p>
+        <ClosureNotice closures={business?.closures} style={{ marginTop: 14, maxWidth: 560 }} />
       </div>
 
       <div className="ow-book-grid" style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) 340px", gap: 40, alignItems: "start" }}>

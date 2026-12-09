@@ -54,7 +54,7 @@ export default async function Home() {
             portraits + names are ready (see app/components/marketing/Team.tsx). */}
         {/* <Team /> */}
         <TradeBanner />
-        <Contact hours={business?.openHoursSummary} />
+        <Contact hours={business?.openHoursSummary} closures={business?.closures} />
       </main>
       <MarketingFooter />
     </div>

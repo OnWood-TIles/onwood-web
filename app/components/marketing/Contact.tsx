@@ -4,6 +4,8 @@
 // (ContactForm -> name/phone/email/message -> /api/enquiry), so the two never
 // drift apart. Keeps id="contact" so /#contact anchor links still land here.
 import { CONTACT, SHOP, showroomAddress } from "../../../lib/content";
+import ClosureNotice from "./ClosureNotice";
+import type { Closure } from "../../../lib/closures";
 import ContactForm from "./ContactForm";
 import styles from "./Contact.module.css";
 
@@ -29,7 +31,7 @@ function chip(bg: string, color: string): React.CSSProperties {
   };
 }
 
-export default function Contact({ hours }: { hours?: string }) {
+export default function Contact({ hours, closures }: { hours?: string; closures?: Closure[] }) {
   const address = `Showroom · ${showroomAddress()}`;
 
   return (
@@ -83,6 +85,7 @@ export default function Contact({ hours }: { hours?: string }) {
               </span>
               Visit us {hours || SHOP.hours}
             </div>
+            <ClosureNotice closures={closures} />
             <div style={rowStyle}>
               <span style={chip("var(--ink)", "var(--surface)")} aria-hidden>
                 @

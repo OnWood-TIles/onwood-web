@@ -9,6 +9,7 @@ import Link from "next/link";
 import { SHOP, showroomAddress, BARINGA_DIRECTIONS } from "../../../lib/content";
 import FooterColumns from "./FooterColumns";
 import { getBusiness } from "../../../lib/onbase/client";
+import ClosureNotice from "./ClosureNotice";
 
 // Directions to the showroom by street address, matching /contact.
 const MAP_DIRECTIONS = BARINGA_DIRECTIONS;
@@ -181,6 +182,7 @@ export default async function MarketingFooter() {
               ) : (
                 <div style={infoStyle}>{hoursSummary}</div>
               )}
+              <ClosureNotice closures={business?.closures} style={{ marginTop: 12, maxWidth: 260, fontSize: 12.5 }} />
             </div>
           </div>
 

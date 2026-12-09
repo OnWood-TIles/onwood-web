@@ -7,6 +7,7 @@
 import Link from "next/link";
 import { SHOP, showroomAddress, BARINGA_DIRECTIONS } from "../../../lib/content";
 import { getBusiness } from "../../../lib/onbase/client";
+import ClosureNotice from "../../components/marketing/ClosureNotice";
 import TradeFooterLogout from "./TradeFooterLogout";
 
 // Directions to the showroom by street address, matching /contact.
@@ -167,6 +168,7 @@ export default async function TradeFooter() {
               ) : (
                 <div style={infoStyle}>{hoursSummary}</div>
               )}
+              <ClosureNotice closures={business?.closures} style={{ marginTop: 12, maxWidth: 260, fontSize: 12.5 }} />
             </div>
           </div>
 

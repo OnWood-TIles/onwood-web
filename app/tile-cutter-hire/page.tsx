@@ -3,6 +3,7 @@ import Link from "next/link";
 import MarketingNav from "../components/marketing/MarketingNav";
 import MarketingFooter from "../components/marketing/MarketingFooter";
 import HireBooking from "../components/hire/HireBooking";
+import ClosureNotice from "../components/marketing/ClosureNotice";
 import { getBusiness, getHire } from "../../lib/onbase/client";
 import { SHOP, SUBURB_LIST, showroomAddress, BARINGA_DIRECTIONS } from "../../lib/content";
 
@@ -155,6 +156,7 @@ export default async function TileCutterHirePage({ searchParams }: { searchParam
         <section id="book" style={{ marginTop: 64, scrollMarginTop: 100 }}>
           <p style={eyebrow}>Book the cutter</p>
           <h2 style={{ ...h2, marginBottom: 24 }}>Check dates and book</h2>
+          <ClosureNotice closures={business?.closures} style={{ margin: "-8px 0 22px", maxWidth: 620 }} />
           {hire ? (
             <HireBooking hire={hire} inviteToken={hire.prefill ? invite ?? null : null} address={address} phone={phone} />
           ) : (
