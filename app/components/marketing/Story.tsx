@@ -4,7 +4,7 @@
 // faithfully from .refwork/tiles-sections/08-section-why-onwood.html; copy/data
 // from lib/content.ts (STORY).
 import { STORY } from "../../../lib/content";
-import { listRanges, type WebsiteRange } from "../../../lib/onbase/client";
+import { listRanges, liveProductCount, type WebsiteRange } from "../../../lib/onbase/client";
 import Reveal from "../ui/Reveal";
 import CountUp from "../ui/CountUp";
 import styles from "./Story.module.css";
@@ -85,10 +85,8 @@ export default async function Story() {
   const curated = STORY.images ?? [];
   const ranges = await listRanges().catch(() => [] as WebsiteRange[]);
   const auto = curated.length >= 3 ? [] : pickImages(ranges);
-  // Live product count for the "Products to choose from" stat, counted like the shop menu
-  // (each colourway, a single-colour product as one) and rounded down so "+" stays true.
-  const colourways = ranges.reduce((n, r) => n + Math.max(1, r.swatches.length), 0);
-  const liveProducts = colourways >= 50 ? Math.floor(colourways / 50) * 50 : null;
+  // Live product count for the "Products to choose from" stat (shared with the Why OnWood page).
+  const liveProducts = liveProductCount(ranges);
   const fallbackAlt = ["A tiled Sunshine Coast room", "Tile detail", "Finished floor"];
   const pics = [0, 1, 2].map((i) => curated[i] ?? { src: auto[i] ?? null, alt: fallbackAlt[i] });
   return (

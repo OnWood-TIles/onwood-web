@@ -438,6 +438,14 @@ export function listRanges(params?: {
   ).then((ranges) => (Array.isArray(ranges) ? ranges.map(normalizeRange) : []));
 }
 
+/** "Products to choose from" (homepage + Why OnWood stats): every colourway, counted like the shop menu
+ *  (a single-colour product counts as one), rounded down to the nearest 50 so the "+" stays true.
+ *  null when the feed is down or tiny, so the page shows its fallback instead. */
+export function liveProductCount(ranges: WebsiteRange[]): number | null {
+  const colourways = ranges.reduce((n, r) => n + Math.max(1, r.swatches.length), 0);
+  return colourways >= 50 ? Math.floor(colourways / 50) * 50 : null;
+}
+
 /** Candidate ranges for the "Pairs well with" section - the whole catalogue, but
  *  cached far longer than the shop (pairing doesn't need live stock, and it's read
  *  on EVERY product open). A distinct cache key (`_ctx=pairs`, ignored by the feed)

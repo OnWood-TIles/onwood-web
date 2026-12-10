@@ -4,7 +4,7 @@ import MarketingNav from "../components/marketing/MarketingNav";
 import MarketingFooter from "../components/marketing/MarketingFooter";
 import Reveal from "../components/ui/Reveal";
 import CountUp from "../components/ui/CountUp";
-import { getBusiness, listRanges, type WebsiteRange } from "../../lib/onbase/client";
+import { getBusiness, listRanges, liveProductCount, type WebsiteRange } from "../../lib/onbase/client";
 import { showroomAddress, WHY_HERO_PICKS } from "../../lib/content";
 
 export const metadata: Metadata = {
@@ -243,7 +243,8 @@ export default async function WhyPage() {
         <section style={{ background: "linear-gradient(160deg,#1A5563,#123C46)", color: "#fff", padding: "84px 40px", marginTop: 70 }}>
           <div style={{ maxWidth: 1100, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 24, textAlign: "center" }} className="wy-stats">
             {([
-              { display: "450+", label: "Products to choose from" },
+              // Live count, same as the homepage (was a fixed "450+"); 1,000+ only if the feed is down.
+              { count: liveProductCount(ranges) ?? 1000, suffix: "+", label: "Products to choose from" },
               { display: "4551", label: "Baringa showroom, on your doorstep" },
               { count: 100, suffix: "%", label: "Local, independent & Sunshine Coast owned" },
             ] as { display?: string; count?: number; suffix?: string; label: string }[]).map((s, i) => (

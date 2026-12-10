@@ -300,8 +300,8 @@ export const STORY = {
   p2: "Not just tiles: we help finish the job with the trims, floor wastes and tools to match, plus custom-made vanities. Honest advice from a local, family-run Sunshine Coast team with no franchise script, no pushy upsell.",
   stats: [
     // liveCount: Story replaces `to` with the live catalogue count (every colourway, as the shop
-    // counts them), rounded down to the nearest 50; 450 is only the fallback if the feed is down.
-    { to: 450, suffix: "+", label: "Products to choose from", liveCount: true },
+    // counts them), rounded down to the nearest 50; 1,000 is only the fallback if the feed is down.
+    { to: 1000, suffix: "+", label: "Products to choose from", liveCount: true },
     { to: 4551, suffix: "", label: "Baringa, on your doorstep", isPostcode: true },
     { to: 100, suffix: "%", label: "Local & independent" },
   ],
