@@ -63,7 +63,7 @@ export default async function BlogIndex() {
         <section style={{ position: "relative", overflow: "hidden", padding: "clamp(96px,16vw,150px) 24px 56px" }}>
           <div style={{ position: "absolute", inset: 0, background: "radial-gradient(1200px 480px at 78% -8%, color-mix(in srgb, var(--sea) 12%, transparent), transparent 60%)", pointerEvents: "none" }} />
           <div style={{ maxWidth: 1100, margin: "0 auto", position: "relative" }}>
-            <div className="bl-hero-grid" style={{ display: "grid", gridTemplateColumns: "minmax(0,1.12fr) minmax(0,0.88fr)", gap: 44, alignItems: "center" }}>
+            <div className="bl-hero-grid" style={{ display: "grid", gridTemplateColumns: "minmax(0,1.12fr) minmax(0,0.88fr)", gap: 44, alignItems: "start" }}>
               {/* Left: intro */}
               <Reveal>
                 <div>
@@ -85,7 +85,7 @@ export default async function BlogIndex() {
               {featured ? (
                 <Reveal delay={0.12}>
                   <Link href={`/blog/${featured.slug}`} className="bl-feat" style={{ display: "flex", flexDirection: "column", textDecoration: "none", color: "inherit", borderRadius: 22, overflow: "hidden", border: "1px solid var(--line)", background: "var(--surface)", boxShadow: "0 40px 80px -50px rgba(16,28,30,.5)" }}>
-                    <div style={{ aspectRatio: "16/9" }}><Cover src={featured.coverImage} alt={featured.title} /></div>
+                    <div style={{ aspectRatio: "2/1", maxHeight: 210 }}><Cover src={featured.coverImage} alt={featured.title} /></div>
                     <div style={{ padding: "clamp(18px,2.2vw,26px)" }}>
                       <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
                         <span style={{ ...eyebrow, color: "var(--accent)" }}>Featured · {featured.category || "Latest"}</span>
@@ -169,7 +169,7 @@ export default async function BlogIndex() {
       <style>{`
         .bl-feat:hover,.bl-card:hover{transform:translateY(-3px);box-shadow:0 34px 70px -46px rgba(16,28,30,.55)}
         .bl-feat,.bl-card{transition:transform .25s ease,box-shadow .25s ease}
-        .bl-feat-ex{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+        .bl-feat-ex{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
         .bl-mag-cov img{transition:transform .3s ease}
         .bl-mag:hover .bl-mag-cov img{transform:rotate(-1deg) translateY(-5px)}
         .bl-mag-cta{transition:transform .25s ease}
