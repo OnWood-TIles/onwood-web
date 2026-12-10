@@ -96,6 +96,30 @@ async function buildShopExamples(): Promise<ShopExamples> {
 /** Example delivery prices for the online shop page (cached a day). */
 export const shopExamples = unstable_cache(buildShopExamples, ["shop-examples-v1"], { revalidate: 86400 });
 
+// /tile-shop (Areas we service): each suburb postcode priced once for the example order. local = the flat local
+// delivery when that postcode is inside the zone set in OnWood HQ; freight = pallet delivery for the example order.
+export type AreaDelivery = { prices: Record<string, { local: number | null; freight: number | null }>; localLabel: string | null; sample: string | null };
+
+async function buildAreaDelivery(postcodes: string[]): Promise<AreaDelivery> {
+  const s = await sampleOrder();
+  if (!s) return { prices: {}, localLabel: null, sample: null };
+  const quotes = await Promise.all(postcodes.map((pc) => quote(pc, "home", s.rangeId, s.quantity)));
+  const prices: AreaDelivery["prices"] = {};
+  let localLabel: string | null = null;
+  postcodes.forEach((pc, i) => {
+    const local = quotes[i]?.options.find((o) => o.id === "local") ?? null;
+    if (local?.label && !localLabel) localLabel = local.label;
+    prices[pc] = { local: local?.priceInc ?? null, freight: delivered(quotes[i]) };
+  });
+  return { prices, localLabel, sample: `${s.quantity} m² of ${s.name}` };
+}
+
+/** Delivery to each suburb postcode for /tile-shop (cached a day). */
+export function areaDelivery(postcodes: string[]): Promise<AreaDelivery> {
+  const unique = [...new Set(postcodes)].sort();
+  return unstable_cache(() => buildAreaDelivery(unique), ["area-delivery-v1", unique.join(",")], { revalidate: 86400 })();
+}
+
 /** Delivery prices for a region's towns (cached a day per region). */
 export function regionPrices(region: Region): Promise<RegionPrices> {
   return unstable_cache(() => buildRegionPrices(region.towns), ["region-freight-v1", region.slug], { revalidate: 86400 })();

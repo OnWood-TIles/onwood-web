@@ -2058,6 +2058,24 @@ export const SUBURBS: Record<string, SuburbSeo> = {
 
 export const SUBURB_LIST: SuburbSeo[] = Object.values(SUBURBS);
 
+/** Postcode of each suburb page, used to price its delivery live on /tile-shop. */
+export const SUBURB_POSTCODES: Record<string, string> = {
+  maroochydore: "4558", aura: "4551", harmony: "4553", caloundra: "4551", "pelican-waters": "4551", "golden-beach": "4551",
+  buderim: "4556", mooloolaba: "4557", currimundi: "4551", "little-mountain": "4551", "meridan-plains": "4551", birtinya: "4575",
+  "sippy-downs": "4556", "alexandra-headland": "4572", "coolum-beach": "4573", noosaville: "4566", nambour: "4560", palmwoods: "4555",
+  maleny: "4552", beerwah: "4519", landsborough: "4550", "glass-house-mountains": "4518", "bli-bli": "4560", "peregian-springs": "4573",
+  "peregian-beach": "4573",
+};
+
+/** /tile-shop groups the suburb pages by part of the coast (Reagan 2026-12-10: 25 look-alike cards became four
+ *  short lists). A suburb page not listed here still shows, under "More areas". */
+export const SUBURB_AREAS: { id: string; title: string; blurb: string; slugs: string[] }[] = [
+  { id: "caloundra", title: "Caloundra & around Baringa", blurb: "Our home patch: the showroom is right here.", slugs: ["aura", "pelican-waters", "little-mountain", "meridan-plains", "currimundi", "caloundra", "golden-beach"] },
+  { id: "central", title: "Kawana, Buderim & Maroochydore", blurb: "The central coast and the estates along the motorway.", slugs: ["harmony", "birtinya", "sippy-downs", "mooloolaba", "alexandra-headland", "maroochydore", "buderim"] },
+  { id: "hinterland", title: "Glass House & the hinterland", blurb: "Up the range and out along Steve Irwin Way.", slugs: ["beerwah", "landsborough", "glass-house-mountains", "palmwoods", "nambour", "maleny"] },
+  { id: "north", title: "The north coast", blurb: "Coolum, Peregian and up to Noosa.", slugs: ["bli-bli", "coolum-beach", "peregian-springs", "peregian-beach", "noosaville"] },
+];
+
 /** Suburb landing-page content (null if we don't yet have a page for that slug). */
 export async function getSuburb(slug: string): Promise<SuburbSeo | null> {
   return SUBURBS[slug] ?? null;
