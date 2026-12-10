@@ -78,7 +78,7 @@ export default function GuidesHub({ items, topics, popular, tools, faqs, phone, 
             <span style={{ color: "#fff6ee", fontWeight: 600 }}>Guides &amp; help</span>
           </nav>
           <h1 style={{ fontFamily: "var(--font-archivo)", fontWeight: 900, letterSpacing: "-.03em", fontSize: "clamp(32px,5vw,52px)", lineHeight: 1.05, margin: 0 }}>What do you need help with?</h1>
-          <p style={{ fontSize: 17, lineHeight: 1.6, color: "rgba(255,246,238,.8)", margin: "14px 0 22px", maxWidth: "56ch" }}>
+          <p style={{ fontSize: 17, lineHeight: 1.6, color: "rgba(255,246,238,.8)", margin: "14px 0 22px", maxWidth: "64ch" }}>
             Straight answers from a real tile shop. Search, pick a topic, or grab a calculator.
           </p>
           <label className="gh-search">

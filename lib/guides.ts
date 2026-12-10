@@ -75,7 +75,7 @@ export const START_HERE = ["best-floor-covering-for-every-room", "porcelain-vs-c
 /** The four tool cards under the search. */
 export const QUICK_TOOLS: { title: string; sub: string; href: string; icon: "calc" | "clips" | "quiz" | "drain" }[] = [
   { title: "Tile calculator", sub: "Boxes needed, cuts included", href: "/calculator", icon: "calc" },
-  { title: "Clip & spacer calculator", sub: "Clips, wedges and spacers for your floor", href: "/clip-and-spacer-calculator", icon: "clips" },
+  { title: "Clip & spacer calculator", sub: "Clips, wedges and spacers", href: "/clip-and-spacer-calculator", icon: "clips" },
   { title: "Find your tile", sub: "A quick quiz to narrow it down", href: "/quiz", icon: "quiz" },
   { title: "Build your Stormtech drain", sub: "Grate, finish and length", href: "/brands/stormtech", icon: "drain" },
 ];
