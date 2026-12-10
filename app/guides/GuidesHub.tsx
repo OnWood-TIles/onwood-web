@@ -88,8 +88,8 @@ export default function GuidesHub({ items, topics, popular, tools, faqs, phone, 
             <span className="gh-sr">Search guides and help</span>
             <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Try 'slip rating', 'grout colour' or 'returns'" />
           </label>
-          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, marginTop: 16 }}>
-            <span style={{ fontSize: 13.5, color: "rgba(255,246,238,.7)", marginRight: 2 }}>Popular:</span>
+          <div className="gh-pops">
+            <span style={{ fontSize: 13.5, color: "rgba(255,246,238,.7)", marginRight: 2, flexShrink: 0 }}>Popular:</span>
             {popular.map((p) => (
               <button key={p.q} type="button" className="gh-pop" onClick={() => setQ(p.q)}>{p.label}</button>
             ))}
@@ -205,12 +205,14 @@ export default function GuidesHub({ items, topics, popular, tools, faqs, phone, 
         .gh-search { display: flex; align-items: center; gap: 12px; max-width: 620px; background: #fff; color: #6b7177; border-radius: 12px; padding: 0 16px; box-shadow: 0 10px 30px -18px rgba(0,0,0,.5); }
         .gh-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 16px; color: var(--ink); padding: 15px 0; }
         .gh-search:focus-within { box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 45%, transparent); }
-        .gh-pop { font: inherit; font-size: 13.5px; font-weight: 600; color: #fff6ee; background: rgba(255,246,238,.08); border: 1px solid rgba(255,246,238,.28); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+        .gh-pops { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+        .gh-pop { flex-shrink: 0; font: inherit; font-size: 13.5px; font-weight: 600; color: #fff6ee; background: rgba(255,246,238,.08); border: 1px solid rgba(255,246,238,.28); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
         .gh-pop:hover { background: rgba(255,246,238,.16); }
         .gh-tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: -46px; position: relative; }
         .gh-tool { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px; text-decoration: none; color: var(--ink); box-shadow: 0 14px 30px -24px rgba(32,48,58,.45); transition: border-color .15s, transform .15s; }
         .gh-tool:hover { border-color: color-mix(in oklab, var(--accent) 45%, var(--line)); transform: translateY(-2px); }
         .gh-main { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 36px; margin-top: 44px; align-items: start; }
+        .gh-main > * { min-width: 0; } /* lets the phone topic chips scroll instead of widening the page */
         .gh-topics-head { font-size: 11.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #7a7f84; margin: 4px 10px 10px; }
         .gh-topics { display: flex; flex-direction: column; gap: 2px; }
         .gh-topic { display: flex; justify-content: space-between; align-items: center; gap: 10px; font: inherit; font-size: 14.5px; font-weight: 600; text-align: left; color: var(--ink); background: transparent; border: 0; border-radius: 9px; padding: 10px 12px; cursor: pointer; }
@@ -251,9 +253,17 @@ export default function GuidesHub({ items, topics, popular, tools, faqs, phone, 
           .gh-faq { margin-top: 44px; }
           .gh-band { padding: 24px 20px; }
         }
+        @media (max-width: 760px) {
+          .gh-pops { flex-wrap: nowrap; overflow-x: auto; margin: 16px -18px 0; padding: 0 18px 4px; scrollbar-width: none; }
+          .gh-pops::-webkit-scrollbar { display: none; }
+        }
+        /* Phones: the four tools sit 2 x 2, title only, so the guides list is closer to the top. */
         @media (max-width: 460px) {
-          .gh-tools { grid-template-columns: 1fr; gap: 10px; }
-          .gh-tool { padding: 13px 14px; }
+          .gh-tools { gap: 10px; }
+          .gh-tool { padding: 12px; gap: 10px; }
+          .gh-tool > span:first-child { width: 34px !important; height: 34px !important; }
+          .gh-tool > span:last-child > span:last-child { display: none !important; }
+          .gh-tool > span:last-child > span:first-child { font-size: 13.5px !important; }
         }
       `}</style>
     </>
