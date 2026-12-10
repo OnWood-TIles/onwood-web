@@ -17,6 +17,7 @@ const PAGES: { name: string; url: string; kw: string }[] = [
   { name: "LATICRETE adhesive & grout guide", url: "/adhesive-and-grout-guide", kw: "laticrete guide which adhesive grout how to tile" },
   { name: "Wastes & grates", url: "/shop/wastes", kw: "wastes grates shower channel floor waste drainage" },
   { name: "The gallery", url: "/gallery", kw: "gallery inspiration installed room shots looks ideas" },
+  { name: "Guides, help & calculators", url: "/guides", kw: "guides help how to diy tools calculators calculator advice tiling guide questions answers" },
   { name: "Ideas & Inspiration", url: "/blog", kw: "blog guides ideas inspiration journal how to" },
   { name: "Our magazines", url: "/magazines", kw: "magazines magazine kiln issue flip read download pdf" },
   { name: "Kiln, our tile magazine", url: "/magazines/kiln", kw: "kiln magazine tiles issue flip read" },

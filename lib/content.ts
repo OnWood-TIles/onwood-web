@@ -116,13 +116,11 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
   {
     title: "Explore",
     links: [
+      // The calculators live on /guides (Guides & Help) with every guide, so they are one link here.
+      { href: "/guides", label: "Guides & Calculators" },
       { href: "/magazines", label: "Magazines" },
       { href: "/quiz", label: "Find Your Tile" },
       { href: "/gallery", label: "Gallery" },
-      { href: "/calculator", label: "Tile Calculator" },
-      { href: "/grout-calculator", label: "Grout Calculator" },
-      { href: "/adhesive-calculator", label: "Adhesive Calculator" },
-      { href: "/clip-and-spacer-calculator", label: "Clip & Spacer Calculator" },
       { href: "/vision-board", label: "Vision Board" },
       { href: "/why", label: "Why OnWood" },
       { href: "/recommended-trades", label: "Recommended Trades" },

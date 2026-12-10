@@ -8,6 +8,8 @@ import { Markdown, stripMarkdown } from "../../../lib/markdown";
 import FloorScores from "../FloorScores";
 import { StormtechCompare, StormtechFacts, StormtechFinishes, StormtechGrates } from "../StormtechGuide";
 import StormtechFinishFinder from "../StormtechFinishFinder";
+import ProductStrip from "../ProductStrip";
+import { GUIDE_SLUGS } from "../../../lib/guides";
 
 export const dynamic = "force-dynamic";
 
@@ -19,6 +21,13 @@ const DIRECTIVES = {
   "stormtech-compare": <StormtechCompare />,
   "stormtech-finishes": <StormtechFinishes />,
   "stormtech-finish-finder": <StormtechFinishFinder />,
+  // The DIY tiling kit guide: one "shop this step" row per section.
+  "diy-kit-cutting": <ProductStrip label="Shop the cutting tools" slugs={["thin-turbo-diamond-blade-panther", "tile-nipper", "diamond-drill-bit", "diamond-hand-polishing-pad"]} />,
+  "diy-kit-adhesive": <ProductStrip label="Shop the trowels and mixer" slugs={["notched-tiling-trowel-panther", "notched-tiling-trowel", "gauging-trowel-swan-neck", "electric-adhesive-mixer"]} />,
+  "diy-kit-levelling": <ProductStrip label="Shop spacers and levelling" slugs={["tile-spacers-2mm", "tile-spacers-3mm", "tile-levelling-clips", "tile-levelling-wedges", "tile-levelling-pliers", "tile-wedges"]} />,
+  "diy-kit-handling": <ProductStrip label="Shop for your knees and big tiles" slugs={["knee-pads", "tile-suction-cup-lifter"]} />,
+  "diy-kit-grouting": <ProductStrip label="Shop the grouting tools" slugs={["grout-float", "pointed-rubber-grouter", "grout-sponge", "grout-clean-up-system-panther"]} />,
+  "diy-kit-finishing": <ProductStrip label="Shop silicone tools and trims" slugs={["caulking-gun", "silicone-finishing-tools", "10mm-l-angle-tile-trim", "10mm-half-round-tile-trim"]} />,
 };
 
 type Params = { slug: string };
@@ -125,6 +134,14 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
               </div>
             </div>
           </div>
+          {GUIDE_SLUGS.has(post.slug) && (
+            <div style={{ maxWidth: 720, margin: "22px auto 0", padding: "0 24px" }}>
+              <Link href="/guides" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, border: "1px solid var(--line)", borderRadius: 16, background: "var(--surface)", padding: "16px 20px", textDecoration: "none", color: "var(--ink)" }}>
+                <span><span style={{ display: "block", fontSize: 11.5, fontWeight: 800, letterSpacing: ".16em", textTransform: "uppercase", color: "var(--accent)" }}>Guides &amp; help</span><span style={{ fontFamily: "var(--font-archivo)", fontWeight: 800, fontSize: 17 }}>More tiling guides, help and calculators</span></span>
+                <span aria-hidden style={{ fontSize: 22, color: "var(--accent)" }}>→</span>
+              </Link>
+            </div>
+          )}
         </article>
 
         {/* ── MORE ── */}

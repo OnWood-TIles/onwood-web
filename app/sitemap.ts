@@ -71,6 +71,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/tile-shops-near-me`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE}/tile-shop`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE}/blog`, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${BASE}/guides`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE}/magazines`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/magazines/kiln`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/magazines/vanity-edition`, changeFrequency: "monthly", priority: 0.7 },

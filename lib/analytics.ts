@@ -94,6 +94,7 @@ const ROUTE_LABELS: Record<string, string> = {
   "/tiles-delivered/[region]": "Country delivery pages",
   "/tiles-delivered": "Country delivery",
   "/buy-tiles-online": "Buy tiles online",
+  "/guides": "Guides & help",
   "/brands/[brand]": "Brand pages",
   "/cart": "Cart",
   "/quote": "Quote list",
