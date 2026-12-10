@@ -25,7 +25,7 @@ export default async function ProductStrip({ slugs, label }: { slugs: string[]; 
   return (
     <aside aria-label={label || "Shop the tools"} style={{ margin: "6px 0 28px", border: "1px solid var(--line)", borderRadius: 18, background: "var(--surface)", padding: "14px 14px 16px" }}>
       <p style={{ fontFamily: "var(--font-archivo)", fontSize: 12, fontWeight: 800, letterSpacing: ".16em", textTransform: "uppercase", color: "var(--accent)", margin: "2px 4px 12px" }}>{label || "Shop the tools"}</p>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 150px), 1fr))", gap: 10 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 125px), 1fr))", gap: 10 }}>
         {items.map((r) => {
           const img = r.heroImage || r.swatches.find((s) => s.image)?.image || null;
           const p = fromPrice(r);
