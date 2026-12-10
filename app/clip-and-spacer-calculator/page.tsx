@@ -46,6 +46,7 @@ export default async function ClipSpacerCalculatorPage({ searchParams }: { searc
       eyebrow="Free tool · Tiling"
       note="Estimates only, based on a spacer at every corner and a levelling clip about every 300 mm along each tile edge, plus your spare. Cuts, borders and how you lay change the real numbers. Add the products to your quote and we will check the quantities for you."
       links={[
+        { href: "/blog/tile-spacers-and-levelling-clips", label: "Spacers or clips? Read the guide" },
         { href: "/calculator", label: "Tile calculator" },
         { href: "/adhesive-calculator", label: "Adhesive calculator" },
         { href: "/grout-calculator", label: "Grout calculator" },

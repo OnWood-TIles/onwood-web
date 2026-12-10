@@ -81,6 +81,16 @@ export const NAV_LINKS = [
   { href: "/contact", label: "Contact" },
 ];
 
+// Preview pane for the header dropdowns (NavMegaMenu), keyed by each menu link's href: the picture,
+// one line about the page and the call to action shown while that link is hovered. A link without an
+// entry here still shows in the menu, just without a picture.
+export const NAV_PREVIEWS: Record<string, { image: string; blurb: string; cta: string; contain?: boolean }> = {
+  "/guides": { image: "/images/bat/tools/range-tools.webp", blurb: "Straight answers on choosing tiles, doing it yourself, grout, trims, drains and delivery, plus our tile and clip calculators.", cta: "Open guides & help" },
+  "/blog": { image: "/images/blog/statement-kitchen.webp", blurb: "Room ideas, colour, trends and the stories behind the tiles.", cta: "Browse ideas & inspiration" },
+  "/magazines": { image: "/images/magazines/kiln-cover.webp", blurb: "Kiln, our tile magazine, and The Vanity Edition. Flip through them online.", cta: "Read the magazines", contain: true },
+  "/gallery": { image: "/images/blog/statement-entry.webp", blurb: "Finished rooms and looks to borrow for your own home.", cta: "See the gallery" },
+};
+
 // Footer directory columns (the bottom-banner link groups). Edit here to add or
 // reorder links as the site grows - the footer renders whatever is listed. Keep
 // hrefs pointing at real routes so nothing dead-links. Company details, logo and

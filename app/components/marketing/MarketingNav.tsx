@@ -6,6 +6,7 @@ import { SPECIALS_ENABLED } from "../../../lib/flags";
 import { useNavConfig } from "./NavConfigProvider";
 import { useShopMenu } from "./ShopMenuProvider";
 import ShopMegaMenu from "./ShopMegaMenu";
+import NavMegaMenu from "./NavMegaMenu";
 import type { NavItem } from "../../../lib/onbase/client";
 import styles from "./marketingNav.module.css";
 import SiteSearch from "./SiteSearch";
@@ -20,7 +21,8 @@ export default function MarketingNav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [shopOpen, setShopOpen] = useState(false);
-  const closeMenu = () => { setOpen(false); setShopOpen(false); };
+  const [subOpen, setSubOpen] = useState<string | null>(null); // phone menu: which dropdown item is expanded
+  const closeMenu = () => { setOpen(false); setShopOpen(false); setSubOpen(null); };
   const designed = useNavConfig();
   const shopDepts = useShopMenu();
   const rawItems: NavItem[] = designed.length
@@ -103,22 +105,8 @@ export default function MarketingNav() {
         <ShopMegaMenu depts={shopDepts} />
         {items.map((item) =>
           item.children?.length ? (
-            // Popup item: hover/focus opens a dropdown of its children.
-            <div key={item.label} className={styles.popupWrap}>
-              <a href={item.href || item.children[0].href} style={{ ...linkStyle, ...(item.label === "Specials" ? { color: "var(--accent)", fontWeight: 700, opacity: 1 } : {}) }}>
-                {item.label}
-                <svg viewBox="0 0 12 8" width="9" height="6" aria-hidden="true" style={{ marginLeft: 5, opacity: 0.55 }}>
-                  <path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </a>
-              <div className={styles.popupMenu}>
-                {item.children.map((c) => (
-                  <a key={`${c.label}-${c.href}`} href={c.href} className={styles.popupLink}>
-                    {c.label}
-                  </a>
-                ))}
-              </div>
-            </div>
+            // Dropdown item: the same full-width panel as the Shop menu.
+            <NavMegaMenu key={item.label} item={item} />
           ) : (
             <a
               key={item.label}
@@ -212,13 +200,27 @@ export default function MarketingNav() {
           )}
           {items.map((item) =>
             item.children?.length ? (
+              // Collapsible, like Shop above.
               <div key={item.label}>
-                <a href={item.href || item.children[0].href} className={styles.mobileLink} onClick={closeMenu}>{item.label}</a>
-                <div className={styles.mobileSubWrap}>
-                  {item.children.map((c) => (
-                    <a key={`${c.label}-${c.href}`} href={c.href} className={styles.mobileSub} onClick={closeMenu}>{c.label}</a>
-                  ))}
-                </div>
+                <button
+                  type="button"
+                  className={styles.mobileLink}
+                  aria-expanded={subOpen === item.label}
+                  onClick={() => setSubOpen((v) => (v === item.label ? null : item.label))}
+                  style={{ width: "100%", background: "none", border: "none", cursor: "pointer", fontFamily: "inherit", textAlign: "left" }}
+                >
+                  <span>{item.label}</span>
+                  <svg viewBox="0 0 12 8" width="14" height="10" aria-hidden="true" style={{ opacity: 0.5, transform: subOpen === item.label ? "rotate(180deg)" : "none", transition: "transform .25s ease" }}>
+                    <path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </button>
+                {subOpen === item.label && (
+                  <div className={styles.mobileSubWrap}>
+                    {item.children.map((c) => (
+                      <a key={`${c.label}-${c.href}`} href={c.href} className={styles.mobileSub} onClick={closeMenu}>{c.label}</a>
+                    ))}
+                  </div>
+                )}
               </div>
             ) : (
               <a

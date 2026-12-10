@@ -13,7 +13,8 @@ import { rs } from "../../../lib/rs";
 // Desktop only: it lives inside the header's desktop nav (hidden on mobile via
 // the nav's own media query), so the fixed panel is hidden on small screens.
 
-const eyebrow: React.CSSProperties = {
+// Shared with NavMegaMenu (the other dropdowns in the header) so every menu looks the same.
+export const eyebrow: React.CSSProperties = {
   fontFamily: "var(--font-archivo)",
   fontSize: 11,
   fontWeight: 800,
@@ -44,7 +45,7 @@ function groupDepts(depts: ShopMenuDept[]) {
   return groups.filter((g) => g.items.length);
 }
 
-function triggerStyle(open: boolean): React.CSSProperties {
+export function triggerStyle(open: boolean): React.CSSProperties {
   return {
     display: "inline-flex",
     alignItems: "center",

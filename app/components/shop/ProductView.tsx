@@ -471,6 +471,8 @@ export default function ProductView({
           {range.categories.includes("spacers-levelling") && range.slug !== "tile-wedges" && (
             <p style={{ marginTop: 10, fontSize: 14 }}>
               <Link href={`/clip-and-spacer-calculator${spacerJoint ? `?joint=${spacerJoint}` : ""}`} style={{ color: "var(--accent)", fontWeight: 600 }}>How many do I need? Use our clip and spacer calculator →</Link>
+              <br />
+              <Link href="/blog/tile-spacers-and-levelling-clips" style={{ color: "var(--accent)", fontWeight: 600 }}>Spacers or levelling clips? Read our guide →</Link>
             </p>
           )}
 

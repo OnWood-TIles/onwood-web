@@ -27,6 +27,9 @@ const DIRECTIVES = {
   "diy-kit-levelling": <ProductStrip label="Shop spacers and levelling" slugs={["tile-spacers-2mm", "tile-spacers-3mm", "tile-levelling-clips", "tile-levelling-wedges", "tile-levelling-pliers", "tile-wedges"]} />,
   "diy-kit-handling": <ProductStrip label="Shop for your knees and big tiles" slugs={["knee-pads", "tile-suction-cup-lifter"]} />,
   "diy-kit-grouting": <ProductStrip label="Shop the grouting tools" slugs={["grout-float", "pointed-rubber-grouter", "grout-sponge", "grout-clean-up-system-panther"]} />,
+  // The clips and spacers guide.
+  "clips-spacers": <ProductStrip label="Shop tile spacers" slugs={["tile-spacers-1-5mm", "tile-spacers-2mm", "tile-spacers-3mm", "tile-spacers-5mm", "tile-wedges"]} />,
+  "clips-levelling": <ProductStrip label="Shop the levelling system" slugs={["tile-levelling-clips", "tile-levelling-wedges", "tile-levelling-pliers"]} />,
   "diy-kit-finishing": <ProductStrip label="Shop silicone tools and trims" slugs={["caulking-gun", "silicone-finishing-tools", "10mm-l-angle-tile-trim", "10mm-half-round-tile-trim"]} />,
 };
 
