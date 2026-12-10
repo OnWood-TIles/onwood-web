@@ -17,7 +17,7 @@ export type SampleOrder = { rangeId: string; name: string; quantity: number; box
 export type TownPrice = { name: string; postcode: string; home: number | null; business: number | null; site: number | null; location: string | null };
 export type RegionPrices = { sample: SampleOrder | null; towns: TownPrice[] };
 
-type Quote = { location: string | null; weightKg: number; boxes: number; pallets: number; options: { id: string; priceInc: number }[] };
+type Quote = { location: string | null; weightKg: number; boxes: number; pallets: number; options: { id: string; priceInc: number; label?: string }[] };
 
 async function quote(postcode: string, delivery: string, rangeId: string, quantity: number): Promise<Quote | null> {
   if (!KEY) return null;
@@ -60,6 +60,41 @@ async function buildRegionPrices(towns: { name: string; postcode: string }[]): P
 
 /** The example order (for the postcode checker on /tiles-delivered). */
 export const exampleOrder = unstable_cache(sampleOrder, ["region-sample-v1"], { revalidate: 86400 });
+
+// /buy-tiles-online: the example order delivered to a home in a spread of places, from the Sunshine Coast
+// (where local delivery wins when it's switched on in OnWood HQ) out to Perth.
+const SHOP_PLACES = [
+  { name: "Sunshine Coast", postcode: "4556" },
+  { name: "Brisbane", postcode: "4122" },
+  { name: "Gold Coast", postcode: "4217" },
+  { name: "Toowoomba", postcode: "4350" },
+  { name: "Sydney", postcode: "2150" },
+  { name: "Canberra", postcode: "2600" },
+  { name: "Melbourne", postcode: "3150" },
+  { name: "Adelaide", postcode: "5085" },
+  { name: "Perth", postcode: "6155" },
+];
+
+export type PlacePrice = { name: string; postcode: string; price: number | null; local: boolean };
+export type ShopExamples = { sample: SampleOrder | null; places: PlacePrice[]; local: { label: string; priceInc: number } | null };
+
+async function buildShopExamples(): Promise<ShopExamples> {
+  const s = await sampleOrder();
+  if (!s) return { sample: null, places: SHOP_PLACES.map((p) => ({ ...p, price: null, local: false })), local: null };
+  const quotes = await Promise.all(SHOP_PLACES.map((p) => quote(p.postcode, "home", s.rangeId, s.quantity)));
+  let local: ShopExamples["local"] = null;
+  const places = SHOP_PLACES.map((p, i) => {
+    const opts = (quotes[i]?.options ?? []).filter((o) => o.id === "local" || o.id === "mainfreight");
+    const cheapest = opts.sort((a, b) => a.priceInc - b.priceInc)[0];
+    if (cheapest?.id === "local" && !local) local = { label: cheapest.label ?? "Local delivery", priceInc: cheapest.priceInc };
+    return { ...p, price: cheapest?.priceInc ?? null, local: cheapest?.id === "local" };
+  });
+  const m = quotes.find(Boolean) ?? null;
+  return { sample: { ...s, boxes: m?.boxes ?? 0, weightKg: m?.weightKg ?? 0, pallets: m?.pallets ?? 0 }, places, local };
+}
+
+/** Example delivery prices for the online shop page (cached a day). */
+export const shopExamples = unstable_cache(buildShopExamples, ["shop-examples-v1"], { revalidate: 86400 });
 
 /** Delivery prices for a region's towns (cached a day per region). */
 export function regionPrices(region: Region): Promise<RegionPrices> {

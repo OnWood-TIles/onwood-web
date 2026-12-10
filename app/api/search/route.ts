@@ -25,6 +25,7 @@ const PAGES: { name: string; url: string; kw: string }[] = [
   { name: "Tile calculator", url: "/calculator", kw: "calculator how many tiles boxes square metres m2 estimate quantity" },
   { name: "Find your tile", url: "/quiz", kw: "quiz find your tile recommend style help choose" },
   { name: "Monthly specials", url: "/specials", kw: "specials deals sale clearance free delivery package cheap" },
+  { name: "Buy tiles online", url: "/buy-tiles-online", kw: "buy online order online shop online how it works checkout pay delivery pickup postage returns refund payment secure stripe" },
   { name: "Areas we service", url: "/tile-shop", kw: "areas we service suburbs sunshine coast delivery near me caloundra" },
   { name: "Country delivery", url: "/tiles-delivered", kw: "country rural delivery delivered pallet freight queensland western downs chinchilla miles tara jandowae dalby south burnett kingaroy nanango murgon wondai blackbutt proston kilcoy toogoolawah esk brisbane valley" },
   { name: "Book a showroom visit", url: "/book", kw: "book visit appointment showroom baringa" },
