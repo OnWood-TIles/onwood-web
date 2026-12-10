@@ -31,12 +31,12 @@ const kindPill: React.CSSProperties = { alignSelf: "flex-start", fontSize: 11, f
 function GuideCard({ post }: { post: BlogPost }) {
   const blurb = post.excerpt || stripMarkdown(post.body, 150);
   return (
-    <Link href={`/blog/${post.slug}`} className="gh-card" style={{ textDecoration: "none", color: "inherit" }}>
+    <Link href={`/blog/${post.slug}`} className="gh-card gh-guide" style={{ textDecoration: "none", color: "inherit" }}>
       {post.coverImage ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={post.coverImage} alt="" loading="lazy" style={{ width: "100%", aspectRatio: "16/9", objectFit: "cover", display: "block", background: "var(--line)" }} />
+        <img src={post.coverImage} alt="" loading="lazy" className="gh-thumb" style={{ width: "100%", aspectRatio: "16/9", objectFit: "cover", display: "block", background: "var(--line)" }} />
       ) : null}
-      <div style={{ padding: "16px 18px 18px", display: "flex", flexDirection: "column", gap: 8, flex: 1 }}>
+      <div className="gh-body" style={{ padding: "16px 18px 18px", display: "flex", flexDirection: "column", gap: 8, flex: 1, minWidth: 0 }}>
         <span style={kindPill}>Guide</span>
         <h3 style={{ fontFamily: "var(--font-archivo)", fontWeight: 800, fontSize: 17.5, lineHeight: 1.25, margin: 0 }}>{post.title}</h3>
         <p className="gh-clamp" style={{ fontSize: 14.5, lineHeight: 1.6, color: "#5a6067", margin: 0 }}>{blurb}</p>
@@ -167,6 +167,15 @@ export default async function GuidesPage() {
           .gh-card:hover { border-color: color-mix(in oklab, var(--accent) 45%, var(--line)); transform: translateY(-2px); }
           .gh-clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
           .gh-band { display: grid; grid-template-columns: 1fr; gap: 22px; }
+          /* Phones: guide cards go compact (thumbnail beside the title) so the page scans quickly. */
+          @media (max-width: 640px) {
+            .gh-grid { gap: 12px; }
+            .gh-guide { flex-direction: row; }
+            .gh-guide .gh-thumb { width: 104px !important; aspect-ratio: auto !important; flex-shrink: 0; align-self: stretch; }
+            .gh-guide .gh-body { padding: 12px 14px 14px !important; gap: 6px !important; }
+            .gh-guide .gh-clamp { -webkit-line-clamp: 2; font-size: 13.5px !important; }
+            .gh-guide h3 { font-size: 16px !important; }
+          }
           @media (min-width: 900px) { .gh-band { grid-template-columns: minmax(0, 1.4fr) minmax(0, auto); align-items: center; gap: 40px; } }
         `}</style>
       </main>
