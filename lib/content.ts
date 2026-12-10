@@ -85,9 +85,11 @@ export const NAV_LINKS = [
 // one line about the page and the call to action shown while that link is hovered. A link without an
 // entry here still shows in the menu, just without a picture. Magazines = Gemini coffee-table scene from the two
 // real covers (onwood-web _work/mag-scene.mjs, option B, Reagan 2026-12-10); Gallery = a real screenshot of /gallery.
+// Ideas = a glowing bulb on Marrakesh Decor Terracotta, Guides = notebook + calculator on Tremezzo Giada Green
+// (Gemini from the real tiles, _work/nav-scenes.mjs, Reagan picked ideas-1 and guides-2).
 export const NAV_PREVIEWS: Record<string, { image: string; blurb: string; cta: string; contain?: boolean }> = {
-  "/guides": { image: "/images/bat/tools/range-tools.webp", blurb: "Straight answers on choosing tiles, doing it yourself, grout, trims, drains and delivery, plus our tile and clip calculators.", cta: "Open guides & help" },
-  "/blog": { image: "/images/blog/statement-kitchen.webp", blurb: "Room ideas, colour, trends and the stories behind the tiles.", cta: "Browse ideas & inspiration" },
+  "/guides": { image: "/images/nav/guides-notebook.webp", blurb: "Straight answers on choosing tiles, doing it yourself, grout, trims, drains and delivery, plus our tile and clip calculators.", cta: "Open guides & help" },
+  "/blog": { image: "/images/nav/ideas-lightbulb.webp", blurb: "Room ideas, colour, trends and the stories behind the tiles.", cta: "Browse ideas & inspiration" },
   "/magazines": { image: "/images/nav/magazines-coffee-table.webp", blurb: "Kiln, our tile magazine, and The Vanity Edition. Flip through them online.", cta: "Read the magazines" },
   "/gallery": { image: "/images/nav/gallery-preview.webp", blurb: "Finished rooms and looks to borrow for your own home.", cta: "See the gallery" },
 };
