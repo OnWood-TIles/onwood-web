@@ -31,7 +31,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
       },
       {
         q: "Can I get samples before I commit?",
-        a: "Yes, and we recommend it. Tiles shift in colour and scale depending on the light, so take a sample home and look at it in the actual room, in daylight, before you decide. Pop into the showroom or [send us an enquiry](/contact) and we will sort samples for you.",
+        a: "Yes, and we recommend it. Tiles shift in colour and scale depending on the light, so take a sample home and look at it in the actual room, in daylight, before you decide. Samples are collected from our Baringa showroom, so pop in or [book a visit](/book) and we will sort them for you. We do not post samples, as freight on a small, fragile piece of tile costs more than the sample is worth.",
       },
       {
         q: "How do I place an order?",

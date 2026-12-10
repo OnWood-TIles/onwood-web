@@ -51,7 +51,7 @@ export const WEBSITE_TERMS_OF_USE: LegalDoc = {
         { type: "p", text: "These images are not a representation about the appearance, dimensions, finish, performance or suitability of any product, and you should not select a product based on them." },
         { type: "p", text: "Room settings shown in any image - furniture, fittings, joinery, tapware, accessories and styling - are for illustration only and are not supplied by us." },
         { type: "p", text: "Where practical, we identify AI-generated and rendered images on the page. A short notice appears with these images, linking back to this section." },
-        { type: "p", text: "The only reliable way to assess a product is to view a current physical sample, ideally in the light of the room where it will be installed. We are happy to provide or loan samples - please ask, or visit the Baringa showroom." },
+        { type: "p", text: "The only reliable way to assess a product is to view a current physical sample, ideally in the light of the room where it will be installed. We are happy to provide or loan samples for you to collect from our Baringa showroom and take home - please ask in store. We do not post or deliver samples." },
       ],
     },
     {

@@ -69,7 +69,7 @@ export default async function BuyTilesOnlinePage() {
     { title: "Order it all in one go", body: "Tiles are made in batches that can differ slightly in shade. Ordering everything in one order means it comes from the same batch. A top-up later may not match." },
     { title: "Add at least 10% extra", body: "Allow for cuts, breakages and a few spares for future repairs. Add more for large tiles, patterns like herringbone and rooms with lots of corners.", href: "/calculator", hrefLabel: "Use the tile calculator" },
     { title: "Check size, finish and slip rating", body: "Every product page lists the size, thickness and finish. For outdoor areas, pool surrounds and wet floors, check the slip rating suits the space, or ask us." },
-    { title: "See it in person if you can", body: "Screens change colours. If you're near the Sunshine Coast, come and see the tiles in our Baringa showroom before you buy.", href: "/book", hrefLabel: "Book a showroom visit" },
+    { title: "See it in person if you can", body: "Screens change colours. If you're near the Sunshine Coast, come and see the tiles in our Baringa showroom and take a sample home before you buy.", href: "/book", hrefLabel: "Book a showroom visit" },
     { title: "Be there for the delivery", body: "Someone needs to be home to receive the pallet and sign for it. Check the boxes when they arrive and tell us within 48 hours if anything is damaged." },
     { title: "Open boxes before you lay", body: "Open a few boxes and lay tiles out dry, mixing from different boxes, before anything is stuck down. If you're not happy with what you see, don't lay it: call us first." },
   ];
@@ -89,7 +89,7 @@ export default async function BuyTilesOnlinePage() {
     { q: "How long will my tiles take?", a: "Most orders are packed and ready within 1 to 5 business days. Pallet delivery then usually takes 1 to 3 business days to most places, and longer to remote areas. Allow about 2 to 8 business days in total. If you have a deadline, call us before you order and we'll give you the most accurate timing we can." },
     { q: "Do you deliver tiles Australia-wide?", a: "We deliver to most of Australia. Enter your postcode in the cart to check. For a few remote areas the cart can't work out a price, so send your cart to us as a quote request or call us and we'll price it for you." },
     { q: "Will the driver carry the tiles inside?", a: "Delivery is to the kerbside or the nearest point the truck can safely reach. Home deliveries come on a tailgate truck, so the pallet is lowered to your driveway. Plan to have help moving the boxes from there, as tiles are heavy." },
-    { q: "Can I see the tiles before I buy?", a: `Yes. Visit our showroom at ${showroomAddress()}, or book a time so we're ready for you. If you can't get here, call us on ${phone} and we'll talk you through sizes, finishes and colours.` },
+    { q: "Can I see the tiles before I buy?", a: `Yes. Visit our showroom at ${showroomAddress()}, or book a time so we're ready for you, and take a sample home to see it in your own light. We don't post samples, so if you can't get here, call us on ${phone} and we'll talk you through sizes, finishes and colours.` },
     { q: "Can I return tiles I don't need?", a: "We can't promise to take back tiles for change of mind, but ask us and we'll look at it. Full, unopened boxes of stocked tiles may be accepted, less freight, handling and any supplier restocking fee. Special orders, clearance lines and tiles that have been opened, cut or laid can't be returned for change of mind. Your rights under the Australian Consumer Law always apply." },
     { q: "What if something arrives broken?", a: "Check your boxes when they arrive and tell us within 48 hours, with photos if you can. Keep the product and its packaging so we can inspect it, and we'll put it right." },
   ];
@@ -217,6 +217,9 @@ export default async function BuyTilesOnlinePage() {
               </div>
             ))}
           </div>
+          <p style={{ margin: "18px 0 0", fontSize: 15 }}>
+            <Link href="/blog/buying-tiles-online" style={{ fontWeight: 800, color: "var(--accent)", textDecoration: "none" }}>Read the full guide: what to do, and what not to do <span aria-hidden>→</span></Link>
+          </p>
         </section>
 
         {/* ── Why OnWood ── */}
