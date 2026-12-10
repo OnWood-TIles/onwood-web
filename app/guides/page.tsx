@@ -34,9 +34,10 @@ export default async function GuidesPage() {
     for (const slug of s.posts) {
       const p = bySlug.get(slug);
       if (!p) continue;
-      items.push({ id: `blog-${slug}`, title: p.title, kind: "Guide", topic: s.id, href: `/blog/${slug}`, start: START_HERE.includes(slug), search: lower(p.title, p.keywords, p.excerpt || stripMarkdown(p.body, 200), s.title, "guide") });
+      items.push({ id: `blog-${slug}`, title: p.title, kind: "Guide", topic: s.id, href: `/blog/${slug}`, start: START_HERE.includes(slug), search: lower(p.title, p.keywords, p.excerpt || stripMarkdown(p.body, 200), "guide") });
     }
-    for (const t of s.tools ?? []) items.push({ id: t.href, title: t.title, kind: t.kind, topic: s.id, href: t.href, start: false, search: lower(t.title, t.blurb, s.title, t.kind) });
+    // Search reads each item's own words only (not its topic name), so "grout" doesn't match every drain page.
+    for (const t of s.tools ?? []) items.push({ id: t.href, title: t.title, kind: t.kind, topic: s.id, href: t.href, start: false, search: lower(t.title, t.blurb, t.kind) });
   }
   for (const t of CALCULATORS) items.push({ id: t.href, title: t.title, kind: "Calculator", topic: "calculators", href: t.href, start: false, search: lower(t.title, t.blurb, "calculator calculate how many how much measure") });
 

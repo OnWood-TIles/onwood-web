@@ -66,6 +66,8 @@ export default function GuidesHub({ items, topics, popular, tools, faqs, phone, 
   const cur = topics.find((t) => t.id === topic) ?? topics[0];
   const labelOf = Object.fromEntries(topics.map((t) => [t.id, t.label]));
   const telHref = `tel:${phone.replace(/[^0-9+]/g, "")}`;
+  const titleHits = (it: HubItem) => words.filter((w) => it.title.toLowerCase().includes(w)).length;
+  const ranked = items.filter((it) => visible.has(it.id)).sort((a, b) => titleHits(b) - titleHits(a));
 
   return (
     <>
@@ -133,7 +135,8 @@ export default function GuidesHub({ items, topics, popular, tools, faqs, phone, 
             </h2>
             <p style={{ fontSize: 15, color: "#5a6067", margin: "0 0 16px" }}>{words.length ? "Searching every guide, calculator and help page." : cur.sub}</p>
             <div className="gh-list">
-              {items.map((it) => (
+              {/* Searching: matches only, title matches first. Browsing: every row stays in the HTML, hidden by topic. */}
+              {(words.length ? ranked : items).map((it) => (
                 <Link key={it.id} href={it.href} className="gh-row" hidden={!visible.has(it.id)}>
                   <span className="gh-badge" style={BADGE[it.kind]}>{it.kind}</span>
                   <span style={{ minWidth: 0, flex: 1 }}>
