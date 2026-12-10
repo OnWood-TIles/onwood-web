@@ -80,30 +80,45 @@ export default async function BlogIndex() {
                 </div>
               </Reveal>
 
-              {/* Right: gallery card */}
-              <Reveal delay={0.12}>
-                <Link href="/gallery" className="bl-gallink" style={{ position: "relative", overflow: "hidden", display: "flex", flexDirection: "column", gap: 14, minHeight: 260, textDecoration: "none", color: "#F6F1E8", background: "var(--deep)", borderRadius: 22, padding: "clamp(24px,2.6vw,32px)" }}>
-                  <span aria-hidden style={{ position: "absolute", inset: 0, background: "radial-gradient(460px 220px at 92% 118%, color-mix(in srgb, var(--accent) 44%, transparent), transparent 62%)", pointerEvents: "none" }} />
-                  <span style={{ position: "relative" }}>
-                    <span style={{ ...eyebrow, color: "var(--accent2)" }}>The gallery</span>
-                    <span style={{ display: "block", fontFamily: "var(--font-archivo)", fontWeight: 900, letterSpacing: "-.025em", fontSize: "clamp(23px,2.6vw,32px)", lineHeight: 1.08, margin: "12px 0 0" }}>
-                      Our tiles &amp; stone,<br />{serif("styled to inspire")}
-                    </span>
-                    <span style={{ display: "block", fontSize: 15, lineHeight: 1.6, color: "rgba(246,241,232,.74)", margin: "12px 0 0" }}>
-                      Browse hundreds of looks for your next project.
-                    </span>
-                  </span>
-                  <span className="bl-gallink-cta" style={{ position: "relative", marginTop: "auto", alignSelf: "flex-start", display: "inline-flex", alignItems: "center", gap: 10, background: "var(--accent)", color: "#fff", fontWeight: 800, fontSize: 15, padding: "13px 24px", borderRadius: 999, whiteSpace: "nowrap" }}>
-                    Open the gallery <span aria-hidden>→</span>
-                  </span>
-                </Link>
-              </Reveal>
+              {/* Right: the featured (pinned) post. The gallery and magazines live in the menu now
+                  (Reagan 2026-12-10), so the hero leads straight into the reading. */}
+              {featured ? (
+                <Reveal delay={0.12}>
+                  <Link href={`/blog/${featured.slug}`} className="bl-feat" style={{ display: "flex", flexDirection: "column", textDecoration: "none", color: "inherit", borderRadius: 22, overflow: "hidden", border: "1px solid var(--line)", background: "var(--surface)", boxShadow: "0 40px 80px -50px rgba(16,28,30,.5)" }}>
+                    <div style={{ aspectRatio: "16/9" }}><Cover src={featured.coverImage} alt={featured.title} /></div>
+                    <div style={{ padding: "clamp(18px,2.2vw,26px)" }}>
+                      <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
+                        <span style={{ ...eyebrow, color: "var(--accent)" }}>Featured · {featured.category || "Latest"}</span>
+                        <span style={{ fontSize: 12.5, color: "var(--muted)" }}>{readMins(featured)} min read</span>
+                      </div>
+                      <h2 style={{ fontFamily: "var(--font-archivo)", fontWeight: 800, letterSpacing: "-.02em", fontSize: "clamp(21px,2.2vw,27px)", lineHeight: 1.12, margin: "10px 0 0" }}>{featured.title}</h2>
+                      <p className="bl-feat-ex" style={{ fontSize: 15, lineHeight: 1.6, color: "var(--muted)", margin: "10px 0 0" }}>{featured.excerpt}</p>
+                      <span style={{ marginTop: 14, display: "inline-flex", alignItems: "center", gap: 8, fontWeight: 800, color: "var(--accent)", fontSize: 15 }}>Read the guide <span aria-hidden>→</span></span>
+                    </div>
+                  </Link>
+                </Reveal>
+              ) : null}
             </div>
           </div>
         </section>
 
-        {/* ── KILN MAGAZINE ── */}
-        <section style={{ padding: "28px 24px 32px" }}>
+        {/* ── No posts yet ── */}
+        {!featured && (
+          <section style={{ padding: "40px 24px 80px" }}>
+            <div style={{ maxWidth: 720, margin: "0 auto", textAlign: "center", border: "1px dashed var(--line)", borderRadius: 20, padding: "60px 28px", background: "var(--surface)" }}>
+              <p style={eyebrow}>Coming soon</p>
+              <h2 style={{ fontFamily: "var(--font-archivo)", fontWeight: 800, fontSize: 28, margin: "8px 0 10px" }}>Our first guides are on the way</h2>
+              <p style={{ color: "var(--muted)", fontSize: 16, lineHeight: 1.6, maxWidth: "46ch", margin: "0 auto" }}>Fresh ideas and inspiration for your next project, landing here shortly. In the meantime, come and see us in the showroom.</p>
+              <Link href="/book" style={{ display: "inline-block", marginTop: 22, background: "var(--accent)", color: "#fff", fontWeight: 800, textDecoration: "none", padding: "13px 26px", borderRadius: 999 }}>Book a showroom visit</Link>
+            </div>
+          </section>
+        )}
+
+        {/* ── GRID ── */}
+        {featured && rest.length > 0 && <BlogSearch posts={searchData} featuredSlug={featured.slug} />}
+
+        {/* ── KILN MAGAZINE (below the posts) ── */}
+        <section style={{ padding: "48px 24px 0" }}>
           <div style={{ maxWidth: 1100, margin: "0 auto" }}>
             <div className="bl-mag" style={{ position: "relative", display: "grid", gridTemplateColumns: "minmax(0,0.86fr) minmax(0,1.14fr)", gap: "clamp(22px,4vw,52px)", alignItems: "center", color: "var(--ink)", padding: "clamp(14px,2.4vw,30px) clamp(4px,1.5vw,18px)" }}>
               {/* cover */}
@@ -138,38 +153,6 @@ export default async function BlogIndex() {
           </div>
         </section>
 
-        {/* ── FEATURED ── */}
-        {featured ? (
-          <section style={{ padding: "10px 24px 8px" }}>
-            <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-              <Link href={`/blog/${featured.slug}`} style={{ textDecoration: "none", color: "inherit", display: "grid", gridTemplateColumns: "minmax(0,1.15fr) minmax(0,1fr)", gap: 0, borderRadius: 22, overflow: "hidden", border: "1px solid var(--line)", background: "var(--surface)", boxShadow: "0 40px 80px -50px rgba(16,28,30,.5)" }} className="bl-feat">
-                <div className="bl-feat-img" style={{ minHeight: 340, aspectRatio: "16/11" }}><Cover src={featured.coverImage} alt={featured.title} /></div>
-                <div style={{ padding: "clamp(22px,3vw,40px)", display: "flex", flexDirection: "column", justifyContent: "center" }}>
-                  <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
-                    <span style={{ ...eyebrow, color: "var(--accent)" }}>{featured.category || "Latest"}</span>
-                    <span style={{ fontSize: 12.5, color: "var(--muted)" }}>{(featured.updatedDate ? `Updated ${fmtDate(featured.updatedDate)}` : fmtDate(featured.date))} · {readMins(featured)} min read</span>
-                  </div>
-                  <h2 style={{ fontFamily: "var(--font-archivo)", fontWeight: 800, letterSpacing: "-.02em", fontSize: "clamp(26px,3.2vw,40px)", lineHeight: 1.08, margin: "12px 0 0" }}>{featured.title}</h2>
-                  <p style={{ fontSize: 16, lineHeight: 1.65, color: "var(--muted)", margin: "14px 0 0" }}>{featured.excerpt}</p>
-                  <span style={{ marginTop: 22, display: "inline-flex", alignItems: "center", gap: 8, fontWeight: 800, color: "var(--accent)", fontSize: 15 }}>Read the guide <span aria-hidden>→</span></span>
-                </div>
-              </Link>
-            </div>
-          </section>
-        ) : (
-          <section style={{ padding: "40px 24px 80px" }}>
-            <div style={{ maxWidth: 720, margin: "0 auto", textAlign: "center", border: "1px dashed var(--line)", borderRadius: 20, padding: "60px 28px", background: "var(--surface)" }}>
-              <p style={eyebrow}>Coming soon</p>
-              <h2 style={{ fontFamily: "var(--font-archivo)", fontWeight: 800, fontSize: 28, margin: "8px 0 10px" }}>Our first guides are on the way</h2>
-              <p style={{ color: "var(--muted)", fontSize: 16, lineHeight: 1.6, maxWidth: "46ch", margin: "0 auto" }}>Fresh ideas and inspiration for your next project, landing here shortly. In the meantime, come and see us in the showroom.</p>
-              <Link href="/book" style={{ display: "inline-block", marginTop: 22, background: "var(--accent)", color: "#fff", fontWeight: 800, textDecoration: "none", padding: "13px 26px", borderRadius: 999 }}>Book a showroom visit</Link>
-            </div>
-          </section>
-        )}
-
-        {/* ── GRID ── */}
-        {rest.length > 0 && <BlogSearch posts={searchData} featuredSlug={featured.slug} />}
-
         {/* ── CTA ── */}
         <section style={{ padding: "70px 24px 90px" }}>
           <div style={{ maxWidth: 1100, margin: "0 auto", borderRadius: 24, background: "var(--deep)", color: "#F6F1E8", padding: "clamp(30px,4vw,54px)", display: "grid", gridTemplateColumns: "minmax(0,1fr) auto", gap: 24, alignItems: "center" }} className="bl-cta">
@@ -186,17 +169,14 @@ export default async function BlogIndex() {
       <style>{`
         .bl-feat:hover,.bl-card:hover{transform:translateY(-3px);box-shadow:0 34px 70px -46px rgba(16,28,30,.55)}
         .bl-feat,.bl-card{transition:transform .25s ease,box-shadow .25s ease}
-        .bl-gallink{transition:transform .25s ease,box-shadow .25s ease;box-shadow:0 30px 70px -46px rgba(16,28,30,.7)}
-        .bl-gallink:hover{transform:translateY(-3px);box-shadow:0 40px 84px -44px rgba(16,28,30,.8)}
-        .bl-gallink .bl-gallink-cta{transition:transform .25s ease}
-        .bl-gallink:hover .bl-gallink-cta{transform:translateX(3px)}
+        .bl-feat-ex{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
         .bl-mag-cov img{transition:transform .3s ease}
         .bl-mag:hover .bl-mag-cov img{transform:rotate(-1deg) translateY(-5px)}
         .bl-mag-cta{transition:transform .25s ease}
         .bl-mag:hover .bl-mag-cta{transform:translateX(3px)}
         @media(max-width:860px){.bl-hero-grid{grid-template-columns:1fr!important;gap:28px!important}}
         @media(max-width:760px){.bl-mag{grid-template-columns:1fr!important;text-align:center;gap:26px!important}.bl-mag-btns{justify-content:center}.bl-mag p{margin-left:auto!important;margin-right:auto!important}}
-        @media(max-width:820px){.bl-feat{grid-template-columns:1fr!important}.bl-feat-img{min-height:0!important;aspect-ratio:16/10!important}.bl-cta{grid-template-columns:1fr!important}}
+        @media(max-width:820px){.bl-cta{grid-template-columns:1fr!important}}
       `}</style>
     </div>
   );
