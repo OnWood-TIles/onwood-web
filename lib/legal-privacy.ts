@@ -95,6 +95,7 @@ export const PRIVACY_POLICY: LegalDoc = {
           "Our IT and software providers, including the services behind OnWood HQ, our own system for quotes, order requests, orders, invoicing and customer records (our database host Supabase and our website and system host Vercel), and our email providers Resend (which sends our quote, invoice and order emails) and Zoho",
           "Payment providers (our card terminal provider, and Stripe for website checkout) and our bank, to process payments",
           "Google, which provides the advertising and ad measurement tools we use on our website (see section 6)",
+          "AI service providers Anthropic (Claude) and Google (Gemini), whose tools our team uses to help draft emails, prepare quotes and create room visuals (see section 9)",
           "Our accountant, bookkeeper and professional advisers",
           "Insurers and legal advisers, where necessary",
           "Law enforcement, courts or regulators, where required or authorised by law",
@@ -128,7 +129,7 @@ export const PRIVACY_POLICY: LegalDoc = {
       id: "overseas-disclosure",
       heading: "Overseas disclosure",
       blocks: [
-        { type: "p", text: "Some of the service providers we use may store or process data outside Australia. Our customer, quote and order records are held in OnWood HQ, our own business system, in a database hosted in Australia (Sydney). Our website and OnWood HQ run on Vercel, which is based in the United States and operates a global network; our quote, invoice and order emails are sent through Resend (United States); our mailbox is provided by Zoho; and our advertising and ad measurement tags are provided by Google (United States). Where a provider stores or processes data overseas, this may include the United States and other countries where their infrastructure is located." },
+        { type: "p", text: "Some of the service providers we use may store or process data outside Australia. Our customer, quote and order records are held in OnWood HQ, our own business system, in a database hosted in Australia (Sydney). Our website and OnWood HQ run on Vercel, which is based in the United States and operates a global network; our quote, invoice and order emails are sent through Resend (United States); our mailbox is provided by Zoho; our advertising and ad measurement tags are provided by Google (United States); and the AI tools our team uses are provided by Anthropic (United States) and Google (United States). Where a provider stores or processes data overseas, this may include the United States and other countries where their infrastructure is located." },
         { type: "p", text: "Where we disclose personal information overseas, we take reasonable steps to ensure the recipient handles it in a way consistent with the Australian Privacy Principles." },
       ],
     },
@@ -140,6 +141,22 @@ export const PRIVACY_POLICY: LegalDoc = {
         { type: "p", text: "How to opt out. Every marketing email and SMS we send includes an unsubscribe option, and we will action it promptly and at no cost to you. You can also opt out at any time by emailing sales@onwoodtiles.com.au, replying to any message asking us to stop, or telling a staff member at the showroom. You can ask us at any time to tell you where we got your details from." },
         { type: "p", text: "Opting out of marketing does not stop us contacting you about a quote, an order, a delivery, a payment or a warranty claim - we need to be able to reach you about your job." },
         { type: "p", text: "We do not sell your contact details to anyone else for their own marketing." },
+      ],
+    },
+    {
+      id: "artificial-intelligence-and-automated-decisions",
+      heading: "Artificial intelligence (AI) and automated decisions",
+      blocks: [
+        { type: "p", text: "We use AI tools, including Claude (by Anthropic) and Gemini (by Google), to help our team work faster. We may use them to:" },
+        { type: "list", items: [
+          "draft replies to your emails and enquiries, and follow-up emails about your quote",
+          "read plans or drawings you send us, to help prepare your quote",
+          "create room visuals from photos you upload",
+          "summarise our daily enquiries, quotes and orders for our team",
+        ] },
+        { type: "p", text: "To do this, the AI tool may receive the information involved, such as your name, contact details, your message, your plans or photos and the products you are interested in. A person at OnWood Tiles checks every AI draft before it is sent to you." },
+        { type: "p", text: "We do not use AI or any other computer program to make decisions about you that could significantly affect you. Decisions such as approving a trade or credit account, which trade pricing you receive, refunds, returns and warranty claims are made by a person at OnWood Tiles. Some routine tasks run automatically, such as payment reminder emails and cart reminders, but they do not decide anything about you." },
+        { type: "p", text: "These AI providers may process information in the United States (see section 7) and handle it under their own business terms and privacy policies." },
       ],
     },
     {
