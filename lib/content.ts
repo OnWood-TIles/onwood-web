@@ -679,7 +679,7 @@ export const DEPARTMENT_SEO: Record<string, DepartmentSeo> = {
     eyebrow: "Shop tile trims",
     h1: "Tile Trims",
     intro: [
-      "The finishing edge for every tiled corner, niche, window reveal, step and benchtop return. Choose a crisp L trim (square edge) or a softer half round, in matt black, matt white, polished and brushed silver, brushed gold, brushed copper, raw aluminium, solid brass or stainless steel. Pick a trim about 2 mm taller than your tile, to allow for the adhesive. Every trim comes in 3 metre lengths from our Baringa showroom on the Sunshine Coast, and if you need a profile or finish you don't see here, ask us: we can order the full range in.",
+      "The finishing edge for every tiled corner, niche, window reveal, step and benchtop return. Choose a crisp L trim (square edge) or a softer half round, in matt black, matt white, polished and brushed silver, brushed gold, brushed copper, raw aluminium, solid brass or stainless steel. Pick a trim about 2 mm taller than your tile, to allow for the adhesive. Every trim comes in 3 metre lengths from our Baringa showroom on the Sunshine Coast.",
     ],
     metaTitle: "Tile Trims Sunshine Coast | L Trims, Half Round, Brass",
     metaDescription:
