@@ -5,10 +5,10 @@ import nodemailer from "nodemailer";
 
 export const runtime = "nodejs";
 
-// Trade-partner application. Emails the showroom the application details and adds
-// the person to OnConnect (tagged "Trade Application"). Same consent rules as the
-// other forms: captured either way, only subscribed to marketing if they tick the
-// box (business addresses aren't exempt under the Spam Act). Fails open.
+// Trade-partner application. Sends it to OnWood HQ for review (Trade applications: approve or decline,
+// rings the bell), emails the showroom the details and adds the person to OnConnect (tagged "Trade
+// Application"). Same consent rules as the other forms: captured either way, only subscribed to marketing
+// if they tick the box (business addresses aren't exempt under the Spam Act). Fails open.
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const ONBASE_API_URL = process.env.ONBASE_API_URL || "https://hq.onwoodtiles.com.au";
 const ONBASE_API_KEY = process.env.ONBASE_API_KEY;
@@ -49,8 +49,22 @@ export async function POST(request: Request) {
   if (marketingConsent) tags.push("Marketing");
 
   let emailed = false;
+  let stored = false;
 
-  // 1) Notify the showroom (primary).
+  // 1) OnWood HQ: the application to review (approve / decline) + the bell. Fail-open.
+  if (ONBASE_API_KEY) {
+    try {
+      const res = await fetch(`${ONBASE_API_URL}/api/v1/website/trade-applications`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${ONBASE_API_KEY}` },
+        body: JSON.stringify({ name, businessName, email, phone: phone || null, abn: abn || null, tradeType: tradeType || null, qbcc: qbcc || null, monthlySpend: monthlySpend || null, message: message || null, marketingConsent }),
+      });
+      if (res.ok) stored = true;
+      else console.error(`[trade-apply] HQ ${res.status} for ${maskEmail(email)}: ${await res.text().catch(() => "")}`);
+    } catch (err) { console.error(`[trade-apply] HQ failed for ${maskEmail(email)}:`, err); }
+  }
+
+  // 2) Notify the showroom.
   if (ZOHO_PASS) {
     try {
       const t = nodemailer.createTransport({ host: ZOHO_HOST, port: ZOHO_PORT, secure: ZOHO_PORT === 465, auth: { user: ZOHO_USER, pass: ZOHO_PASS } });
@@ -67,13 +81,14 @@ ${tradeType ? `<p><strong>Trade:</strong> ${esc(tradeType)}</p>` : ""}
 ${qbcc ? `<p><strong>QBCC licence:</strong> ${esc(qbcc)}</p>` : ""}
 ${monthlySpend ? `<p><strong>Estimated monthly spend:</strong> ${esc(monthlySpend)}</p>` : ""}
 ${message ? `<p><strong>Message:</strong><br>${esc(message).replace(/\n/g, "<br>")}</p>` : ""}
-<p style="color:#8a959b;font-size:13px">Marketing consent: ${marketingConsent ? "GIVEN" : "not given"}.</p>`,
+<p style="color:#8a959b;font-size:13px">Marketing consent: ${marketingConsent ? "GIVEN" : "not given"}.</p>
+${stored ? `<p><a href="${ONBASE_API_URL}/trade-applications">Approve or decline it in OnWood HQ</a></p>` : ""}`,
       });
       emailed = true;
     } catch (err) { console.error(`[trade-apply] email failed for ${maskEmail(email)}:`, err); }
   }
 
-  // 2) OnConnect contact (fail-open).
+  // 3) OnConnect contact (fail-open).
   if (ONBASE_API_KEY) {
     try {
       const res = await fetch(`${ONBASE_API_URL}/api/v1/onconnect/contacts`, {
