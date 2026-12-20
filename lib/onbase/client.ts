@@ -138,25 +138,36 @@ export type NavItem = { label: string; href?: string; children?: NavChild[] };
 
 type FetchOpts = { revalidate: number; tags?: string[] };
 
+// Throws on anything but a 200, so a failed read is never cached (onbaseGet falls back instead).
+async function fetchPayload(path: string): Promise<unknown> {
+  const res = await fetch(`${BASE}${path}`, {
+    headers: { Authorization: `Bearer ${KEY}` },
+    cache: "no-store", // cached once, by unstable_cache below
+  });
+  if (!res.ok) throw new Error(`-> ${res.status}`);
+  // The read API wraps lists in { data, meta }; single resources are bare.
+  // Unwrap defensively so a shape change can never crash a page render.
+  const json = await res.json();
+  return json && typeof json === "object" && "data" in json ? (json as { data: unknown }).data : json;
+}
+
+// Every read goes through unstable_cache, a RESULT cache. Almost every page is force-dynamic, which
+// Next turns into `cache: no-store` for EVERY fetch on the page, so the next.revalidate these reads
+// used to set was silently ignored: each page view (people and crawlers) re-read the catalogue from
+// OnBase's database. That was the Supabase egress (Dec 2026: 7 GB/month, free plan restricted; a
+// product page pulled the whole ~1.4 MB catalogue for "Pairs well with"). force-dynamic doesn't
+// override unstable_cache (see getShopMenu). One entry per path, busted by the same tags; an entry
+// must stay under the ~2 MB cache item limit (the whole catalogue is ~1.1 MB of JSON).
 async function onbaseGet<T>(path: string, opts: FetchOpts, fallback: T): Promise<T> {
   if (!KEY) {
     console.error(`[onbase] ONBASE_API_KEY not set - skipping GET ${path}`);
     return fallback;
   }
   try {
-    const res = await fetch(`${BASE}${path}`, {
-      headers: { Authorization: `Bearer ${KEY}` },
-      next: { revalidate: opts.revalidate, tags: opts.tags },
-    });
-    if (!res.ok) {
-      console.error(`[onbase] GET ${path} -> ${res.status}`);
-      return fallback;
-    }
-    // The read API wraps lists in { data, meta }; single resources are bare.
-    // Unwrap defensively so a shape change can never crash a page render.
-    const json = await res.json();
-    const payload =
-      json && typeof json === "object" && "data" in json ? (json as { data: unknown }).data : json;
+    const payload = await unstable_cache(() => fetchPayload(path), ["onbase-get", path], {
+      revalidate: opts.revalidate,
+      tags: opts.tags,
+    })();
     return (payload ?? fallback) as T;
   } catch (err) {
     console.error(`[onbase] GET ${path} failed:`, err);
