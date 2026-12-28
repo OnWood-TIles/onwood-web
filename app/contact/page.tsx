@@ -6,7 +6,8 @@ import ContactForm from "../components/marketing/ContactForm";
 import Reveal from "../components/ui/Reveal";
 import { getBusiness } from "../../lib/onbase/client";
 import ClosureNotice from "../components/marketing/ClosureNotice";
-import { SHOP, showroomAddress, BARINGA_DIRECTIONS, SHOWROOM_MAP_EMBED } from "../../lib/content";
+import { SHOP, showroomAddress, BARINGA_DIRECTIONS, SHOWROOM_MAP_EMBED, SHOWROOM_PHOTOS } from "../../lib/content";
+import { rs } from "../../lib/rs";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -141,6 +142,16 @@ ${build.trim().slice(0, 1500)}`
               </h2>
             </Reveal>
           </div>
+          {/* What to look for when you pull up */}
+          <Reveal>
+            <figure style={{ position: "relative", margin: "0 0 24px", borderRadius: 22, overflow: "hidden", border: "1px solid var(--line)", boxShadow: "0 24px 56px -26px rgba(32,48,58,.34)", height: "clamp(220px,34vw,420px)", background: "var(--surface)" }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={rs(SHOWROOM_PHOTOS.frontDay.src, 1920)} alt={SHOWROOM_PHOTOS.frontDay.alt} loading="lazy" decoding="async" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 55%", display: "block" }} />
+              <figcaption style={{ position: "absolute", left: 14, bottom: 14, maxWidth: "calc(100% - 28px)", background: "rgba(20,24,28,.74)", color: "#fff", fontSize: 13.5, fontWeight: 600, lineHeight: 1.4, padding: "8px 14px", borderRadius: 14 }}>
+                Look for the black building with the ONWOOD sign, behind the 24-26 Hancock sign.
+              </figcaption>
+            </figure>
+          </Reveal>
           <div className="ct-map">
             <Reveal>
               <div style={{ position: "relative", borderRadius: 22, overflow: "hidden", border: "1px solid var(--line)", boxShadow: "0 24px 56px -26px rgba(32,48,58,.34)", minHeight: 340, height: "100%" }}>

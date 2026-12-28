@@ -1,4 +1,4 @@
-import { SHOWROOM } from "../../../lib/content";
+import { SHOWROOM, SHOWROOM_PHOTOS } from "../../../lib/content";
 import { listRanges, type WebsiteRange } from "../../../lib/onbase/client";
 import { imageAlt } from "../../../lib/alt";
 import Reveal from "../ui/Reveal";
@@ -8,9 +8,9 @@ import { rs } from "../../../lib/rs";
 
 // Section 07 - Showroom. Centred head, a wide arched niche + a 3-up row of
 // arched niches, then the vision-board head and the interactive <VisionBoard/>.
-// The four niches show real "see it installed" room photos pulled from the
-// catalogue feed (same source the /gallery uses); a warm gradient stands in only
-// when the feed returns nothing.
+// The wide niche is the Hancock Way showroom itself; the 3-up row shows real
+// "see it installed" room photos pulled from the catalogue feed (same source the
+// /gallery uses); a warm gradient stands in only when the feed returns nothing.
 // Server component (the interactive board lives in its client child).
 
 // Subtle warm gradient stand-in for a photo slot (used only when the feed is empty).
@@ -37,7 +37,7 @@ const SUB_STYLE: React.CSSProperties = {
   margin: "0 auto",
 };
 
-type Niche = { src: string; alt: string } | null;
+type Niche = { src: string; alt: string; position?: string } | null;
 
 // Gather "see it installed" room shots from the catalogue feed (tiles + stone),
 // spread across the pool so the niches feel varied rather than near-identical
@@ -60,16 +60,16 @@ async function pickNiches(count: number): Promise<Niche[]> {
 }
 
 // Shared arched-niche <img> / gradient fill (preserves the reference aesthetic).
-function nicheFill(niche: Niche) {
+function nicheFill(niche: Niche, width = 1280) {
   if (niche) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
-        src={rs(niche.src, 1280)}
+        src={rs(niche.src, width)}
         alt={niche.alt}
         loading="lazy"
         decoding="async"
-        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
+        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: niche.position }}
       />
     );
   }
@@ -77,8 +77,9 @@ function nicheFill(niche: Niche) {
 }
 
 export default async function Showroom() {
-  // Four niches: one wide hero + a 3-up row.
-  const [wide, ...small] = await pickNiches(4);
+  // One wide niche (the showroom at dusk) + a 3-up row of room shots. Still picks 4 so the row is unchanged.
+  const [, ...small] = await pickNiches(4);
+  const wide: Niche = { ...SHOWROOM_PHOTOS.frontDusk, position: "50% 40%" };
   return (
     <section
       id="showroom"
@@ -121,7 +122,7 @@ export default async function Showroom() {
               background: NICHE_BG,
             }}
           >
-            {nicheFill(wide)}
+            {nicheFill(wide, 1920)}
           </div>
         </Reveal>
         <div className={styles.row}>

@@ -274,10 +274,26 @@ export const SPECIALS_TEASER = {
 export const SHOWROOM = {
   eyebrow: "Step inside the showroom",
   title: "See the finishes in the flesh.",
-  sub: "Our Baringa showroom, full-size boards, big-format samples and honest Sunshine Coast light. Real tile photography drops straight into these niches.",
+  sub: "Our Baringa showroom on Hancock Way: full-size boards, big-format samples and honest Sunshine Coast light.",
   visionEyebrow: "Vision board",
   visionTitle: "Build the look on a Caesarstone benchtop.",
   visionSub: "Pick paint, tiles, flooring, cabinetry, benchtops and styling from the tabs, then drag each piece to arrange your board.",
+};
+
+// Drone shots of the Hancock Way showroom (28 Dec 2026). Car park cleared and the sky redone with AI; the dusk
+// versions keep the ground floor dark (still being fitted out) and the sign unlit (it doesn't light up).
+export const SHOWROOM_PHOTOS = {
+  frontDusk: { src: "/images/showroom/onwood-showroom-front-dusk.webp", alt: "The OnWood Tiles showroom at 24-26 Hancock Way, Baringa at dusk" },
+  frontDay: { src: "/images/showroom/onwood-showroom-front-day.webp", alt: "The OnWood Tiles showroom from Hancock Way, Baringa, behind the 24-26 Hancock street sign" },
+  cornerDusk: { src: "/images/showroom/onwood-showroom-street-corner-dusk.webp", alt: "The OnWood Tiles showroom on Hancock Way, Baringa, Sunshine Coast at dusk" },
+  cornerDay: { src: "/images/showroom/onwood-showroom-street-corner-day.webp", alt: "The OnWood Tiles showroom on Hancock Way, Baringa, Sunshine Coast" },
+  signDusk: { src: "/images/showroom/onwood-showroom-sign-dusk.webp", alt: "The OnWood Tiles sign on the Baringa showroom at dusk" },
+};
+
+// Reagan and Caz (28 Dec 2026). Web copies have the camera metadata stripped.
+export const OWNER_PHOTOS = {
+  family: { src: "/images/team/genrich-family.webp", alt: "Reagan and Caz Genrich, owners of OnWood Tiles, with their family" },
+  couple: { src: "/images/team/reagan-and-caz-genrich.webp", alt: "Reagan and Caz Genrich, the husband-and-wife owners of OnWood Tiles" },
 };
 
 // Vision-board material rails per tab (colour chips for v1). Paint is handled
@@ -307,10 +323,10 @@ export const STORY = {
     { to: 4551, suffix: "", label: "Baringa, on your doorstep", isPostcode: true },
     { to: 100, suffix: "%", label: "Local & independent" },
   ],
-  // Curated secondary ("see it installed") images for the three arched niches
-  // (tall, then the two small). Set here → Story uses these instead of auto-picking.
+  // Curated images for the three arched niches (tall, then the two small): the family in the tall
+  // one (the copy says family-run), installed tile shots in the small ones. Set here → Story uses these instead of auto-picking.
   images: [
-    { src: "https://jwxkc2x6hmfp0lqp.public.blob.vercel-storage.com/website/installed/cmryfhxlc009mrkhk2mp90kbe-1785544390736.jpg", alt: "Marrakesh Terracotta decor tiles styled in a room" },
+    OWNER_PHOTOS.family,
     { src: "https://jwxkc2x6hmfp0lqp.public.blob.vercel-storage.com/website/installed/cmryfhsf5002irkhka5vm767t-1786153002585.jpg", alt: "Cortile Dune decor tiles installed" },
     { src: "https://onwoodtiles.com.au/images/tileone/ironclad-bronze-facade.webp?v=1", alt: "Ironclad 612 Bronze metal-look tiles installed" },
   ] as { src: string; alt: string }[],

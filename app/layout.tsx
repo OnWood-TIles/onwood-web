@@ -84,7 +84,9 @@ const jsonLd = {
   url: "https://onwoodtiles.com.au",
   email: "sales@onwoodtiles.com.au",
   telephone: "+61 7 5375 5853",
-  image: "https://onwoodtiles.com.au/onwood-logo-white.png",
+  // The storefront first: Google shows a LocalBusiness's image in results.
+  image: ["https://onwoodtiles.com.au/images/showroom/onwood-showroom-street-corner-day.jpg", "https://onwoodtiles.com.au/onwood-logo-white.png"],
+  logo: "https://onwoodtiles.com.au/onwood-logo-white.png",
   address: {
     "@type": "PostalAddress",
     streetAddress: "Unit 1/24-26 Hancock Way",

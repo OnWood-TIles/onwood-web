@@ -5,7 +5,8 @@ import MarketingFooter from "../components/marketing/MarketingFooter";
 import Reveal from "../components/ui/Reveal";
 import CountUp from "../components/ui/CountUp";
 import { getBusiness, listRanges, liveProductCount, type WebsiteRange } from "../../lib/onbase/client";
-import { showroomAddress, WHY_HERO_PICKS } from "../../lib/content";
+import { showroomAddress, WHY_HERO_PICKS, OWNER_PHOTOS, SHOWROOM_PHOTOS } from "../../lib/content";
+import { rs } from "../../lib/rs";
 
 export const metadata: Metadata = {
   title: "Why OnWood Tiles",
@@ -87,12 +88,12 @@ function heroImages(ranges: WebsiteRange[]): string[] {
 }
 
 // An arched image niche - real photo if we have one, warm gradient otherwise.
-function Niche({ src, alt, radius, minH }: { src?: string | null; alt: string; radius: string; minH: string }) {
+function Niche({ src, alt, radius, minH, pos }: { src?: string | null; alt: string; radius: string; minH: string; pos?: string }) {
   return (
     <div className="wy-niche" style={{ position: "relative", borderRadius: radius, overflow: "hidden", minHeight: minH, background: NICHE_BG, boxShadow: "0 24px 56px -22px rgba(32,48,58,.28)" }}>
       {src ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img className="wy-niche-img" src={src} alt={alt} loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+        <img className="wy-niche-img" src={src} alt={alt} loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, display: "block" }} />
       ) : (
         <div aria-label={alt} role="img" style={{ position: "absolute", inset: 0 }} />
       )}
@@ -194,7 +195,7 @@ export default async function WhyPage() {
           <div className="wy-owners">
             <Reveal>
               <div style={{ position: "relative" }}>
-                <Niche alt="The OnWood Tiles owners - photo coming soon" radius="22px 200px 22px 200px" minH="clamp(320px,36vw,440px)" />
+                <Niche src={rs(OWNER_PHOTOS.couple.src, 1080)} alt={OWNER_PHOTOS.couple.alt} pos="50% 25%" radius="22px 200px 22px 200px" minH="clamp(320px,36vw,440px)" />
                 <span style={{ position: "absolute", bottom: 18, left: 18, background: "var(--surface)", color: "var(--ink)", fontWeight: 800, fontSize: 12.5, letterSpacing: ".03em", padding: "8px 15px", borderRadius: 999, boxShadow: "0 12px 26px -12px rgba(32,48,58,.4)" }}>
                   Family owned &amp; operated
                 </span>
@@ -286,7 +287,7 @@ export default async function WhyPage() {
         <section style={{ maxWidth: 1240, margin: "0 auto", padding: "96px 40px 40px" }}>
           <div className="wy-showroom">
             <Reveal>
-              <Niche src={pics[3] || pics[0]} alt="Inside the OnWood Tiles Baringa showroom" radius="220px 22px 220px 22px" minH="clamp(300px,34vw,420px)" />
+              <Niche src={rs(SHOWROOM_PHOTOS.cornerDay.src, 1080)} alt={SHOWROOM_PHOTOS.cornerDay.alt} pos="58% 50%" radius="220px 22px 220px 22px" minH="clamp(300px,34vw,420px)" />
             </Reveal>
             <div>
               <Reveal><div style={eyebrow}>Step inside</div></Reveal>

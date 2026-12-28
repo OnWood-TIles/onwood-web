@@ -3,6 +3,8 @@ import Link from "next/link";
 import MarketingNav from "../components/marketing/MarketingNav";
 import MarketingFooter from "../components/marketing/MarketingFooter";
 import ShowroomSignup from "../components/marketing/ShowroomSignup";
+import { SHOWROOM_PHOTOS, showroomAddress } from "../../lib/content";
+import { rs } from "../../lib/rs";
 
 export const metadata: Metadata = {
   title: "Showroom coming soon",
@@ -16,6 +18,12 @@ const eyebrow: React.CSSProperties = {
   fontFamily: "var(--font-archivo)", fontSize: 12.5, fontWeight: 800, letterSpacing: ".14em",
   textTransform: "uppercase", color: "var(--accent)", margin: "0 0 14px",
 };
+
+const photoBox: React.CSSProperties = {
+  position: "relative", margin: 0, borderRadius: 22, overflow: "hidden", border: "1px solid var(--line)",
+  boxShadow: "0 24px 56px -28px rgba(32,48,58,.34)", background: "var(--surface)",
+};
+const photoImg: React.CSSProperties = { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" };
 
 function Perk({ title, body }: { title: string; body: string }) {
   return (
@@ -53,6 +61,21 @@ export default function ShowroomPage() {
           </div>
         </section>
 
+        {/* The building: the street corner + the sign, both at dusk */}
+        <section style={{ ...wrap, paddingTop: 36 }}>
+          <div className="sr-photos">
+            <figure style={photoBox}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={rs(SHOWROOM_PHOTOS.cornerDusk.src, 1600)} alt={SHOWROOM_PHOTOS.cornerDusk.alt} decoding="async" style={{ ...photoImg, objectPosition: "55% 50%" }} />
+            </figure>
+            <figure style={photoBox}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={rs(SHOWROOM_PHOTOS.signDusk.src, 828)} alt={SHOWROOM_PHOTOS.signDusk.alt} decoding="async" style={{ ...photoImg, objectPosition: "80% 50%" }} />
+            </figure>
+          </div>
+          <p style={{ margin: "12px 2px 0", fontSize: 13.5, color: "var(--muted)" }}>{showroomAddress()}, Sunshine Coast</p>
+        </section>
+
         {/* Body: what's coming + the form */}
         <section style={{ ...wrap, paddingTop: 40, paddingBottom: 80 }}>
           <div className="sr-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 48, alignItems: "start" }}>
@@ -83,7 +106,10 @@ export default function ShowroomPage() {
         </section>
       </main>
       <MarketingFooter />
-      <style>{`@media (max-width:820px){.sr-grid{grid-template-columns:1fr!important;gap:36px!important;}}`}</style>
+      <style>{`@media (max-width:820px){.sr-grid{grid-template-columns:1fr!important;gap:36px!important;}}
+        .sr-photos{display:grid;grid-template-columns:1.7fr 1fr;gap:16px;}
+        .sr-photos figure{height:clamp(260px,38vw,440px);}
+        @media (max-width:820px){.sr-photos{grid-template-columns:1fr;gap:12px;}.sr-photos figure{height:clamp(220px,58vw,320px);}}`}</style>
     </div>
   );
 }
