@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import Reveal from "../ui/Reveal";
 import { SPECIALS_TEASER } from "../../../lib/content";
+import { rs } from "../../../lib/rs";
 
 // Full-bleed terracotta specials teaser. Transcribed from
 // .refwork/tiles-sections/05-section-specials.html (exact radii, gradients,
@@ -195,7 +196,9 @@ export default function SpecialsTeaser({ lead }: { lead?: Lead | null }) {
               height: "clamp(320px,34vw,440px)",
               boxShadow: "0 30px 70px rgba(0,0,0,.3)",
               backgroundColor: "#c9a06a",
-              backgroundImage: `url(${image})`,
+              // A live special's room shot is the original upload (a ~500 KB JPEG): send it as WebP at
+              // full resolution (1080 step; the resizer never enlarges). Our own .webp files go as they are.
+              backgroundImage: `url("${/\.webp(\?|$)/i.test(image) ? image : rs(image, 1080)}")`,
               backgroundSize: "cover",
               backgroundPosition: "center",
             }}

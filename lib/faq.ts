@@ -3,7 +3,12 @@
 // without touching the copy. Answers are Markdown (inline [links](/path) only),
 // rendered by lib/markdown.tsx. No em-dashes in customer copy (brand rule).
 
+import { SHOWROOM_OPEN, SHOWROOM_OPENING } from "./flags";
+
 export type FaqItem = { q: string; a: string };
+
+// Before opening day (SHOWROOM_OPEN false) the visit answers say visits are by appointment.
+const OPENS = SHOWROOM_OPENING.label;
 export type FaqCategory = { slug: string; title: string; items: FaqItem[] };
 
 export const FAQ_HEAD = {
@@ -229,15 +234,21 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
     items: [
       {
         q: "Can I visit the showroom?",
-        a: "Yes, we would love that. We are on the Sunshine Coast, and seeing full-size boards and big-format samples in person makes choosing so much easier. [Book a visit](/book) and we will send you the details.",
+        a: SHOWROOM_OPEN
+          ? "Yes, we would love that. We are on the Sunshine Coast, and seeing full-size boards and big-format samples in person makes choosing so much easier. [Book a visit](/book) and we will send you the details."
+          : `Yes, we would love that. Our Baringa showroom opens on ${OPENS}, and until then visits are by appointment. Seeing full-size boards and big-format samples in person makes choosing so much easier. [Book a visit](/book) and we will send you the details.`,
       },
       {
         q: "Do I need an appointment?",
-        a: "Walk-ins are welcome during opening hours. If you would like a dedicated selections session, [book a time](/book) and we will set aside someone to help you.",
+        a: SHOWROOM_OPEN
+          ? "Walk-ins are welcome during opening hours. If you would like a dedicated selections session, [book a time](/book) and we will set aside someone to help you."
+          : `Until we open on ${OPENS}, yes: [book a time](/book) and we will meet you at the showroom. From opening day, walk-ins are welcome during opening hours, and you can still book a dedicated selections session.`,
       },
       {
         q: "What are your opening hours?",
-        a: "We are open Tuesday to Friday 10am to 5pm, and Saturday 10am to 4pm. We are closed on Sundays and Mondays. Current hours are always shown at the bottom of the website.",
+        a: SHOWROOM_OPEN
+          ? "We are open Tuesday to Friday 10am to 5pm, and Saturday 10am to 4pm. We are closed on Sundays and Mondays. Current hours are always shown at the bottom of the website."
+          : `From ${OPENS} we are open Tuesday to Friday 10am to 5pm, and Saturday 10am to 4pm, closed on Sundays and Mondays. Until then, visits are by appointment: [book a time](/book).`,
       },
       {
         q: "Can I bring my plans and other finishes?",

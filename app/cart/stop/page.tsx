@@ -4,7 +4,7 @@ import MarketingNav from "../../components/marketing/MarketingNav";
 import MarketingFooter from "../../components/marketing/MarketingFooter";
 
 // "Don't want cart reminders? Stop them here" from an abandoned cart email.
-export const metadata: Metadata = { title: "Cart reminders stopped | OnWood Tiles", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Cart reminders stopped", robots: { index: false, follow: false } };
 
 const ONBASE_API_URL = process.env.ONBASE_API_URL || "https://hq.onwoodtiles.com.au";
 const ONBASE_API_KEY = process.env.ONBASE_API_KEY;

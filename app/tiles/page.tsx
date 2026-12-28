@@ -4,13 +4,14 @@ import MarketingNav from "../components/marketing/MarketingNav";
 import MarketingFooter from "../components/marketing/MarketingFooter";
 import { listRanges, type WebsiteRange } from "../../lib/onbase/client";
 import { COLLECTION_LIST, type TileCollection } from "../../lib/content";
+import { DEFAULT_OG_IMAGES } from "../../lib/seo";
 
 export const dynamic = "force-dynamic";
 
 const SITE = "https://onwoodtiles.com.au";
 
 export const metadata: Metadata = {
-  title: "Shop Tiles by Look & Use | OnWood Tiles Sunshine Coast",
+  title: { absolute: "Shop Tiles by Look & Use | OnWood Tiles Sunshine Coast" },
   description:
     "Browse tiles by look and use: outdoor, timber-look, white, bathroom, splashback and floor tiles. Real products with prices, delivered across the Sunshine Coast.",
   alternates: { canonical: `${SITE}/tiles` },
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
     description: "Outdoor, timber-look, white, bathroom, splashback and floor tiles, with prices.",
     url: `${SITE}/tiles`,
     type: "website",
+    images: DEFAULT_OG_IMAGES,
   },
 };
 

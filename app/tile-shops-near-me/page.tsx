@@ -3,15 +3,17 @@ import Link from "next/link";
 import MarketingNav from "../components/marketing/MarketingNav";
 import MarketingFooter from "../components/marketing/MarketingFooter";
 import { SHOP, SUBURB_LIST, COLLECTION_LIST, showroomAddress, BARINGA_DIRECTIONS } from "../../lib/content";
+import { SHOWROOM_OPEN, SHOWROOM_PREOPEN_LINE } from "../../lib/flags";
 import { getBusiness } from "../../lib/onbase/client";
 import ClosureNotice from "../components/marketing/ClosureNotice";
+import { DEFAULT_OG_IMAGES } from "../../lib/seo";
 
 export const dynamic = "force-dynamic";
 
 const SITE = "https://onwoodtiles.com.au";
 
 export const metadata: Metadata = {
-  title: "Tile Shops Near Me | Sunshine Coast Tile Shop | OnWood Tiles",
+  title: "Tile Shops Near Me | Sunshine Coast Tile Shop",
   description:
     "Looking for a tile shop near you on the Sunshine Coast? OnWood Tiles supplies floor, wall and outdoor tiles from Baringa, with delivery across the Coast and a showroom to visit.",
   alternates: { canonical: `${SITE}/tile-shops-near-me` },
@@ -20,6 +22,7 @@ export const metadata: Metadata = {
     description: "Your local Sunshine Coast tile shop in Baringa, with delivery across the Coast.",
     url: `${SITE}/tile-shops-near-me`,
     type: "website",
+    images: DEFAULT_OG_IMAGES,
   },
 };
 
@@ -117,7 +120,7 @@ export default async function NearMePage() {
                   {SHOP.name}, {SHOP.suburb}
                 </h2>
                 <p style={{ fontSize: 16, lineHeight: 1.7, color: "rgba(255,246,238,.82)", margin: "0 0 8px" }}>{address}</p>
-                <p style={{ fontSize: 15, lineHeight: 1.6, color: "rgba(255,246,238,.72)", margin: 0 }}>Open {business?.openHoursSummary || SHOP.hours}. {SHOP.email}. Supply only, delivery across the Sunshine Coast.</p>
+                <p style={{ fontSize: 15, lineHeight: 1.6, color: "rgba(255,246,238,.72)", margin: 0 }}>{SHOWROOM_OPEN ? `Open ${business?.openHoursSummary || SHOP.hours}.` : `${SHOWROOM_PREOPEN_LINE}.`} {SHOP.email}. Supply only, delivery across the Sunshine Coast.</p>
                 <ClosureNotice closures={business?.closures} tone="dark" style={{ marginTop: 12 }} />
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 12, alignSelf: "center" }}>

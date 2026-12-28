@@ -5,7 +5,7 @@ import Reveal from "../components/ui/Reveal";
 import VisionBoard from "../components/marketing/VisionBoard";
 
 export const metadata: Metadata = {
-  title: "Vision Board — design your space online",
+  title: "Vision Board: design your space online",
   description:
     "Build your look with OnWood Tiles' free vision board: lay real tiles, natural stone, timber, benchtops and paint colours onto a live board and see it come together. A Sunshine Coast tile studio in Baringa.",
 };

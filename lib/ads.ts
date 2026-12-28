@@ -38,7 +38,35 @@ export function adsOptedOut(): boolean {
 }
 
 type Gtag = (...args: unknown[]) => void;
-const gtag = (): Gtag | undefined => (typeof window === "undefined" ? undefined : (window as unknown as { gtag?: Gtag }).gtag);
+type AdsWindow = { dataLayer?: unknown[]; gtag?: Gtag };
+const gtag = (): Gtag | undefined => (typeof window === "undefined" ? undefined : (window as unknown as AdsWindow).gtag);
+
+/** Window event: "fetch the tag now" (a conversion is queued), instead of waiting for idle time. */
+export const ADS_LOAD_NOW = "ow:ads-load-now";
+
+let queued = false;
+
+/** Google's gtag() snippet, as a function: defines window.gtag (which only pushes onto window.dataLayer)
+ *  and queues 'js' + 'config' once. Anything sent before gtag/js has downloaded waits in dataLayer and is
+ *  sent in order when it arrives, so the tag file itself can load late (app/components/GoogleAds.tsx)
+ *  without losing the page view or a conversion. */
+export function initGtag(): Gtag {
+  const w = window as unknown as AdsWindow;
+  const dl = (w.dataLayer = w.dataLayer || []);
+  if (!w.gtag) {
+    w.gtag = function gtag() {
+      // gtag.js reads its commands as `arguments` objects, exactly as in Google's own snippet.
+      // eslint-disable-next-line prefer-rest-params
+      dl.push(arguments);
+    };
+  }
+  if (!queued) {
+    queued = true;
+    w.gtag("js", new Date());
+    w.gtag("config", ADS_ID);
+  }
+  return w.gtag;
+}
 
 export function setAdsOptOut(off: boolean) {
   try {
@@ -60,14 +88,16 @@ export function setAdsOptOut(off: boolean) {
   }
 }
 
+// Same rules as the tag itself (GoogleAds.tsx). The conversion is queued even when gtag/js hasn't
+// downloaded yet (it loads at idle time), and the tag is then fetched straight away to send it.
 export function trackConversion(kind: Conversion, opts: { value?: number; transactionId?: string } = {}) {
-  const g = gtag();
-  if (!ADS_ID || !g || adsOptedOut() || notCounted()) return;
+  if (typeof window === "undefined" || !ADS_ID || adsOptedOut() || notCounted() || adsSkipped(location.pathname)) return;
   const label = LABELS[kind] ?? (kind === "purchase" || kind === "call" ? undefined : LABELS.lead);
   if (!label) return;
-  g("event", "conversion", {
+  initGtag()("event", "conversion", {
     send_to: `${ADS_ID}/${label}`,
     ...(opts.value != null ? { value: Math.round(opts.value * 100) / 100, currency: "AUD" } : {}),
     ...(opts.transactionId ? { transaction_id: opts.transactionId } : {}),
   });
+  window.dispatchEvent(new Event(ADS_LOAD_NOW));
 }

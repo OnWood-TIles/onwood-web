@@ -220,13 +220,13 @@ export default function HireBooking({ hire, inviteToken, address, phone }: { hir
               <span style={mono(8.5, 0.2, "rgba(246,241,232,.5)")}>HIRE PASS</span>
             </div>
             <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 12, marginTop: 14 }}>
-              <div><div style={mono(8, 0.16, "rgba(246,241,232,.5)")}>COLLECT</div><div style={{ fontSize: 16, fontWeight: 800, marginTop: 2 }}>{start ? fmtDay(start) : "—"}</div><div style={mono(9, 0.06, "rgba(246,241,232,.6)")}>{start ? `FROM ${openTime(hire, start).toUpperCase()}` : ""}</div></div>
-              <div style={{ textAlign: "right" }}><div style={mono(8, 0.16, "rgba(246,241,232,.5)")}>RETURN</div><div style={{ fontSize: 16, fontWeight: 800, marginTop: 2 }}>{end ? fmtDay(end) : "—"}</div><div style={mono(9, 0.06, "rgba(246,241,232,.6)")}>{end ? `BY ${closeTime(hire, end).toUpperCase()}` : ""}</div></div>
+              <div><div style={mono(8, 0.16, "rgba(246,241,232,.5)")}>COLLECT</div><div style={{ fontSize: 16, fontWeight: 800, marginTop: 2 }}>{start ? fmtDay(start) : "-"}</div><div style={mono(9, 0.06, "rgba(246,241,232,.6)")}>{start ? `FROM ${openTime(hire, start).toUpperCase()}` : ""}</div></div>
+              <div style={{ textAlign: "right" }}><div style={mono(8, 0.16, "rgba(246,241,232,.5)")}>RETURN</div><div style={{ fontSize: 16, fontWeight: 800, marginTop: 2 }}>{end ? fmtDay(end) : "-"}</div><div style={mono(9, 0.06, "rgba(246,241,232,.6)")}>{end ? `BY ${closeTime(hire, end).toUpperCase()}` : ""}</div></div>
             </div>
             <div style={{ margin: "14px -18px 0", borderTop: "1.5px dashed rgba(246,241,232,.25)" }} />
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 12 }}>
-              <div><div style={mono(8, 0.16, "rgba(246,241,232,.5)")}>HIRE DAYS</div><div style={{ fontSize: 15, fontWeight: 750, marginTop: 2 }}>{range?.ok ? range.openDays : "—"}</div></div>
-              <div style={{ textAlign: "right" }}><div style={mono(8, 0.16, "rgba(246,241,232,.5)")}>PAID AT PICKUP</div><div style={{ fontSize: 20, fontWeight: 850, marginTop: 2 }}>{range?.ok ? aud(range.price) : "—"}</div></div>
+              <div><div style={mono(8, 0.16, "rgba(246,241,232,.5)")}>HIRE DAYS</div><div style={{ fontSize: 15, fontWeight: 750, marginTop: 2 }}>{range?.ok ? range.openDays : "-"}</div></div>
+              <div style={{ textAlign: "right" }}><div style={mono(8, 0.16, "rgba(246,241,232,.5)")}>PAID AT PICKUP</div><div style={{ fontSize: 20, fontWeight: 850, marginTop: 2 }}>{range?.ok ? aud(range.price) : "-"}</div></div>
             </div>
           </div>
 

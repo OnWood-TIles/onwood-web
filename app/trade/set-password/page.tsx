@@ -3,7 +3,7 @@ import Image from "next/image";
 import SetPasswordForm from "./SetPasswordForm";
 
 export const metadata: Metadata = {
-  title: "Set your password - OnWood Tiles",
+  title: "Set your password",
   robots: { index: false, follow: false },
 };
 

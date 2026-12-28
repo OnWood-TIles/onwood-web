@@ -10,7 +10,7 @@ import TradeFooter from "./TradeFooter";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Trade Partner Portal - OnWood Tiles",
+  title: "Trade Partner Portal",
   robots: { index: false, follow: false },
 };
 

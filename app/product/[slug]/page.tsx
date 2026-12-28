@@ -11,6 +11,7 @@ import ProductReviews from "../../components/shop/ProductReviews";
 import OptionsProductView from "../../components/shop/OptionsProductView";
 import { TechnicalSpecs } from "../../components/shop/shared";
 import { checkoutPrice, soldUnitQty, swatchPrices } from "../../../lib/merchant";
+import { DEFAULT_OG_IMAGES } from "../../../lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -51,7 +52,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       siteName: "OnWood Tiles",
       locale: "en_AU",
       type: "website",
-      ...(image ? { images: [{ url: image, alt: range.name }] } : {}),
+      // No product photo: the site's default share card (lib/seo.ts).
+      images: image ? [{ url: image, alt: range.name }] : DEFAULT_OG_IMAGES,
     },
     twitter: {
       card: "summary_large_image",

@@ -3,9 +3,10 @@ import MarketingNav from "../components/marketing/MarketingNav";
 import MarketingFooter from "../components/marketing/MarketingFooter";
 import Reveal from "../components/ui/Reveal";
 import CalculatorClient from "./CalculatorClient";
+import { DEFAULT_OG_IMAGES } from "../../lib/seo";
 
 export const metadata: Metadata = {
-  title: "Tile Calculator | How Much Tile Do I Need? | OnWood Tiles",
+  title: "Tile Calculator | How Much Tile Do I Need?",
   description:
     "Work out how many square metres and boxes of tile you need, with wastage, in seconds. A free tile calculator from OnWood Tiles, your Sunshine Coast tile showroom.",
   keywords:
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
     description: "Square metres, wastage and boxes in seconds - a free tool from OnWood Tiles.",
     url: "https://onwoodtiles.com.au/calculator",
     type: "website",
+    images: DEFAULT_OG_IMAGES,
   },
 };
 

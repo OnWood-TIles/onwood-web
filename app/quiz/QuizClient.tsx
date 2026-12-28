@@ -43,12 +43,12 @@ function Intro({ count, onStart }: { count: number; onStart: () => void }) {
         Find <em style={serif}>your</em> tile.
       </h1>
       <p style={{ fontSize: 18, lineHeight: 1.7, color: "#3a444a", margin: "18px auto 0", maxWidth: "52ch" }}>
-        Answer {count} quick, playful questions and we&apos;ll match you with a tile that&apos;s genuinely <em style={{ fontStyle: "italic" }}>you</em> — then show you it in a real room. Takes about a minute.
+        Answer {count} quick, playful questions and we&apos;ll match you with a tile that&apos;s genuinely <em style={{ fontStyle: "italic" }}>you</em>, then show you it in a real room. Takes about a minute.
       </p>
       <button type="button" onClick={onStart} style={{ ...cta, marginTop: 30, fontSize: 16, padding: "16px 34px" }}>
         Start the quiz →
       </button>
-      <p style={{ fontSize: 12.5, color: "var(--muted)", marginTop: 16 }}>Just for fun — no email needed.</p>
+      <p style={{ fontSize: 12.5, color: "var(--muted)", marginTop: 16 }}>Just for fun, no email needed.</p>
     </section>
   );
 }
@@ -118,7 +118,7 @@ function Result({ result, onRetake }: { result: QuizResult; onRetake: () => void
     return (
       <section style={{ textAlign: "center", maxWidth: 560, margin: "0 auto" }}>
         <h2 style={h1}>You&apos;re one of a kind ✨</h2>
-        <p style={{ color: "#5a6067", fontSize: 16, lineHeight: 1.7, margin: "14px 0 26px" }}>We couldn&apos;t pin you to a single tile from that combination — which usually means you&apos;d love browsing the full range with us.</p>
+        <p style={{ color: "#5a6067", fontSize: 16, lineHeight: 1.7, margin: "14px 0 26px" }}>We couldn&apos;t pin you to a single tile from that combination, which usually means you&apos;d love browsing the full range with us.</p>
         <Link href="/shop" style={{ ...cta, textDecoration: "none" }}>Browse the shop →</Link>
         <div><button type="button" onClick={onRetake} style={{ ...linkBtn, marginTop: 18 }}>↺ Retake the quiz</button></div>
       </section>
@@ -182,7 +182,7 @@ function Result({ result, onRetake }: { result: QuizResult; onRetake: () => void
       <div style={{ textAlign: "center", marginTop: 34 }}>
         <button type="button" onClick={onRetake} style={linkBtn}>↺ Retake the quiz</button>
         <p style={{ fontSize: 12, color: "var(--muted)", margin: "16px auto 0", maxWidth: "52ch", lineHeight: 1.55 }}>
-          Room images are AI-generated or rendered to show the tile in a space — a guide, not an exact photo. Always confirm from a physical sample.
+          Room images are AI-generated or rendered to show the tile in a space. They're a guide, not an exact photo. Always confirm from a physical sample.
         </p>
       </div>
     </section>

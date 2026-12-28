@@ -136,6 +136,8 @@ export default function NavMegaMenu({ item, panelTop = 70 }: { item: NavItem; pa
                     key={active.href}
                     src={rs(preview.image, 828)}
                     alt={active.label}
+                    // the panel is closed (and hidden on phones) at first: no <head> preload on every page
+                    loading="lazy"
                     style={{ width: "100%", height: "100%", objectFit: preview.contain ? "contain" : "cover", padding: preview.contain ? "16px 0" : 0, display: "block", animation: "owNavMegaFade .5s ease" }}
                   />
                 </Link>

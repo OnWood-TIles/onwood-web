@@ -3,12 +3,13 @@ import CalcPage from "../components/calc/CalcPage";
 import { GroutCalculator } from "../components/calc/LaticreteCalculators";
 import { redirect } from "next/navigation";
 import { LATICRETE_ENABLED } from "../../lib/flags";
+import { DEFAULT_OG_IMAGES } from "../../lib/seo";
 
 export const metadata: Metadata = {
   title: { absolute: "Grout Calculator | How Much Grout Do I Need? | OnWood Tiles" },
   description: "Work out how much LATICRETE grout you need from your tile size, thickness, joint width and area. PERMACOLOR Select, PERMACOLOR New & Improved and SPECTRALOCK PRO epoxy, side by side.",
   alternates: { canonical: "https://onwoodtiles.com.au/grout-calculator" },
-  openGraph: { title: "Grout calculator | OnWood Tiles", url: "https://onwoodtiles.com.au/grout-calculator", type: "website" },
+  openGraph: { title: "Grout calculator | OnWood Tiles", url: "https://onwoodtiles.com.au/grout-calculator", type: "website", images: DEFAULT_OG_IMAGES },
 };
 
 const FAQS = [

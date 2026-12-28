@@ -5,7 +5,7 @@ import MarketingFooter from "../../components/marketing/MarketingFooter";
 import TradeSignInModal from "./TradeSignInModal";
 
 export const metadata: Metadata = {
-  title: "Trade Partners | OnWood Tiles",
+  title: "Trade Partners",
   description:
     "The OnWood Tiles trade program: your own trade pricing, live stock and online ordering for Sunshine Coast builders, tilers, designers and developers. Sign in or apply for an account.",
   robots: { index: false, follow: false },

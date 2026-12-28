@@ -10,7 +10,7 @@ import PresenceBeacon from "./components/PresenceBeacon";
 import SiteAnalytics from "./components/SiteAnalytics";
 import GoogleAds from "./components/GoogleAds";
 import { getNav, getShopMenu, getBusiness } from "../lib/onbase/client";
-import { laticreteLinkOk } from "../lib/flags";
+import { laticreteLinkOk, SHOWROOM_OPEN } from "../lib/flags";
 import { GOOGLE_PROFILE_URL } from "../lib/content";
 import { isAllDay, todayInBrisbane } from "../lib/closures";
 
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "OnWood Tiles",
     description: "The Sunshine Coast's new home for all things tiles.",
-    url: "https://onwoodtiles.com.au",
+    // No url here: pages without their own openGraph would all claim to be the homepage when shared.
     siteName: "OnWood Tiles",
     locale: "en_AU",
     type: "website",
@@ -74,6 +74,31 @@ export const metadata: Metadata = {
   },
 };
 
+// Same as the Google Business Profile and OnBase (Admin > Business): Tue-Fri 10-5, Sat 10-4.
+const OPENING_HOURS = [
+  {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Tuesday", "Wednesday", "Thursday", "Friday"],
+    opens: "10:00",
+    closes: "17:00",
+  },
+  {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: "Saturday",
+    opens: "10:00",
+    closes: "16:00",
+  },
+];
+
+// Site name for Google results ("OnWood Tiles" rather than the domain).
+const websiteLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "OnWood Tiles",
+  alternateName: ["OnWood", "onwoodtiles.com.au"],
+  url: "https://onwoodtiles.com.au/",
+};
+
 // LocalBusiness structured data (site-wide).
 const jsonLd = {
   "@context": "https://schema.org",
@@ -85,8 +110,9 @@ const jsonLd = {
   email: "sales@onwoodtiles.com.au",
   telephone: "+61 7 5375 5853",
   // The storefront first: Google shows a LocalBusiness's image in results.
-  image: ["https://onwoodtiles.com.au/images/showroom/onwood-showroom-street-corner-day.jpg", "https://onwoodtiles.com.au/onwood-logo-white.png"],
-  logo: "https://onwoodtiles.com.au/onwood-logo-white.png",
+  image: ["https://onwoodtiles.com.au/images/showroom/onwood-showroom-street-corner-day.jpg", "https://onwoodtiles.com.au/onwood-logo-ink.png"],
+  // The dark logo: the white one disappears on Google's white background.
+  logo: "https://onwoodtiles.com.au/onwood-logo-ink.png",
   address: {
     "@type": "PostalAddress",
     streetAddress: "Unit 1/24-26 Hancock Way",
@@ -100,21 +126,8 @@ const jsonLd = {
   geo: { "@type": "GeoCoordinates", latitude: -26.8057854, longitude: 153.0701384 },
   hasMap: GOOGLE_PROFILE_URL,
   priceRange: "$$",
-  openingHoursSpecification: [
-    // Same as the Google Business Profile and OnBase (Admin > Business): Tue-Fri 10-5, Sat 10-4.
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Tuesday", "Wednesday", "Thursday", "Friday"],
-      opens: "10:00",
-      closes: "17:00",
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: "Saturday",
-      opens: "10:00",
-      closes: "16:00",
-    },
-  ],
+  // Trading hours only once the showroom is open (SHOWROOM_OPEN in lib/flags.ts); until then visits are by appointment.
+  ...(SHOWROOM_OPEN ? { openingHoursSpecification: OPENING_HOURS } : {}),
   sameAs: [
     "https://www.instagram.com/onwood_tiles",
     "https://www.facebook.com/share/18qX1BsNrf/",
@@ -155,6 +168,7 @@ export default async function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }}
         />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd) }} />
       </head>
       <body>
         {/* Accessibility (WCAG 2.4.1): first focusable element lets keyboard /

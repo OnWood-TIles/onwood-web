@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { family } = await params;
   const { options, family: data } = await load(family);
   const title = options ? `${options.name} ${options.accentWord}` : data?.familyName;
-  return { title: title ? `${title} brochure · OnWood Tiles` : "Brochure not found", robots: { index: false } };
+  return { title: title ? `${title} brochure` : "Brochure not found", robots: { index: false } };
 }
 
 export default async function BrochurePage({ params }: { params: Promise<Params> }) {

@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { NAV_LINKS } from "../../../lib/content";
-import { SPECIALS_ENABLED } from "../../../lib/flags";
+import { NAV_LINKS, SHOP } from "../../../lib/content";
+import { SPECIALS_ENABLED, SHOWROOM_OPEN } from "../../../lib/flags";
 import { useNavConfig } from "./NavConfigProvider";
 import { useShopMenu } from "./ShopMenuProvider";
 import ShopMegaMenu from "./ShopMegaMenu";
@@ -30,9 +30,17 @@ export default function MarketingNav() {
     : [...NAV_LINKS.map((l) => ({ label: l.label, href: l.href })), ...(SPECIALS_ENABLED ? [{ label: "Specials", href: "/specials" }] : [])];
   // The Shop mega-menu is always rendered as the shop entry, so drop any "Shop"
   // item from the designed/built-in list to avoid a duplicate Shop button.
-  const items: NavItem[] = rawItems.filter(
-    (i) => (i.label || "").trim().toLowerCase() !== "shop" && i.href !== "/shop",
-  );
+  const listed: NavItem[] = rawItems
+    .filter((i) => (i.label || "").trim().toLowerCase() !== "shop" && i.href !== "/shop")
+    // Until opening day the Showroom link goes to the opening page (date, appointments, opening-day signup).
+    .map((i) => (!SHOWROOM_OPEN && i.href === "/#showroom" ? { ...i, href: "/showroom" } : i));
+  // The HQ-designed menu has no Showroom link, so add one (before Contact) until opening day.
+  const hasShowroom = listed.some((i) => i.href === "/showroom" || (i.label || "").trim().toLowerCase() === "showroom");
+  const at = listed.findIndex((i) => (i.label || "").trim().toLowerCase() === "contact");
+  const items: NavItem[] = SHOWROOM_OPEN || hasShowroom
+    ? listed
+    : [...listed.slice(0, at < 0 ? listed.length : at), { label: "Showroom", href: "/showroom" }, ...listed.slice(at < 0 ? listed.length : at)];
+  const tel = `tel:${SHOP.phone.replace(/[^0-9+]/g, "")}`;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -117,6 +125,9 @@ export default function MarketingNav() {
             </a>
           ),
         )}
+        <a href={tel} className={styles.callBtn} aria-label={`Call ${SHOP.phone}`} title={`Call ${SHOP.phone}`}>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" /></svg>
+        </a>
         <SiteSearch variant="icon" />
         <a
           href="/book"
@@ -136,7 +147,10 @@ export default function MarketingNav() {
         </a>
       </nav>
 
-      {/* Mobile hamburger */}
+      {/* Mobile: tap to call, then the hamburger */}
+      <a href={tel} className={`${styles.callBtn} ${styles.callBtnMobile}`} aria-label={`Call ${SHOP.phone}`}>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" /></svg>
+      </a>
       <button
         type="button"
         className={styles.burger}
@@ -234,6 +248,9 @@ export default function MarketingNav() {
             ),
           )}
           <div style={{ marginTop: 8 }}><SiteSearch variant="mobile" /></div>
+          <a href={tel} className={styles.mobileLink} onClick={closeMenu}>
+            <span>Call {SHOP.phone}</span>
+          </a>
           <a href="/book" className={styles.mobileBook} onClick={closeMenu}>Book a visit</a>
         </div>
       ) : null}

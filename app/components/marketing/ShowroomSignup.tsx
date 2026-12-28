@@ -68,7 +68,7 @@ export default function ShowroomSignup() {
         </div>
         <h3 style={{ fontFamily: "var(--font-archivo)", fontWeight: 800, fontSize: 24, letterSpacing: "-.01em", margin: "0 0 8px" }}>You&rsquo;re on the list.</h3>
         <p style={{ color: "var(--muted)", fontSize: 15, lineHeight: 1.6, margin: 0, maxWidth: 400, marginInline: "auto" }}>
-          Thanks{trade ? " — we&rsquo;ll be in touch about early Trade Partner access" : ""}. We&rsquo;ll email{" "}
+          Thanks{trade ? ", and we&rsquo;ll be in touch about early Trade Partner access" : ""}. We&rsquo;ll email{" "}
           <strong style={{ color: "var(--ink)", fontWeight: 700, wordBreak: "break-all" }}>{sentEmail}</strong>{" "}
           the moment the showroom doors open.
         </p>

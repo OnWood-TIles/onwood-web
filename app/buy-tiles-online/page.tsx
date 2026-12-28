@@ -5,6 +5,7 @@ import MarketingFooter from "../components/marketing/MarketingFooter";
 import { getBusiness } from "../../lib/onbase/client";
 import { SHOP, showroomAddress } from "../../lib/content";
 import { shopExamples } from "../../lib/regionFreight";
+import { DEFAULT_OG_IMAGES } from "../../lib/seo";
 import DeliveryChecker from "../tiles-delivered/DeliveryChecker";
 
 // The online shop's "how it works" page: why it's safe to buy tiles online from OnWood, how an order goes
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESC,
   alternates: { canonical: `${SITE}/buy-tiles-online` },
-  openGraph: { title: TITLE, description: DESC, url: `${SITE}/buy-tiles-online`, type: "website" },
+  openGraph: { title: TITLE, description: DESC, url: `${SITE}/buy-tiles-online`, type: "website", images: DEFAULT_OG_IMAGES },
 };
 
 const eyebrow: React.CSSProperties = { fontSize: 12, fontWeight: 800, letterSpacing: ".2em", textTransform: "uppercase", color: "var(--accent)" };

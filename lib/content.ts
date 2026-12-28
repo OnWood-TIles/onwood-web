@@ -12,6 +12,8 @@
 // No secrets live here. The OnBase/CMS data client (lib/onbase/client.ts) stays
 // server-only for anything sensitive.
 
+import { SHOWROOM_OPEN } from "./flags";
+
 export type ShopDetails = {
   name: string;
   street: string;
@@ -19,6 +21,8 @@ export type ShopDetails = {
   state: string;
   postcode: string;
   email: string;
+  // The public landline (the mobile stays off the website).
+  phone: string;
   hours: string;
   socials: { instagram: string; facebook: string; pinterest: string };
 };
@@ -31,6 +35,7 @@ export const SHOP: ShopDetails = {
   state: "QLD",
   postcode: "4551",
   email: "sales@onwoodtiles.com.au",
+  phone: "07 5375 5853",
   // Fallback only: the live hours come from OnBase (Admin > Business). Keep in step with the JSON-LD in app/layout.tsx.
   hours: "Tue-Fri 10am-5pm, Sat 10am-4pm",
   socials: {
@@ -381,7 +386,9 @@ export const TEAM: TeamMember[] = [
 
 export const CONTACT = {
   title: "Let's lay something beautiful.",
-  sub: "Send through your sizes for a quick tile quote, or drop by the showroom for a coffee and a fistful of samples.",
+  sub: SHOWROOM_OPEN
+    ? "Send through your sizes for a quick tile quote, or drop by the showroom for a coffee and a fistful of samples."
+    : "Send through your sizes for a quick tile quote, or book a showroom visit and take a fistful of samples home.",
   interests: [
     "I'm interested in... wood-look tiles",
     "Natural stone",
@@ -863,7 +870,7 @@ export const SUBURBS: Record<string, SuburbSeo> = {
       },
     ],
     faqs: [
-      { q: "Where is OnWood Tiles in relation to Aura?", a: "We're right inside the Aura community, our showroom is at Baringa, so it's only a few minutes from anywhere in Aura, Nirimba, Banya or Bells Reach. Pop in any time to see full-size boards and take samples home." },
+      { q: "Where is OnWood Tiles in relation to Aura?", a: "We're right inside the Aura community, our showroom is at Baringa, so it's only a few minutes from anywhere in Aura, Nirimba, Banya or Bells Reach. Pop in to see full-size boards and take samples home." },
       { q: "Do you deliver tiles in Aura?", a: "Yes, we deliver right across the Aura estate, or you can collect from the showroom since we're local, just tell us your street for a delivery quote." },
       { q: "I've just built in Aura, what tiles suit a new home here?", a: "For new coastal homes we lean on through-body porcelain: it handles salt air and humidity with almost no upkeep. Wood-look and light stone-looks suit the relaxed Aura style, and slip-rated porcelain is ideal for pools, balconies and alfresco areas." },
       { q: "Can you help match tiles across my whole house?", a: "Absolutely. Bring your plans or a photo into the showroom and we'll help you run a consistent look through floors, bathrooms, laundry, splashback and outdoor areas, with matching wastes, trims and custom-made vanities." },
@@ -1980,7 +1987,7 @@ export const SUBURBS: Record<string, SuburbSeo> = {
     metaDescription:
       "Tiles for Peregian Springs homes: premium large-format porcelain, polished and stone-looks for considered new builds and renovations, delivered from OnWood Tiles on the Sunshine Coast.",
     intro: [
-      "Peregian Springs is a considered, master-planned pocket of the northern Sunshine Coast, where new homes deserve tiles to match. OnWood Tiles delivers from our Baringa showroom, and we make the trip worth skipping with big-format samples and a full online range.",
+      "Peregian Springs is a considered, master-planned pocket of the northern Sunshine Coast, where new homes deserve tiles to match. OnWood Tiles delivers from our Baringa showroom, with a full online range to choose from and big-format samples to collect when you visit.",
       "For architect-influenced builds and quality renovations, we help homeowners and builders choose premium large-format, polished and natural stone-look porcelain that sets a calm, considered tone through the whole home.",
     ],
     guidance: [
@@ -2011,7 +2018,7 @@ export const SUBURBS: Record<string, SuburbSeo> = {
     ],
     faqs: [
       { q: "Do you deliver tiles to Peregian Springs?", a: "Yes, we deliver to Peregian Springs and the northern beaches. Most customers up this way have their tiles delivered, just tell us your street for a quote." },
-      { q: "How far is your showroom from Peregian Springs?", a: "About a 35-minute drive north via the Sunshine Motorway. Many Peregian Springs customers choose from our online range and big-format samples and have everything delivered, though the showroom is always open if you'd like to visit." },
+      { q: "How far is your showroom from Peregian Springs?", a: "About a 35-minute drive north via the Sunshine Motorway. Many Peregian Springs customers choose from our online range and have everything delivered, and you're welcome to visit the showroom to see full-size boards and take samples home." },
       { q: "What tiles suit a Peregian Springs home?", a: "Premium large-format, soft polished and natural stone-look porcelain suit the considered style of Peregian Springs homes, with the durability real stone can't match. Slip-rated outdoor versions carry the look to alfresco and pool." },
       { q: "Are you a supply-only tile shop?", a: "Yes, we're supply only. We don't install, but we'll help you choose, work out your quantities, and deliver to your Peregian Springs project." },
       { q: "Do you supply tilers and builders in Peregian Springs?", a: "Yes. As well as homeowners we run a trade partner program for tilers and boutique builders, with trade pricing and online ordering, just get in touch or apply through the Trade area of our site." },
@@ -2063,7 +2070,7 @@ export const SUBURBS: Record<string, SuburbSeo> = {
     ],
     faqs: [
       { q: "Do you deliver tiles to Peregian Beach?", a: "Yes, we deliver to Peregian Beach and the surrounding coast. Most customers up this way have their tiles delivered, just tell us your street for a quote." },
-      { q: "How far is your showroom from Peregian Beach?", a: "About a 38-minute drive north via the Sunshine Motorway. Many Peregian Beach customers browse the online range, order samples and have everything delivered, and you're welcome to visit the Baringa showroom any time." },
+      { q: "How far is your showroom from Peregian Beach?", a: "About a 38-minute drive north via the Sunshine Motorway. Many Peregian Beach customers browse the online range and have everything delivered, and you're welcome to visit the Baringa showroom to see full-size boards and take samples home." },
       { q: "What tiles suit a Peregian Beach house?", a: "Light whites and off-whites suit the coastal feel, natural stone-looks add texture, and through-body porcelain shrugs off salt air and sand with almost no maintenance. Glass mosaics make lovely coastal splashbacks." },
       { q: "Are you a supply-only tile shop?", a: "Yes, we're supply only. We don't install, but we'll help you choose, work out your quantities, and deliver to your Peregian Beach project." },
       { q: "Do you supply tilers and builders in Peregian Beach?", a: "Yes. As well as homeowners we run a trade partner program for tilers and boutique builders, with trade pricing and online ordering, just get in touch or apply through the Trade area of our site." },

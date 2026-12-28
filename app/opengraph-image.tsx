@@ -80,7 +80,7 @@ export default function Image() {
             OnWood Tiles
           </div>
           <div style={{ fontSize: 34, color: MUTED, marginTop: 26, maxWidth: 940, lineHeight: 1.4, display: "flex" }}>
-            Floor, wall &amp; outdoor tiles — the Sunshine Coast&apos;s new home for all things tiles.
+            Floor, wall &amp; outdoor tiles. The Sunshine Coast&apos;s new home for all things tiles.
           </div>
         </div>
 

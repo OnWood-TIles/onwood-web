@@ -163,7 +163,7 @@ export default function ReviewForm({
           Thanks for your review!
         </h3>
         <p style={{ color: "#5a6067", fontSize: 15, lineHeight: 1.6, margin: 0, maxWidth: 420, marginInline: "auto" }}>
-          We&rsquo;ve sent it in for a quick check before it goes live &mdash; that keeps reviews genuine.
+          We&rsquo;ve sent it in for a quick check before it goes live, which keeps reviews genuine.
           It&rsquo;ll appear on this page once our team has approved it. We appreciate you taking the time.
         </p>
       </div>
@@ -200,7 +200,7 @@ export default function ReviewForm({
         {hasReviews ? "Write a review" : "Be the first to review"}
       </h3>
       <p style={{ color: "#5a6067", fontSize: 14.5, lineHeight: 1.6, margin: "0 0 22px" }}>
-        Bought {productName}? Share how it looks in your place &mdash; your review helps other Sunshine Coast homeowners.
+        Bought {productName}? Share how it looks in your place. Your review helps other Sunshine Coast homeowners.
       </p>
 
       {/* star picker */}
@@ -261,7 +261,7 @@ export default function ReviewForm({
         <label htmlFor="rv-order" style={label}>Order or invoice number <span style={{ fontWeight: 500, textTransform: "none", letterSpacing: 0 }}>(optional)</span></label>
         <input id="rv-order" name="orderRef" maxLength={60} placeholder="e.g. INV-1234" onFocus={focusOn} onBlur={focusOff} style={field} />
         <p style={{ margin: "6px 0 0", fontSize: 12.5, color: "#8a8577", lineHeight: 1.5 }}>
-          On your OnWood invoice or order &mdash; we&rsquo;ll mark your review a <strong style={{ color: "var(--accent)" }}>Verified Purchase</strong>.
+          On your OnWood invoice or order. We&rsquo;ll mark your review a <strong style={{ color: "var(--accent)" }}>Verified Purchase</strong>.
         </p>
       </div>
 

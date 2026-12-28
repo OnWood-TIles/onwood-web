@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { SHOWROOM_OPEN } from "../../../lib/flags";
 import { addQuote, type QuoteItem } from "../../../lib/quoteCart";
 import { toggleWish, useWishHas, type WishItem } from "../../../lib/wishlist";
 
@@ -114,7 +115,8 @@ export default function ProductActions({
       <p className="ow-pa-foot">
         <Icon d={PHONE} size={14} />
         <span>
-          <a href="tel:+61753755853">Call 07 5375 5853</a> or drop in to the Baringa showroom and we will have it ready to view.
+          <a href="tel:+61753755853">Call 07 5375 5853</a>{" "}
+          {SHOWROOM_OPEN ? "or drop in to the Baringa showroom" : <>or <Link href="/book">book a visit</Link> to the Baringa showroom</>} and we will have it ready to view.
         </span>
       </p>
 

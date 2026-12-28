@@ -6,7 +6,9 @@ import MarketingFooter from "../../components/marketing/MarketingFooter";
 import { RangeCard } from "../../components/shop/shared";
 import { getBusiness, listRanges, type WebsiteRange } from "../../../lib/onbase/client";
 import { getSuburb, SHOP, showroomAddress, BARINGA_DIRECTIONS } from "../../../lib/content";
+import { SHOWROOM_OPEN, SHOWROOM_PREOPEN_LINE } from "../../../lib/flags";
 import ClosureNotice from "../../components/marketing/ClosureNotice";
+import { DEFAULT_OG_IMAGES } from "../../../lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -17,7 +19,7 @@ type Params = { suburb: string };
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { suburb } = await params;
   const s = await getSuburb(suburb);
-  if (!s) return { title: "Areas we service | OnWood Tiles" };
+  if (!s) return { title: "Areas we service" };
   const url = `${SITE}/tile-shop/${s.slug}`;
   return {
     title: s.metaTitle,
@@ -28,6 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       description: s.metaDescription,
       url,
       type: "website",
+      images: DEFAULT_OG_IMAGES,
     },
   };
 }
@@ -345,7 +348,7 @@ export default async function SuburbPage({ params }: { params: Promise<Params> }
                 <p style={{ fontSize: 15, lineHeight: 1.6, color: "rgba(255,246,238,.72)", margin: 0 }}>
                   {SHOP.name}, {address}
                   <br />
-                  Open {business?.openHoursSummary || SHOP.hours}. {SHOP.email}
+                  {SHOWROOM_OPEN ? `Open ${business?.openHoursSummary || SHOP.hours}.` : `${SHOWROOM_PREOPEN_LINE}.`} {SHOP.email}
                 </p>
                 <ClosureNotice closures={business?.closures} tone="dark" style={{ marginTop: 12 }} />
               </div>

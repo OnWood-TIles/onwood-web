@@ -5,7 +5,7 @@ import SavedClient from "./SavedClient";
 
 // Personalised page - no SEO value, keep it out of the index.
 export const metadata: Metadata = {
-  title: "Your saved tiles | OnWood Tiles",
+  title: "Your saved tiles",
   robots: { index: false, follow: false },
 };
 

@@ -6,6 +6,7 @@ import { RangeCard } from "../../components/shop/shared";
 import { listRanges, type WebsiteRange } from "../../../lib/onbase/client";
 import { SHOP, SUBURB_LIST, showroomAddress } from "../../../lib/content";
 import { rs } from "../../../lib/rs";
+import { DEFAULT_OG_IMAGES } from "../../../lib/seo";
 
 // Brand landing page for Marquis (sold under its own name, unlike the tile suppliers, whose
 // ranges carry OnWood names and never get a brand page). Targets "Marquis vanities Sunshine
@@ -27,6 +28,7 @@ export const metadata: Metadata = {
     description: "Build a Marquis vanity in 3D with live prices: made to order in Australia, with freight to our Baringa warehouse included.",
     url: URL_,
     type: "website",
+    images: DEFAULT_OG_IMAGES,
   },
 };
 

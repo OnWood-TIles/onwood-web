@@ -5,6 +5,7 @@ import MarketingFooter from "../components/marketing/MarketingFooter";
 import { SUBURB_LIST, SUBURB_AREAS, SUBURB_POSTCODES, COLLECTION_LIST, SHOP, SHOWROOM_MAP_EMBED, showroomAddress, type SuburbSeo } from "../../lib/content";
 import { REGION_LIST, regionIn } from "../../lib/regions";
 import { areaDelivery } from "../../lib/regionFreight";
+import { DEFAULT_OG_IMAGES } from "../../lib/seo";
 
 // Areas we service: the suburb pages grouped by part of the coast (SUBURB_AREAS), each row with the drive time
 // from the showroom and the live delivery price for that postcode (same calculator as the cart, cached a day).
@@ -23,6 +24,7 @@ export const metadata: Metadata = {
     description: "Local tile supply across the Sunshine Coast with delivery to your suburb and a Baringa showroom.",
     url: `${SITE}/tile-shop`,
     type: "website",
+    images: DEFAULT_OG_IMAGES,
   },
 };
 

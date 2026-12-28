@@ -5,7 +5,7 @@ import { SHOP } from "../../lib/content";
 import CheckoutClient from "./CheckoutClient";
 
 export const metadata: Metadata = {
-  title: "Checkout | OnWood Tiles",
+  title: "Checkout",
   robots: { index: false, follow: false },
 };
 

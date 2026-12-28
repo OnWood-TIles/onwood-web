@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { LATICRETE_ENABLED } from "../../lib/flags";
+import { DEFAULT_OG_IMAGES } from "../../lib/seo";
 import MarketingNav from "../components/marketing/MarketingNav";
 import MarketingFooter from "../components/marketing/MarketingFooter";
 import { RangeCard } from "../components/shop/shared";
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
   description:
     "Every LATICRETE tile adhesive and grout we sell, explained: which one suits your floor, wall, splashback, shower, outdoor area or pool, how much you need, working times, mixing, colours and step by step how to use them.",
   alternates: { canonical: URL_ },
-  openGraph: { title: "LATICRETE adhesive & grout: the complete guide | OnWood Tiles", url: URL_, type: "article" },
+  openGraph: { title: "LATICRETE adhesive & grout: the complete guide | OnWood Tiles", url: URL_, type: "article", images: DEFAULT_OG_IMAGES },
 };
 
 const ADH_TABLE = [

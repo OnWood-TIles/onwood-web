@@ -145,7 +145,10 @@ function faceSrc(piece: BoardPiece) {
   return w ? rs(piece.src, w) : piece.src || "";
 }
 
-function PieceFace({ piece, eager = false }: { piece: BoardPiece; eager?: boolean }) {
+function PieceFace({ piece, eager = false, lazy = false }: { piece: BoardPiece; eager?: boolean; lazy?: boolean }) {
+  // lazy: a board further down the page (the Vision Board teaser) - its photos wait until the visitor
+  // scrolls near, instead of React preloading them in the <head> on page load.
+  const loading = lazy && !eager ? ("lazy" as const) : undefined;
   switch (piece.kind) {
     case "photo":
       // the tool's "render" piece: white photo frame
@@ -159,7 +162,7 @@ function PieceFace({ piece, eager = false }: { piece: BoardPiece; eager?: boolea
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={rs(piece.src, 640)} alt="A room styled with OnWood tiles"
+            src={rs(piece.src, 640)} alt="A room styled with OnWood tiles" loading={loading}
             style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", borderRadius: 4 }}
           />
         </div>
@@ -210,7 +213,7 @@ function PieceFace({ piece, eager = false }: { piece: BoardPiece; eager?: boolea
         <Scaled dw={METAL_W} dh={METAL_W} w={piece.w}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={rs(piece.src, 320)} alt={piece.name}
+            src={rs(piece.src, 320)} alt={piece.name} loading={loading}
             style={{
               width: "100%", height: "100%", objectFit: "contain", display: "block",
               filter: "drop-shadow(0 3px 5px rgba(30,22,15,.30)) drop-shadow(0 13px 20px rgba(30,22,15,.32))",
@@ -224,7 +227,7 @@ function PieceFace({ piece, eager = false }: { piece: BoardPiece; eager?: boolea
       return (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={rs(piece.src, 480)} alt={piece.name || "Styling accent"}
+          src={rs(piece.src, 480)} alt={piece.name || "Styling accent"} loading={loading}
           style={{
             width: "100%", height: "100%", objectFit: "contain", objectPosition: "bottom",
             display: "block", filter: "drop-shadow(0 3px 5px rgba(30,22,15,.30)) drop-shadow(0 14px 22px rgba(30,22,15,.32))",
@@ -252,6 +255,12 @@ export default function AmbientDriftBoard({
   const wrapRef = useRef<HTMLDivElement>(null);
   const nodeRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [scale, setScale] = useState(1);
+  // How many boards (from the first) are rendered. startAssembled (the homepage hero): only the docked
+  // first board is in the page at first; the next board mounts once the page has loaded, and each later
+  // one a whole board ahead of its turn, so the first view isn't held up downloading (and laying out) a
+  // dozen boards nobody can see yet. Once mounted a board stays; the engine below is unchanged.
+  const [mounted, setMounted] = useState(startAssembled ? 1 : boards.length);
+  const mountedRef = useRef(mounted);
 
   // scale the fixed 520x600 board space to the container width
   useEffect(() => {
@@ -270,12 +279,19 @@ export default function AmbientDriftBoard({
     // flat piece list mirroring the render order below
     const flat: { bi: number; pi: number; piece: BoardPiece }[] = [];
     boards.forEach((b, bi) => b.pieces.forEach((piece, pi) => flat.push({ bi, pi, piece })));
+    const mountUpTo = (n: number) => {
+      const m = Math.min(boards.length, n);
+      if (m <= mountedRef.current) return;
+      mountedRef.current = m;
+      setMounted(m);
+    };
 
     // ?heroBoard=N freezes board N fully assembled (screenshots / debugging)
     const dbg = new URLSearchParams(window.location.search).get("heroBoard");
     if (dbg !== null) {
+      mountUpTo(boards.length);
       const bi = Math.max(0, Math.min(boards.length - 1, parseInt(dbg, 10) || 0));
-      flat.forEach(({ bi: b, piece }, i) => {
+      const freeze = () => flat.forEach(({ bi: b, piece }, i) => {
         const node = nodeRefs.current[i];
         if (!node) return;
         if (b === bi) {
@@ -285,7 +301,11 @@ export default function AmbientDriftBoard({
           node.style.opacity = "0";
         }
       });
-      return;
+      // re-applied each frame: the other boards' pieces only exist once the mount above has rendered
+      let f = 0;
+      const hold = () => { freeze(); f = requestAnimationFrame(hold); };
+      hold();
+      return () => cancelAnimationFrame(f);
     }
 
     // startAssembled: begin the clock at the hold, so board 0 is already docked
@@ -306,6 +326,9 @@ export default function AmbientDriftBoard({
         if (ordCache.size > 60) ordCache.clear();
         ord = order(boardIdx, segIdx, n);
         ordCache.set(okey, ord);
+        // a new board is up: make sure the one after it is mounted (a full board's lead time to load).
+        // The very first board's successor waits for the page load instead (below).
+        if (segIdx > 0) mountUpTo(boardIdx + 2);
       }
       for (let i = 0; i < flat.length; i++) {
         const node = nodeRefs.current[i];
@@ -353,6 +376,14 @@ export default function AmbientDriftBoard({
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
+    // The second board mounts once the page has finished loading, or after 3 s at the latest (it
+    // first shows ~6 s in), so its photos never compete with the first board's. (No-op unless
+    // startAssembled - otherwise every board is mounted from the start.)
+    let soon = 0;
+    const mountNext = () => { soon = window.setTimeout(() => mountUpTo(2), 0); };
+    if (document.readyState === "complete") mountNext();
+    else window.addEventListener("load", mountNext, { once: true });
+    const latest = window.setTimeout(() => mountUpTo(2), 3000);
     // pause the cycle while the tab is hidden (shift the clock on return)
     const onVis = () => {
       if (document.hidden) hiddenAt = performance.now();
@@ -361,6 +392,9 @@ export default function AmbientDriftBoard({
     document.addEventListener("visibilitychange", onVis);
     return () => {
       cancelAnimationFrame(raf);
+      window.removeEventListener("load", mountNext);
+      window.clearTimeout(soon);
+      window.clearTimeout(latest);
       document.removeEventListener("visibilitychange", onVis);
     };
   }, [boards, boardW, boardH, startAssembled]);
@@ -393,6 +427,9 @@ export default function AmbientDriftBoard({
           b.pieces.map((piece) => {
             flatIdx++;
             const i = flatIdx;
+            // not mounted yet (see `mounted`): nothing at all in the page for it, not even an empty layer.
+            // The engine skips pieces without a node, so it picks them up as soon as they exist.
+            if (bi >= mounted) return null;
             const docked = startAssembled && bi === 0;
             // first-view images: fetch at high priority (the swatch imgs are lazy)
             if (docked && piece.src) preload(faceSrc(piece), { as: "image", fetchPriority: "high" });
@@ -413,7 +450,7 @@ export default function AmbientDriftBoard({
                   willChange: "transform, opacity",
                 }}
               >
-                <PieceFace piece={piece} eager={docked} />
+                <PieceFace piece={piece} eager={docked} lazy={!startAssembled} />
               </div>
             );
           }),

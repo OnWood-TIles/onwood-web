@@ -6,6 +6,7 @@ import Reveal from "../components/ui/Reveal";
 import TradeEnquiry from "./TradeEnquiry";
 import { getBusiness, getTrades, type TradeListing } from "../../lib/onbase/client";
 import { rs } from "../../lib/rs";
+import { DEFAULT_OG_IMAGES } from "../../lib/seo";
 
 // Our recommended trades: the published trades from OnBase (Contacts > Recommended Trades), grouped by
 // category, with Call / Website / Send an enquiry. Enquiries go to OnWood, who pass them on.
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
   title: { absolute: "Recommended Tilers & Trades Sunshine Coast | OnWood Tiles" },
   description: "Local tilers, waterproofers, builders and trades we know and recommend on the Sunshine Coast. Call them, visit their website or send an enquiry.",
   alternates: { canonical: URL_ },
-  openGraph: { title: "Our recommended trades | OnWood Tiles", description: "Local tradies we know and recommend on the Sunshine Coast.", url: URL_, type: "website" },
+  openGraph: { title: "Our recommended trades | OnWood Tiles", description: "Local tradies we know and recommend on the Sunshine Coast.", url: URL_, type: "website", images: DEFAULT_OG_IMAGES },
 };
 
 const ld = (o: object) => <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(o).replace(/</g, "\\u003c") }} />;

@@ -7,6 +7,7 @@ import { SHOP } from "../../lib/content";
 import { allFaqItems } from "../../lib/faq";
 import { CALCULATORS, GUIDE_SECTIONS, POPULAR_SEARCHES, QUICK_ANSWER_QUESTIONS, QUICK_TOOLS, START_HERE } from "../../lib/guides";
 import GuidesHub, { type HubItem, type HubTopic } from "./GuidesHub";
+import { DEFAULT_OG_IMAGES } from "../../lib/seo";
 
 // Guides & Help: search, quick tools, topics beside a compact list, quick answers and "ask a real person"
 // (layout from Reagan's Claude Design mock-up, 2026-12-10; config in lib/guides.ts). Guides stay at
@@ -18,10 +19,10 @@ const TITLE = "Tiling Guides, Help & Calculators | OnWood Tiles";
 const DESC = "Straight answers from a real Sunshine Coast tile shop: choosing tiles, slip ratings, the tools you need to tile it yourself, grout, trims, drains, delivery, plus tile, clip and spacer calculators.";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESC,
   alternates: { canonical: `${SITE}/guides` },
-  openGraph: { title: TITLE, description: DESC, url: `${SITE}/guides`, type: "website" },
+  openGraph: { title: TITLE, description: DESC, url: `${SITE}/guides`, type: "website", images: DEFAULT_OG_IMAGES },
 };
 
 export default async function GuidesPage() {

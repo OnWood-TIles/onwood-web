@@ -55,7 +55,7 @@ function feedToSpecial(r: WebsiteRange): Special | null {
     name: r.name,
     was: hasDiscount ? `${money(was!)}${suffix}` : undefined,
     now: `${money(now)}${suffix}`,
-    note: desc ? (desc.length > 140 ? `${desc.slice(0, 138)}…` : desc) : `Now ${money(now)}${suffix} — while stocks last.`,
+    note: desc ? (desc.length > 140 ? `${desc.slice(0, 138)}…` : desc) : `Now ${money(now)}${suffix}, while stocks last.`,
     tile,
     room: room ?? undefined,
     slugs: [r.slug],

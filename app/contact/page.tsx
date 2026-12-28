@@ -8,6 +8,7 @@ import { getBusiness } from "../../lib/onbase/client";
 import ClosureNotice from "../components/marketing/ClosureNotice";
 import { SHOP, showroomAddress, BARINGA_DIRECTIONS, SHOWROOM_MAP_EMBED, SHOWROOM_PHOTOS } from "../../lib/content";
 import { rs } from "../../lib/rs";
+import { SHOWROOM_OPEN, SHOWROOM_OPENING } from "../../lib/flags";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -86,7 +87,11 @@ ${build.trim().slice(0, 1500)}`
           </Reveal>
           <Reveal delay={0.12}>
             <p style={{ color: "#5a6067", fontSize: 17, lineHeight: 1.7, margin: "20px auto 0", maxWidth: 560 }}>
-              Questions about a tile, a colour, stock, or a room you&rsquo;re planning? Send us a message, call, or email and we&rsquo;ll help you pick tiles and organise samples. Our new showroom at Hancock Way, Baringa is opening soon. We&rsquo;d love to help.
+              Questions about a tile, a colour, stock, or a room you&rsquo;re planning? Send us a message, call, or email and we&rsquo;ll help you pick tiles and samples.{" "}
+              {SHOWROOM_OPEN
+                ? "Our showroom is at Hancock Way, Baringa."
+                : `Our new showroom at Hancock Way, Baringa opens on ${SHOWROOM_OPENING.label}, and you can book a visit before then.`}{" "}
+              We&rsquo;d love to help.
             </p>
           </Reveal>
         </section>
@@ -138,7 +143,7 @@ ${build.trim().slice(0, 1500)}`
             <Reveal><div style={{ ...eyebrow, color: "var(--sea)" }}>Find us</div></Reveal>
             <Reveal delay={0.05}>
               <h2 style={{ fontFamily: "var(--font-archivo)", fontWeight: 800, fontSize: "clamp(28px,3.6vw,46px)", letterSpacing: "-.02em", margin: "12px 0 0" }}>
-                Opening soon at {serif("Hancock Way.")}
+                {SHOWROOM_OPEN ? "Find us at " : `Opening ${SHOWROOM_OPENING.label} at `}{serif("Hancock Way.")}
               </h2>
             </Reveal>
           </div>
@@ -173,7 +178,7 @@ ${build.trim().slice(0, 1500)}`
                   <div style={{ fontSize: 15, color: "var(--muted)" }}>Baringa, Sunshine Coast QLD</div>
                 </div>
                 <div>
-                  <div style={{ fontSize: 11.5, fontWeight: 800, letterSpacing: ".08em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 8 }}>Opening hours</div>
+                  <div style={{ fontSize: 11.5, fontWeight: 800, letterSpacing: ".08em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 8 }}>{SHOWROOM_OPEN ? "Opening hours" : `Hours from ${SHOWROOM_OPENING.label}`}</div>
                   {openHours.length ? (
                     <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
                       {openHours.map((d) => (
@@ -189,7 +194,9 @@ ${build.trim().slice(0, 1500)}`
                   <ClosureNotice closures={business?.closures} style={{ marginTop: 12 }} />
                 </div>
                 <div style={{ fontSize: 13.5, color: "var(--muted)", lineHeight: 1.6 }}>
-                  We&rsquo;re setting up our new Baringa showroom now. In the meantime, call or email and we&rsquo;ll help you choose tiles and organise samples.
+                  {SHOWROOM_OPEN
+                    ? "Call or email any time and we’ll help you choose tiles."
+                    : `We’re setting up our new Baringa showroom now and open on ${SHOWROOM_OPENING.label}. Until then, visits are by appointment: book a time, or call or email and we’ll help you choose tiles.`}
                 </div>
                 <a href={directions} target="_blank" rel="noopener noreferrer" className="ct-dir" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8, background: "var(--ink)", color: "var(--surface)", fontWeight: 800, fontSize: 15, padding: "14px 20px", borderRadius: 999, textDecoration: "none" }}>
                   Get directions <span aria-hidden>&rarr;</span>

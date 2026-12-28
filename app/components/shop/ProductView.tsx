@@ -291,6 +291,9 @@ export default function ProductView({
                   }
                   fill
                   sizes="(max-width: 900px) 100vw, 58vw"
+                  // The main photo is the page's largest element (LCP): fetch it straight away, first.
+                  loading="eager"
+                  fetchPriority="high"
                   style={{ objectFit: "cover", cursor: "zoom-in" }}
                 />
                 <span aria-hidden style={{ position: "absolute", top: 12, right: 12, display: "grid", placeItems: "center", width: 34, height: 34, borderRadius: 999, background: "rgba(255,255,255,.9)", color: "var(--ink)", boxShadow: "0 4px 14px -4px rgba(16,28,30,.45)", pointerEvents: "none" }}>

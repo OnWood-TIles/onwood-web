@@ -6,6 +6,7 @@ import { getBusiness } from "../../lib/onbase/client";
 import { REGION_LIST } from "../../lib/regions";
 import { exampleOrder, regionPrices } from "../../lib/regionFreight";
 import DeliveryChecker from "./DeliveryChecker";
+import { DEFAULT_OG_IMAGES } from "../../lib/seo";
 
 // Hub for the country region pages: who we deliver to outside the Sunshine Coast, a postcode checker for
 // the example order, and a card per region with its cheapest home delivery price.
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESC,
   alternates: { canonical: `${SITE}/tiles-delivered` },
-  openGraph: { title: TITLE, description: DESC, url: `${SITE}/tiles-delivered`, type: "website" },
+  openGraph: { title: TITLE, description: DESC, url: `${SITE}/tiles-delivered`, type: "website", images: DEFAULT_OG_IMAGES },
 };
 
 const eyebrow: React.CSSProperties = { fontSize: 12, fontWeight: 800, letterSpacing: ".2em", textTransform: "uppercase", color: "var(--accent)" };

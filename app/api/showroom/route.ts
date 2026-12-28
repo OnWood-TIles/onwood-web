@@ -87,7 +87,7 @@ ${trade ? `<p><strong>Trade Partner early access:</strong> YES${businessName ? `
         html: `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.7;color:#20303a">
 <p>Hi ${esc(firstName || "there")},</p>
 <p>Thanks for registering your interest in the new OnWood Tiles showroom on the Sunshine Coast. You&rsquo;re on the list, and we&rsquo;ll email you the moment the doors open.</p>
-${trade ? "<p>We&rsquo;ve also noted your interest in becoming a <strong>Trade Partner</strong> — the team will reach out about early access and trade pricing.</p>" : ""}
+${trade ? "<p>We&rsquo;ve also noted your interest in becoming a <strong>Trade Partner</strong>, and the team will reach out about early access and trade pricing.</p>" : ""}
 <p>In the meantime you can shop the full range online anytime at <a href="https://onwoodtiles.com.au/shop" style="color:#d06a45;text-decoration:none;">onwoodtiles.com.au</a>.</p>
 <p>Talk soon,<br/>The OnWood Tiles team</p></div>`,
       });

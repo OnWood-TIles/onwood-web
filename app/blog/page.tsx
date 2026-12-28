@@ -4,12 +4,13 @@ import MarketingNav from "../components/marketing/MarketingNav";
 import MarketingFooter from "../components/marketing/MarketingFooter";
 import Reveal from "../components/ui/Reveal";
 import { getBlog, type BlogPost } from "../../lib/onbase/client";
+import { DEFAULT_OG_IMAGES } from "../../lib/seo";
 import BlogSearch from "./BlogSearch";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Ideas & Inspiration | Tiles, Stone & Renovation | OnWood Tiles, Sunshine Coast",
+  title: { absolute: "Ideas & Inspiration | Tiles, Stone & Renovation | OnWood Tiles, Sunshine Coast" },
   description:
     "Ideas, guides and inspiration for tiling and renovating on the Sunshine Coast. Real advice from a local Baringa showroom on tiles, stone cladding, flooring and coastal design.",
   keywords:
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
     description: "Ideas, guides and inspiration for tiling and renovating on the Sunshine Coast.",
     url: "https://onwoodtiles.com.au/blog",
     type: "website",
+    images: DEFAULT_OG_IMAGES,
   },
 };
 

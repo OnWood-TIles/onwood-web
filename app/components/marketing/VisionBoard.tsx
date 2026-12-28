@@ -3397,7 +3397,7 @@ export default function VisionBoard({
                 maxWidth: 520,
               }}
             >
-              Tap a Caesarstone benchtop to drop it onto your board as a sample —
+              Tap a Caesarstone benchtop to drop it onto your board as a sample,
               then drag it into place with everything else.
             </p>
             {/* Search */}
@@ -3563,7 +3563,7 @@ export default function VisionBoard({
               }}
             >
               Choose the surface behind your board. The styled ones come with a few
-              props tucked in the corners — the centre stays clear to arrange your
+              props tucked in the corners, and the centre stays clear to arrange your
               samples, so you can build a real designer flat-lay.
             </p>
             <div

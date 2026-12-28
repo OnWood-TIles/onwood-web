@@ -4,6 +4,7 @@ import { AdhesiveCalcWithPicker, type QuoteProduct } from "../components/calc/La
 import { listRanges } from "../../lib/onbase/client";
 import { redirect } from "next/navigation";
 import { LATICRETE_ENABLED } from "../../lib/flags";
+import { DEFAULT_OG_IMAGES } from "../../lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   title: { absolute: "Tile Adhesive Calculator | How Many Bags Do I Need? | OnWood Tiles" },
   description: "Work out how many bags of LATICRETE tile adhesive you need from your area and trowel size: 335, 254, TRI-LITE, Multimastic and more, side by side.",
   alternates: { canonical: "https://onwoodtiles.com.au/adhesive-calculator" },
-  openGraph: { title: "Tile adhesive calculator | OnWood Tiles", url: "https://onwoodtiles.com.au/adhesive-calculator", type: "website" },
+  openGraph: { title: "Tile adhesive calculator | OnWood Tiles", url: "https://onwoodtiles.com.au/adhesive-calculator", type: "website", images: DEFAULT_OG_IMAGES },
 };
 
 const FAQS = [

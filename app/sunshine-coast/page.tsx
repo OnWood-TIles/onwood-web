@@ -5,14 +5,16 @@ import MarketingFooter from "../components/marketing/MarketingFooter";
 import { RangeCard } from "../components/shop/shared";
 import { getBusiness, listRanges, type WebsiteRange } from "../../lib/onbase/client";
 import { SHOP, SUBURB_LIST, COLLECTION_LIST, showroomAddress, BARINGA_DIRECTIONS } from "../../lib/content";
+import { SHOWROOM_OPEN, SHOWROOM_PREOPEN_LINE } from "../../lib/flags";
 import ClosureNotice from "../components/marketing/ClosureNotice";
+import { DEFAULT_OG_IMAGES } from "../../lib/seo";
 
 export const dynamic = "force-dynamic";
 
 const SITE = "https://onwoodtiles.com.au";
 
 export const metadata: Metadata = {
-  title: "Tiles Sunshine Coast | Floor, Wall & Outdoor | OnWood Tiles",
+  title: "Tiles Sunshine Coast | Floor, Wall & Outdoor",
   description:
     "OnWood Tiles is a Sunshine Coast tile shop in Baringa: porcelain, wood-look, outdoor and pool tiles built for coastal homes. Prices, local delivery and a showroom.",
   alternates: { canonical: `${SITE}/sunshine-coast` },
@@ -21,6 +23,7 @@ export const metadata: Metadata = {
     description: "Porcelain, wood-look and outdoor tiles built for Sunshine Coast homes, with local delivery.",
     url: `${SITE}/sunshine-coast`,
     type: "website",
+    images: DEFAULT_OG_IMAGES,
   },
 };
 
@@ -197,7 +200,7 @@ export default async function SunshineCoastPage() {
                 <p style={{ fontSize: 16, lineHeight: 1.7, color: "rgba(255,246,238,.82)", maxWidth: "52ch", margin: "0 0 10px" }}>
                   Order online for delivery across the Sunshine Coast, or come and stand on the full-size boards and take samples home. We supply tiles only and do not install.
                 </p>
-                <p style={{ fontSize: 15, lineHeight: 1.6, color: "rgba(255,246,238,.72)", margin: 0 }}>{SHOP.name}, {address}<br />Open {business?.openHoursSummary || SHOP.hours}. {SHOP.email}</p>
+                <p style={{ fontSize: 15, lineHeight: 1.6, color: "rgba(255,246,238,.72)", margin: 0 }}>{SHOP.name}, {address}<br />{SHOWROOM_OPEN ? `Open ${business?.openHoursSummary || SHOP.hours}.` : `${SHOWROOM_PREOPEN_LINE}.`} {SHOP.email}</p>
                 <ClosureNotice closures={business?.closures} tone="dark" style={{ marginTop: 12 }} />
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 12, alignSelf: "center" }}>

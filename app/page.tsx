@@ -1,5 +1,7 @@
 import MarketingNav from "./components/marketing/MarketingNav";
+import type { Metadata } from "next";
 import Hero from "./components/marketing/Hero";
+import OpeningStrip from "./components/marketing/OpeningStrip";
 import FeaturedProducts from "./components/marketing/FeaturedProducts";
 import SpecialsTeaser from "./components/marketing/SpecialsTeaser";
 import Showroom from "./components/marketing/Showroom";
@@ -13,6 +15,10 @@ import { getBusiness } from "../lib/onbase/client";
 import { SPECIALS_ENABLED } from "../lib/flags";
 import { SPECIALS_TEASER } from "../lib/content";
 import { listRanges } from "../lib/onbase/client";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "https://onwoodtiles.com.au" },
+};
 
 // The OnWood Tiles homepage, rebuilt faithfully from the Claude Design
 // reference. Sections in reference order.
@@ -44,6 +50,7 @@ export default async function Home() {
       <MarketingNav />
       <main>
         <Hero />
+        <OpeningStrip />
         <FeaturedProducts />
         {SPECIALS_ENABLED && <SpecialsTeaser lead={lead} />}
         <Showroom />
@@ -54,7 +61,7 @@ export default async function Home() {
             portraits + names are ready (see app/components/marketing/Team.tsx). */}
         {/* <Team /> */}
         <TradeBanner />
-        <Contact hours={business?.openHoursSummary} closures={business?.closures} />
+        <Contact hours={business?.openHoursSummary} closures={business?.closures} phone={business?.phone} />
       </main>
       <MarketingFooter />
     </div>

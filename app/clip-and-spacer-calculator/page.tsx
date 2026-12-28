@@ -4,6 +4,7 @@ import ClipSpacerCalculator, { type PackProduct } from "../components/calc/ClipS
 import { CLIP_SLUG, JOINTS, packSize, type Joint } from "../../lib/clipSpacerCalc";
 import { listRanges } from "../../lib/onbase/client";
 import { laticreteLinkOk } from "../../lib/flags";
+import { DEFAULT_OG_IMAGES } from "../../lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   title: { absolute: "Tile Levelling Clip & Spacer Calculator | How Many Do I Need? | OnWood Tiles" },
   description: "Work out how many tile levelling clips, wedges and spacers you need from your tile size and area, in the packs we sell, and add them to your quote.",
   alternates: { canonical: "https://onwoodtiles.com.au/clip-and-spacer-calculator" },
-  openGraph: { title: "Clip and spacer calculator | OnWood Tiles", url: "https://onwoodtiles.com.au/clip-and-spacer-calculator", type: "website" },
+  openGraph: { title: "Clip and spacer calculator | OnWood Tiles", url: "https://onwoodtiles.com.au/clip-and-spacer-calculator", type: "website", images: DEFAULT_OG_IMAGES },
 };
 
 const FAQS = [

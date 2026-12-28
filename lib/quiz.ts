@@ -148,7 +148,7 @@ export const QUESTIONS: Question[] = [
   {
     id: "space",
     title: "Which space makes you go yes?",
-    subtitle: "Go with your gut — the first one you're drawn to.",
+    subtitle: "Go with your gut: the first one you're drawn to.",
     kind: "mood",
     options: [
       { id: "coastal", label: "Light & coastal", sub: "Soft, airy, calm", palette: ["#f3efe7", "#dfe7e6", "#c8d3cf", "#a9b7ad"], vibe: ["coastal", "light", "minimal"], colour: ["white", "cream", "blue"], persona: "coastal" },
@@ -170,7 +170,7 @@ export const QUESTIONS: Question[] = [
   {
     id: "escape",
     title: "Your dream weekend escape?",
-    subtitle: "A little fun — but it tells us a lot.",
+    subtitle: "A little fun, but it tells us a lot.",
     kind: "tap",
     options: [
       { id: "beach", label: "Beach house", emoji: "🏖️", vibe: ["coastal", "light"], colour: ["white", "blue"], persona: "coastal" },
@@ -213,12 +213,12 @@ export const QUESTIONS: Question[] = [
 // ── personas (the result label) ──────────────────────────────────────────────
 export type Persona = { key: string; label: string; emoji: string; vibes: string[]; blurb: string };
 export const PERSONAS: Persona[] = [
-  { key: "coastal", label: "The Coastal Minimalist", emoji: "☀️", vibes: ["coastal", "light", "minimal"], blurb: "Calm, breezy and effortless — you love a space that feels like a deep breath." },
-  { key: "modern", label: "Modern & Moody", emoji: "🖤", vibes: ["modern", "moody"], blurb: "Sleek, confident and a little dramatic — you're drawn to depth and clean lines." },
-  { key: "mediterranean", label: "The Mediterranean Maximalist", emoji: "🎨", vibes: ["mediterranean", "bold", "playful", "botanical"], blurb: "Sun-soaked and full of character — pattern and warmth are your love language." },
-  { key: "natural", label: "Natural & Grounded", emoji: "🌿", vibes: ["natural", "warm", "rustic", "stone"], blurb: "Honest, organic and tactile — you want materials that feel real underfoot." },
-  { key: "classic", label: "Timeless & Refined", emoji: "🤍", vibes: ["classic", "luxe"], blurb: "Understated and elegant — you choose pieces that never date." },
-  { key: "bold", label: "Bold & Playful", emoji: "🌈", vibes: ["bold", "playful"], blurb: "Unafraid of a statement — you want a space with personality and joy." },
+  { key: "coastal", label: "The Coastal Minimalist", emoji: "☀️", vibes: ["coastal", "light", "minimal"], blurb: "Calm, breezy and effortless. You love a space that feels like a deep breath." },
+  { key: "modern", label: "Modern & Moody", emoji: "🖤", vibes: ["modern", "moody"], blurb: "Sleek, confident and a little dramatic. You're drawn to depth and clean lines." },
+  { key: "mediterranean", label: "The Mediterranean Maximalist", emoji: "🎨", vibes: ["mediterranean", "bold", "playful", "botanical"], blurb: "Sun-soaked and full of character. Pattern and warmth are your love language." },
+  { key: "natural", label: "Natural & Grounded", emoji: "🌿", vibes: ["natural", "warm", "rustic", "stone"], blurb: "Honest, organic and tactile. You want materials that feel real underfoot." },
+  { key: "classic", label: "Timeless & Refined", emoji: "🤍", vibes: ["classic", "luxe"], blurb: "Understated and elegant. You choose pieces that never date." },
+  { key: "bold", label: "Bold & Playful", emoji: "🌈", vibes: ["bold", "playful"], blurb: "Unafraid of a statement. You want a space with personality and joy." },
 ];
 
 // ── scoring ──────────────────────────────────────────────────────────────────

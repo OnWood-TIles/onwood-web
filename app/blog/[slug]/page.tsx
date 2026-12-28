@@ -10,6 +10,7 @@ import { StormtechCompare, StormtechFacts, StormtechFinishes, StormtechGrates } 
 import StormtechFinishFinder from "../StormtechFinishFinder";
 import ProductStrip from "../ProductStrip";
 import { GUIDE_SLUGS } from "../../../lib/guides";
+import { DEFAULT_OG_IMAGES } from "../../../lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -46,15 +47,15 @@ async function findPost(slug: string): Promise<{ post: BlogPost; others: BlogPos
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params;
   const found = await findPost(slug);
-  if (!found) return { title: "Guide not found | OnWood Tiles" };
+  if (!found) return { title: "Guide not found" };
   const { post } = found;
   const desc = post.excerpt || stripMarkdown(post.body, 155);
   return {
-    title: `${post.title} | OnWood Tiles`,
+    title: post.title,
     description: desc,
     keywords: post.keywords || undefined,
     alternates: { canonical: `https://onwoodtiles.com.au/blog/${post.slug}` },
-    openGraph: { title: post.title, description: desc, url: `https://onwoodtiles.com.au/blog/${post.slug}`, type: "article", images: post.coverImage ? [{ url: post.coverImage }] : undefined },
+    openGraph: { title: post.title, description: desc, url: `https://onwoodtiles.com.au/blog/${post.slug}`, type: "article", images: post.coverImage ? [{ url: post.coverImage }] : DEFAULT_OG_IMAGES },
   };
 }
 

@@ -30,7 +30,7 @@ export async function GET() {
       if (seen.has(img)) continue; // a colour can appear under >1 department
       seen.add(img);
       const link = `${BASE}/product/${sw.slug || r.slug}`;
-      const title = `${r.name}${sw.colour ? ` — ${sw.colour}` : ""}`;
+      const title = `${r.name}${sw.colour ? `, ${sw.colour}` : ""}`;
       const desc = imageAlt(r, { swatch: sw, kind: "installed" }) || title;
       items.push(
         `<item>` +
@@ -50,9 +50,9 @@ export async function GET() {
     `<?xml version="1.0" encoding="UTF-8"?>` +
     `<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">` +
     `<channel>` +
-    `<title>OnWood Tiles — Room Inspiration</title>` +
+    `<title>OnWood Tiles | Room Inspiration</title>` +
     `<link>${BASE}/gallery</link>` +
-    `<description>Tiles and stone veneer styled in real rooms — Sunshine Coast tile shop, Baringa QLD.</description>` +
+    `<description>Tiles and stone veneer styled in real rooms. Sunshine Coast tile shop, Baringa QLD.</description>` +
     `<language>en-au</language>` +
     items.join("") +
     `</channel></rss>`;

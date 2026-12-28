@@ -6,12 +6,13 @@ import Reveal from "../components/ui/Reveal";
 import { getTaxonomy, getFilterGroups, listRanges } from "../../lib/onbase/client";
 import { buildFilterGroupVMs, parseActiveFilters, type FilterGroupVM } from "../../lib/shopFilters";
 import { imageAlt } from "../../lib/alt";
+import { DEFAULT_OG_IMAGES } from "../../lib/seo";
 import GalleryClient, { type GalleryItem } from "./GalleryClient";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Gallery | Tile & Stone Room Inspiration | OnWood Tiles",
+  title: "Gallery | Tile & Stone Room Inspiration",
   description:
     "A visual gallery of our tiles and stone veneer, styled in room visuals to inspire your next project. Browse the looks and find your favourite from our Sunshine Coast tile showroom.",
   keywords:
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
     description: "Browse our tiles and stone veneer, styled to inspire your next project.",
     url: "https://onwoodtiles.com.au/gallery",
     type: "website",
+    images: DEFAULT_OG_IMAGES,
   },
 };
 

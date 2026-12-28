@@ -5,6 +5,7 @@ import MarketingFooter from "../components/marketing/MarketingFooter";
 import ShowroomSignup from "../components/marketing/ShowroomSignup";
 import { SHOWROOM_PHOTOS, showroomAddress } from "../../lib/content";
 import { rs } from "../../lib/rs";
+import { SHOWROOM_OPENING } from "../../lib/flags";
 
 export const metadata: Metadata = {
   title: "Showroom coming soon",
@@ -44,16 +45,19 @@ export default function ShowroomPage() {
       <main>
         {/* Hero */}
         <section style={{ ...wrap, paddingTop: 132, paddingBottom: 8 }}>
-          <p style={eyebrow}>Showroom · coming soon</p>
+          <p style={eyebrow}>Showroom · opening {SHOWROOM_OPENING.label}</p>
           <h1 style={{ fontFamily: "var(--font-archivo)", fontWeight: 900, fontSize: "clamp(32px, 6vw, 56px)", letterSpacing: "-.02em", lineHeight: 1.04, margin: "0 0 18px", maxWidth: 760 }}>
             Our Sunshine Coast showroom is on the way.
           </h1>
           <p style={{ fontSize: "clamp(16px, 2.2vw, 19px)", lineHeight: 1.6, color: "var(--muted)", margin: "0 0 26px", maxWidth: 620 }}>
-            We&rsquo;re building a proper home for tiles in Baringa &mdash; full-size display boards, big-format samples and honest Sunshine Coast light to choose in. The doors aren&rsquo;t open just yet, but the full range is already online.
+            We&rsquo;re building a proper home for tiles in Baringa: full-size display boards, big-format samples and honest Sunshine Coast light to choose in. The doors open on {SHOWROOM_OPENING.label}, you can book a visit by appointment before then, and the full range is already online.
           </p>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
             <Link href="/shop" style={{ display: "inline-flex", alignItems: "center", padding: "14px 26px", borderRadius: 999, background: "var(--accent)", color: "#fff6ee", fontWeight: 800, fontSize: 15.5, textDecoration: "none", boxShadow: "0 14px 30px -12px rgba(208,106,69,.6)" }}>
               Shop the full range
+            </Link>
+            <Link href="/book" style={{ display: "inline-flex", alignItems: "center", padding: "14px 26px", borderRadius: 999, background: "var(--ink)", color: "#fff", fontWeight: 800, fontSize: 15.5, textDecoration: "none" }}>
+              Book a visit
             </Link>
             <a href="#register" style={{ display: "inline-flex", alignItems: "center", padding: "14px 26px", borderRadius: 999, background: "transparent", color: "var(--ink)", fontWeight: 800, fontSize: 15.5, textDecoration: "none", border: "1.5px solid var(--line)" }}>
               Get opening-day access
@@ -94,7 +98,7 @@ export default function ShowroomPage() {
                 <p style={{ ...eyebrow, margin: "0 0 8px" }}>Trade &amp; builders</p>
                 <h3 style={{ fontFamily: "var(--font-archivo)", fontWeight: 800, fontSize: 19, margin: "0 0 8px" }}>Early Trade Partner access</h3>
                 <p style={{ margin: 0, color: "var(--muted)", fontSize: 14.5, lineHeight: 1.6 }}>
-                  Builders, designers and tilers can register now for early Trade Partner access &mdash; trade pricing, first pick of new arrivals and a direct line to the team. Tick the box on the form and we&rsquo;ll get you set up ahead of opening.
+                  Builders, designers and tilers can register now for early Trade Partner access: trade pricing, first pick of new arrivals and a direct line to the team. Tick the box on the form and we&rsquo;ll get you set up ahead of opening.
                 </p>
               </div>
             </div>

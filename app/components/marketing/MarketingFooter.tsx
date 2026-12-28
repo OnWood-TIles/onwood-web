@@ -10,6 +10,7 @@ import { SHOP, showroomAddress, BARINGA_DIRECTIONS } from "../../../lib/content"
 import FooterColumns from "./FooterColumns";
 import { getBusiness } from "../../../lib/onbase/client";
 import ClosureNotice from "./ClosureNotice";
+import { SHOWROOM_OPEN, SHOWROOM_OPENING } from "../../../lib/flags";
 
 // Directions to the showroom by street address, matching /contact.
 const MAP_DIRECTIONS = BARINGA_DIRECTIONS;
@@ -165,10 +166,18 @@ export default async function MarketingFooter() {
               <span>{email}</span>
             </a>
 
-            {/* Open hours */}
+            {/* Open hours (before opening day: the opening date + visits by appointment) */}
             <div style={{ marginTop: 18 }}>
-              <div style={{ ...colHeaderStyle, fontSize: 11.5, margin: "0 0 10px" }}>Open Hours</div>
-              {openHours.length ? (
+              <div style={{ ...colHeaderStyle, fontSize: 11.5, margin: "0 0 10px" }}>{SHOWROOM_OPEN ? "Open Hours" : "Showroom"}</div>
+              {!SHOWROOM_OPEN ? (
+                <div style={{ fontSize: 13, lineHeight: 1.6, maxWidth: 240 }}>
+                  <div style={{ color: "var(--ink)", fontWeight: 700 }}>Opening {SHOWROOM_OPENING.label}</div>
+                  <div style={{ color: "var(--muted)" }}>Visits by appointment until then.</div>
+                  <Link href="/book" className="owf-link" style={{ display: "inline-block", marginTop: 6, color: "var(--ink)", fontWeight: 700, textDecoration: "none", borderBottom: "2px solid var(--accent)" }}>
+                    Book a visit
+                  </Link>
+                </div>
+              ) : openHours.length ? (
                 <ul style={{ ...linkListStyle, gap: 7, maxWidth: 220 }}>
                   {openHours.map((d) => (
                     <li key={d.day} style={{ display: "flex", justifyContent: "space-between", gap: 12, fontSize: 13, color: "var(--muted)" }}>

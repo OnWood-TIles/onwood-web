@@ -6,6 +6,7 @@ import HireBooking from "../components/hire/HireBooking";
 import ClosureNotice from "../components/marketing/ClosureNotice";
 import { getBusiness, getHire } from "../../lib/onbase/client";
 import { SHOP, SUBURB_LIST, showroomAddress, BARINGA_DIRECTIONS } from "../../lib/content";
+import { DEFAULT_OG_IMAGES } from "../../lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -19,10 +20,10 @@ export async function generateMetadata(): Promise<Metadata> {
   const h = await getHire();
   const day = dollars(h?.dayRateInc ?? FALLBACK.day), week = dollars(h?.weekRateInc ?? FALLBACK.week);
   return {
-    title: "Tile Cutter Hire Sunshine Coast | 1250 mm Sigma Cutter | OnWood Tiles",
+    title: "Tile Cutter Hire Sunshine Coast | 1250 mm Sigma Cutter",
     description: `Hire a 1250 mm Sigma tile cutter from our Baringa showroom on the Sunshine Coast. ${day} a day, Sundays and Mondays free, never more than ${week} a week. No bond. Book online.`,
     alternates: { canonical: PAGE_URL },
-    openGraph: { title: "Tile cutter hire, Sunshine Coast | OnWood Tiles", description: `A pro 1250 mm Sigma tile cutter for DIY tilers. ${day} a day, pickup from Baringa.`, url: PAGE_URL, type: "website" },
+    openGraph: { title: "Tile cutter hire, Sunshine Coast | OnWood Tiles", description: `A pro 1250 mm Sigma tile cutter for DIY tilers. ${day} a day, pickup from Baringa.`, url: PAGE_URL, type: "website", images: DEFAULT_OG_IMAGES },
   };
 }
 

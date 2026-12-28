@@ -25,6 +25,29 @@
   background: color-mix(in oklab, var(--ink) 6%, transparent);
 }
 
+/* Tap to call: a round icon next to search on desktop (matches .ss-trigger), a square one beside the burger on phones. */
+.callBtn {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+}
+.callBtn:hover {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+.callBtnMobile {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  margin: 0 8px 0 auto;
+  background: color-mix(in oklab, var(--surface) 70%, transparent);
+}
+
 /* Full-screen mobile menu: covers the viewport under the fixed header, with big
    tap-friendly rows. Shop is a collapsible section (not pre-expanded). */
 .mobileMenu {
@@ -106,6 +129,9 @@
   }
   .burger {
     display: inline-flex;
+  }
+  .callBtnMobile {
+    display: grid;
   }
 }
 @media (min-width: 861px) {

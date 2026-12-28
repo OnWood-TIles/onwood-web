@@ -4,7 +4,7 @@ import MarketingFooter from "../../components/marketing/MarketingFooter";
 import SuccessClient from "./SuccessClient";
 
 export const metadata: Metadata = {
-  title: "Order received | OnWood Tiles",
+  title: "Order received",
   robots: { index: false, follow: false },
 };
 

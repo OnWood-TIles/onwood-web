@@ -222,7 +222,9 @@ export function RangeCard({ range, productBase = "/product", roomFirst = false }
   // run through /api/tile so the white studio border is trimmed off and the
   // tile fills the little square (narrow tiles otherwise float in white)
   const insetSrc = range.swatches[0]?.image || image;
-  const insetImg = insetSrc?.startsWith("https://") ? `/api/tile?u=${encodeURIComponent(insetSrc)}` : insetSrc;
+  // (&w=480: the inset is a 58-76 px square, so a 480 px copy still covers it sharply on a 3x phone, even
+  // for a 1:2 tile cropped square; the default is 700)
+  const insetImg = insetSrc?.startsWith("https://") ? `/api/tile?u=${encodeURIComponent(insetSrc)}&w=480` : insetSrc;
   const colourCount = range.swatches.length;
   // Colour chips: the colour variations, or for trims / wastes / shavers the finishes in the product's
   // options (Reagan 2026-11-16: "Colour options" on the trims page like the tiles). Labelled colours,

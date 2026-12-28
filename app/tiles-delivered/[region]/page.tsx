@@ -8,6 +8,7 @@ import { listRanges, getBusiness, type WebsiteRange } from "../../../lib/onbase/
 import { SHOP } from "../../../lib/content";
 import { getRegion, regionIn, REGION_LIST } from "../../../lib/regions";
 import { regionPrices, type TownPrice } from "../../../lib/regionFreight";
+import { DEFAULT_OG_IMAGES } from "../../../lib/seo";
 
 // Country region pages: tiles delivered by pallet to rural towns without a tile shop nearby. The core is
 // a live delivery price per town (lib/regionFreight.ts, the same calculator as checkout), plus how
@@ -20,13 +21,13 @@ type Params = { region: string };
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { region } = await params;
   const r = getRegion(region);
-  if (!r) return { title: "Tiles delivered | OnWood Tiles" };
+  if (!r) return { title: "Tiles delivered" };
   const url = `${SITE}/tiles-delivered/${r.slug}`;
   return {
     title: r.metaTitle,
     description: r.metaDescription,
     alternates: { canonical: url },
-    openGraph: { title: r.metaTitle, description: r.metaDescription, url, type: "website" },
+    openGraph: { title: r.metaTitle, description: r.metaDescription, url, type: "website", images: DEFAULT_OG_IMAGES },
   };
 }
 

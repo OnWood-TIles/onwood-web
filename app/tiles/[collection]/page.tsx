@@ -7,6 +7,7 @@ import { RangeCard, ColourwayCard } from "../../components/shop/shared";
 import { getBusiness, listRanges, type WebsiteRange, type Swatch } from "../../../lib/onbase/client";
 import { getCollection, COLLECTION_LIST, SHOP, showroomAddress, type TileCollection } from "../../../lib/content";
 import ClosureNotice from "../../components/marketing/ClosureNotice";
+import { DEFAULT_OG_IMAGES } from "../../../lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -17,13 +18,13 @@ type Params = { collection: string };
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { collection } = await params;
   const c = await getCollection(collection);
-  if (!c) return { title: "Tile collections | OnWood Tiles" };
+  if (!c) return { title: "Tile collections" };
   const url = `${SITE}/tiles/${c.slug}`;
   return {
     title: c.metaTitle,
     description: c.metaDescription,
     alternates: { canonical: url },
-    openGraph: { title: c.metaTitle, description: c.metaDescription, url, type: "website" },
+    openGraph: { title: c.metaTitle, description: c.metaDescription, url, type: "website", images: DEFAULT_OG_IMAGES },
   };
 }
 

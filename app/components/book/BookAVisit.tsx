@@ -8,6 +8,7 @@ import MarketingConsent, { MARKETING_CONSENT_TEXT } from "../marketing/Marketing
 import { trackConversion } from "../../../lib/ads";
 import { closedDates, isAllDay } from "../../../lib/closures";
 import ClosureNotice from "../marketing/ClosureNotice";
+import { SHOWROOM_OPEN, SHOWROOM_OPENING } from "../../../lib/flags";
 
 // Book-a-Visit flow (adapted from the Claude Design, on the OnWood theme):
 // 01 purpose -> 02 pick a day (calendar, availability from open hours) + time
@@ -106,9 +107,9 @@ export default function BookAVisit({ business }: { business: Business | null }) 
   const pad2 = (n: number) => String(n).padStart(2, "0");
   const fmtHour = (hr: number) => `${hr % 12 || 12}${hr < 12 ? "am" : "pm"}`;
 
-  const passDate = date ? date.toLocaleDateString("en-AU", { weekday: "short", day: "numeric", month: "short" }) : "—";
-  const passTime = slot ? fmt(slot) : "—";
-  const passType = purpose ? PURPOSES.find((p) => p.key === purpose)?.name ?? "Visit" : "—";
+  const passDate = date ? date.toLocaleDateString("en-AU", { weekday: "short", day: "numeric", month: "short" }) : "-";
+  const passTime = slot ? fmt(slot) : "-";
+  const passType = purpose ? PURPOSES.find((p) => p.key === purpose)?.name ?? "Visit" : "-";
   const ready = !!(purpose && date && slot && name.trim() && /.+@.+\..+/.test(email));
 
   const monthLabel = new Date(month.y, month.m, 1).toLocaleDateString("en-AU", { month: "long", year: "numeric" });
@@ -174,7 +175,9 @@ export default function BookAVisit({ business }: { business: Business | null }) 
           Come see it in person.
         </h1>
         <p style={{ color: "#5a6067", fontSize: 15.5, maxWidth: 560, marginTop: 12, lineHeight: 1.6 }}>
-          Over 400 tiles on display at our Baringa showroom. Pick a time that suits and we'll have the space ready for you.
+          {SHOWROOM_OPEN
+            ? "Over 400 tiles on display at our Baringa showroom. Pick a time that suits and we'll have the space ready for you."
+            : `Our Baringa showroom opens on ${SHOWROOM_OPENING.label}, and until then visits are by appointment. Pick a time that suits and we'll have the space ready for you.`}
         </p>
         <ClosureNotice closures={business?.closures} style={{ marginTop: 14, maxWidth: 560 }} />
       </div>

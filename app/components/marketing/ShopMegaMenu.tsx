@@ -236,6 +236,8 @@ export default function ShopMegaMenu({
                   key={active.focusSlug}
                   src={rs(active.focusImage, 828)}
                   alt={active.focusName ?? active.label}
+                  // the panel is closed (and hidden on phones) at first: no <head> preload on every page
+                  loading="lazy"
                   style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", animation: "owMegaFade .5s ease" }}
                 />
               </Link>

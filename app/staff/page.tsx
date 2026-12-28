@@ -3,7 +3,7 @@ import Image from "next/image";
 import StaffLoginForm from "./StaffLoginForm";
 
 export const metadata: Metadata = {
-  title: "Staff Login - OnWood Tiles",
+  title: "Staff Login",
   robots: { index: false, follow: false },
 };
 

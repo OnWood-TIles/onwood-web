@@ -7,9 +7,10 @@ import CountUp from "../components/ui/CountUp";
 import { getBusiness, listRanges, liveProductCount, type WebsiteRange } from "../../lib/onbase/client";
 import { showroomAddress, WHY_HERO_PICKS, OWNER_PHOTOS, SHOWROOM_PHOTOS } from "../../lib/content";
 import { rs } from "../../lib/rs";
+import { SHOWROOM_OPEN, SHOWROOM_OPENING } from "../../lib/flags";
 
 export const metadata: Metadata = {
-  title: "Why OnWood Tiles",
+  title: { absolute: "Why OnWood Tiles" },
   description:
     "We don't just sell tiles - we help you get the whole room right. A curated Sunshine Coast tile range, honest advice, and the finishing details to match, from our Baringa showroom.",
   alternates: { canonical: "https://onwoodtiles.com.au/why" },
@@ -313,12 +314,17 @@ export default async function WhyPage() {
                     <div style={{ fontWeight: 800, fontSize: 12, letterSpacing: ".08em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 4 }}>Showroom</div>
                     <div>{addr}</div>
                   </div>
-                  {business?.openHoursSummary && (
+                  {!SHOWROOM_OPEN ? (
+                    <div>
+                      <div style={{ fontWeight: 800, fontSize: 12, letterSpacing: ".08em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 4 }}>Opening</div>
+                      <div>{SHOWROOM_OPENING.label}, by appointment until then</div>
+                    </div>
+                  ) : business?.openHoursSummary ? (
                     <div>
                       <div style={{ fontWeight: 800, fontSize: 12, letterSpacing: ".08em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 4 }}>Open</div>
                       <div>{business.openHoursSummary}</div>
                     </div>
-                  )}
+                  ) : null}
                 </div>
               </Reveal>
               <Reveal delay={0.2}>
@@ -341,7 +347,7 @@ export default async function WhyPage() {
             </Reveal>
             <Reveal delay={0.06}>
               <p style={{ fontSize: 17, lineHeight: 1.65, margin: "16px auto 30px", maxWidth: 520, color: "rgba(255,246,238,.9)" }}>
-                Pop into the Baringa showroom, bring your photos, and let&rsquo;s get your whole room right.
+                {SHOWROOM_OPEN ? "Pop into the Baringa showroom" : "Book a visit to the Baringa showroom"}, bring your photos, and let&rsquo;s get your whole room right.
               </p>
             </Reveal>
             <Reveal delay={0.12}>

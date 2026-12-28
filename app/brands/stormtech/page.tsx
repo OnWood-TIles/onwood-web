@@ -4,6 +4,7 @@ import MarketingNav from "../../components/marketing/MarketingNav";
 import MarketingFooter from "../../components/marketing/MarketingFooter";
 import { SHOP, showroomAddress } from "../../../lib/content";
 import { listRanges, type WebsiteRange } from "../../../lib/onbase/client";
+import { DEFAULT_OG_IMAGES } from "../../../lib/seo";
 
 // Brand page for Stormtech drains (316 stainless). The drains are built on our own product pages
 // (DrainBuilder: made to length, live prices, add to cart), the square floor wastes picked like any
@@ -26,6 +27,7 @@ export const metadata: Metadata = {
     description: "Build a made-to-length Stormtech linear drain online, with live prices, and order it from OnWood Tiles.",
     url: URL_,
     type: "website",
+    images: DEFAULT_OG_IMAGES,
   },
 };
 

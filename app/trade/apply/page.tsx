@@ -4,7 +4,7 @@ import MarketingFooter from "../../components/marketing/MarketingFooter";
 import TradeApplyForm from "./TradeApplyForm";
 
 export const metadata: Metadata = {
-  title: "Become a Trade Partner | OnWood Tiles",
+  title: "Become a Trade Partner",
   description:
     "Apply for a trade account with OnWood Tiles. Trade pricing, priority ordering and a Sunshine Coast partner for builders, tilers, designers and developers.",
   robots: { index: false, follow: false },

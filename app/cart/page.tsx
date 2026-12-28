@@ -6,7 +6,7 @@ import CartClient from "./CartClient";
 
 // Personalised page - no SEO value, keep it out of the index.
 export const metadata: Metadata = {
-  title: "Your cart | OnWood Tiles",
+  title: "Your cart",
   robots: { index: false, follow: false },
 };
 
