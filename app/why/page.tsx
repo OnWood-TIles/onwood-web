@@ -287,7 +287,7 @@ export default async function WhyPage() {
         <section style={{ maxWidth: 1240, margin: "0 auto", padding: "96px 40px 40px" }}>
           <div className="wy-showroom">
             <Reveal>
-              <Niche src={rs(SHOWROOM_PHOTOS.cornerDay.src, 1080)} alt={SHOWROOM_PHOTOS.cornerDay.alt} pos="58% 50%" radius="220px 22px 220px 22px" minH="clamp(300px,34vw,420px)" />
+              <Niche src={rs(SHOWROOM_PHOTOS.cornerDusk.src, 1080)} alt={SHOWROOM_PHOTOS.cornerDusk.alt} pos="58% 50%" radius="220px 22px 220px 22px" minH="clamp(300px,34vw,420px)" />
             </Reveal>
             <div>
               <Reveal><div style={eyebrow}>Step inside</div></Reveal>
