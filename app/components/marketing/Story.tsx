@@ -40,10 +40,10 @@ const pStyle: React.CSSProperties = {
   margin: "0 0 18px",
 };
 
+// Size lives in Story.module.css (.statNum) so phones can step it down.
 const statNumStyle: React.CSSProperties = {
   fontFamily: "var(--font-archivo)",
   fontWeight: 900,
-  fontSize: "clamp(34px,4vw,52px)",
   color: "var(--accent)",
 };
 
@@ -117,7 +117,7 @@ export default async function Story() {
               const isPostcode = (stat as { isPostcode?: boolean }).isPostcode;
               return (
                 <Reveal key={stat.label} delay={0.2 + i * 0.06}>
-                  <div style={statNumStyle}>
+                  <div className={styles.statNum} style={statNumStyle}>
                     {isPostcode ? (
                       // Postcode: render as-is (no thousands comma, no count-up
                       // easing that would read like a quantity).
