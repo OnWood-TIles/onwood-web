@@ -17,7 +17,7 @@ import { SPECIALS_ENABLED } from "../../lib/flags";
 export const metadata: Metadata = {
   title: "Specials",
   description:
-    "OnWood Tiles specials on Aspect, Arco, Norcia, Sirolo and Relic tiles and selected tiling tools. Buy online with delivery, or pick up free from Baringa.",
+    "OnWood Tiles specials on Arco, Norcia and Sirolo tiles and selected tiling tools. Buy online with delivery, or pick up free from Baringa.",
   alternates: { canonical: "https://onwoodtiles.com.au/specials" },
 };
 
