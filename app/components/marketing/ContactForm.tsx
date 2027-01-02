@@ -5,7 +5,7 @@ import MarketingConsent, { MARKETING_CONSENT_TEXT } from "./MarketingConsent";
 import { trackConversion } from "../../../lib/ads";
 
 // Generic "send us a message" form. POSTs {name,email,phone,message} to the
-// existing /api/enquiry endpoint (emails the shop inbox + adds to OnConnect).
+// existing /api/enquiry endpoint (emails the shop inbox + sends it to OnWood HQ).
 // Shows an inline success card on send, a friendly error otherwise.
 
 const field: React.CSSProperties = {
@@ -41,8 +41,9 @@ const label: React.CSSProperties = {
 };
 
 // `defaultMessage` pre-fills the message box (e.g. an "Enquire about X" link from
-// a product page). It stays fully editable - it's just the starting text.
-export default function ContactForm({ defaultMessage }: { defaultMessage?: string }) {
+// a product page). It stays fully editable - it's just the starting text. `product` is that
+// product's name, passed on so OnWood HQ can link it to the enquiry.
+export default function ContactForm({ defaultMessage, product }: { defaultMessage?: string; product?: string }) {
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
   const [sentEmail, setSentEmail] = useState(""); // echoed back so a typo is visible
@@ -64,7 +65,7 @@ export default function ContactForm({ defaultMessage }: { defaultMessage?: strin
       const res = await fetch("/api/enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, phone, message, company, marketingConsent: consent, consentText: MARKETING_CONSENT_TEXT }),
+        body: JSON.stringify({ name, email, phone, message, company, product, marketingConsent: consent, consentText: MARKETING_CONSENT_TEXT }),
       });
       const json = await res.json();
       if (res.ok && json.ok) {

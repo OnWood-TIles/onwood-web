@@ -4,16 +4,18 @@ import nodemailer from "nodemailer";
 import { line, text, maskEmail } from "../../../lib/formInput";
 
 // Contact-form handler. Unlike signups, an enquiry must NEVER be silently lost
-// (red-team B9): we DOUBLE-WRITE - email the enquiry to the shop inbox (the
-// reliable backstop) AND add the person to OnConnect. We only return an error
-// if BOTH channels fail, so the visitor knows to call instead.
+// (red-team B9): we DOUBLE-WRITE - send it to OnWood HQ (Website enquiries + the
+// bell, where staff choose to add a customer card, an enquiry and, only if they
+// confirm, OnConnect) AND email the shop inbox (the reliable backstop). We only
+// return an error if BOTH fail, so the visitor knows to call instead. Nobody is
+// added to OnConnect automatically from here (Reagan 2027-01-02): their consent
+// (or not) travels with the enquiry so HQ can log it when staff add them.
 export const runtime = "nodejs";
 
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 const ONBASE_API_URL = process.env.ONBASE_API_URL || "https://hq.onwoodtiles.com.au";
 const ONBASE_API_KEY = process.env.ONBASE_API_KEY;
-const ENQUIRY_TAG = process.env.ONBASE_ENQUIRY_TAG || "Website Enquiry";
 
 const ZOHO_USER = process.env.ZOHO_SMTP_USER || "sales@onwoodtiles.com.au";
 const ZOHO_PASS = process.env.ZOHO_SMTP_PASS;
@@ -39,7 +41,8 @@ export async function POST(request: Request) {
   let name = "",
     email = "",
     phone = "",
-    message = "";
+    message = "",
+    product = "";
   let marketingConsent = false;
   let consentText: string | undefined;
   try {
@@ -52,6 +55,7 @@ export async function POST(request: Request) {
     email = line(b.email, 160);
     phone = line(b.phone, 40);
     message = text(b.message, 5000);
+    product = line(b.product, 160);
     marketingConsent = b.marketingConsent === true;
     consentText = text(b.consentText, 600) || undefined;
   } catch {
@@ -65,18 +69,34 @@ export async function POST(request: Request) {
     );
   }
 
-  const parts = name.split(/\s+/).filter(Boolean);
-  const firstName = parts[0] || undefined;
-  const lastName = parts.length > 1 ? parts.slice(1).join(" ") : undefined;
-
   const consentIp = (request.headers.get("x-forwarded-for")?.split(",")[0] || request.headers.get("x-real-ip") || "").trim() || undefined;
-  const tags = [ENQUIRY_TAG, "Website Lead"];
-  if (marketingConsent) tags.push("Marketing");
 
   let emailed = false;
-  let crmed = false;
+  let storedId: string | null = null;
 
-  // 1) Email the shop inbox (primary, reliable backstop).
+  // 1) OnWood HQ: the enquiry to add from (customer, enquiry, OnConnect) + the bell. Fail-open.
+  if (ONBASE_API_KEY) {
+    try {
+      const res = await fetch(`${ONBASE_API_URL}/api/v1/website/enquiries`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${ONBASE_API_KEY}`,
+        },
+        body: JSON.stringify({
+          name, email, phone: phone || null, message, productName: product || null, page: "onwoodtiles.com.au/contact",
+          marketingConsent, consentText: marketingConsent ? consentText ?? null : null, consentIp: consentIp ?? null,
+        }),
+      });
+      const j = (await res.json().catch(() => ({}))) as { id?: string };
+      if (res.ok && j.id) storedId = j.id;
+      else console.error(`[enquiry] HQ ${res.status} for ${maskEmail(email)}`);
+    } catch (err) {
+      console.error(`[enquiry] HQ failed for ${maskEmail(email)}:`, err);
+    }
+  }
+
+  // 2) Email the shop inbox (the reliable backstop).
   if (ZOHO_PASS) {
     try {
       const transporter = nodemailer.createTransport({
@@ -94,8 +114,13 @@ export async function POST(request: Request) {
 <p><strong>Name:</strong> ${esc(name)}</p>
 <p><strong>Email:</strong> ${esc(email)}</p>
 ${phone ? `<p><strong>Phone:</strong> ${esc(phone)}</p>` : ""}
+${product ? `<p><strong>About:</strong> ${esc(product)}</p>` : ""}
 <p><strong>Message:</strong></p>
-<p>${esc(message).replace(/\n/g, "<br>")}</p>`,
+<p>${esc(message).replace(/\n/g, "<br>")}</p>
+<p style="color:#8a959b;font-size:13px">Mailing list: ${marketingConsent ? "ticked the box to hear from us" : "didn't tick the box"}.</p>
+${storedId
+  ? `<p><a href="${ONBASE_API_URL}/website-enquiries?open=${storedId}">Add them to OnWood HQ</a> (customer, enquiry, OnConnect)</p>`
+  : `<p style="color:#b45309;font-size:13px">This one didn't reach OnWood HQ, so add them there by hand if you need to.</p>`}`,
       });
       emailed = true;
     } catch (err) {
@@ -103,27 +128,7 @@ ${phone ? `<p><strong>Phone:</strong> ${esc(phone)}</p>` : ""}
     }
   }
 
-  // 2) Add to OnConnect (secondary; fails-open).
-  if (ONBASE_API_KEY) {
-    try {
-      const res = await fetch(`${ONBASE_API_URL}/api/v1/onconnect/contacts`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${ONBASE_API_KEY}`,
-        },
-        body: JSON.stringify({ email, firstName, lastName, phone, tags, marketingConsent, consentText, consentSource: "Contact / enquiry form (onwoodtiles.com.au/contact)", consentIp }),
-      });
-      crmed = res.ok;
-      if (!res.ok) {
-        console.error(`[enquiry] OnConnect ${res.status} for ${maskEmail(email)}`);
-      }
-    } catch (err) {
-      console.error(`[enquiry] OnConnect failed for ${maskEmail(email)}:`, err);
-    }
-  }
-
-  if (!emailed && !crmed) {
+  if (!emailed && !storedId) {
     return NextResponse.json(
       {
         ok: false,

@@ -99,7 +99,7 @@ ${build.trim().slice(0, 1500)}`
         {/* ── Form + quick-reach ───────────────────────────────── */}
         <section style={{ maxWidth: 1240, margin: "0 auto", padding: "48px 40px 20px" }}>
           <div className="ct-grid">
-            <Reveal><ContactForm defaultMessage={prefill} /></Reveal>
+            <Reveal><ContactForm defaultMessage={prefill} product={product?.trim() || undefined} /></Reveal>
             <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
               <Reveal delay={0.06}>
                 <h2 style={{ fontFamily: "var(--font-archivo)", fontWeight: 800, fontSize: 22, letterSpacing: "-.01em", margin: "4px 0 4px" }}>Reach us quickly</h2>

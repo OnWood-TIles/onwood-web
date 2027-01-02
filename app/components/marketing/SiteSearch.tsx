@@ -20,7 +20,9 @@ function Magnifier({ size = 18 }: { size?: number }) {
   );
 }
 
-export default function SiteSearch({ variant = "icon" }: { variant?: "icon" | "mobile" }) {
+// variant: "icon" = the round button in the desktop nav, "bar" = the square one in the phone top bar (beside
+// call and the menu), "mobile" = the full-width button inside the phone menu.
+export default function SiteSearch({ variant = "icon" }: { variant?: "icon" | "bar" | "mobile" }) {
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
   const [res, setRes] = useState<Res>(EMPTY);
@@ -102,8 +104,8 @@ export default function SiteSearch({ variant = "icon" }: { variant?: "icon" | "m
 
   return (
     <>
-      {variant === "icon" ? (
-        <button type="button" aria-label="Search the website" onClick={() => setOpen(true)} className="ss-trigger">
+      {variant === "icon" || variant === "bar" ? (
+        <button type="button" aria-label="Search the website" onClick={() => setOpen(true)} className={variant === "bar" ? "ss-btrigger" : "ss-trigger"}>
           <Magnifier />
         </button>
       ) : (
@@ -153,6 +155,9 @@ export default function SiteSearch({ variant = "icon" }: { variant?: "icon" | "m
 const css = `
 .ss-trigger{display:grid;place-items:center;width:38px;height:38px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;margin-left:2px}
 .ss-trigger:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.ss-btrigger{display:grid;place-items:center;width:42px;height:42px;padding:0;border-radius:11px;border:1px solid var(--line);background:color-mix(in oklab,var(--surface) 70%,transparent);color:var(--ink);cursor:pointer}
+.ss-btrigger:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+@media(max-width:360px){.ss-btrigger{width:38px;height:38px}}
 .ss-mtrigger{display:inline-flex;align-items:center;gap:10px;width:100%;justify-content:center;padding:13px 18px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-family:inherit;font-weight:700;font-size:16px;cursor:pointer}
 .ss-overlay{position:fixed;inset:0;z-index:400;background:rgba(16,26,32,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;justify-content:center;padding:12vh 16px 16px;animation:ssfade .15s ease}
 @keyframes ssfade{from{opacity:0}to{opacity:1}}

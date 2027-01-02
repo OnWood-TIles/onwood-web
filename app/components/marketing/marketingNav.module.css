@@ -44,8 +44,13 @@
   width: 42px;
   height: 42px;
   border-radius: 11px;
-  margin: 0 8px 0 auto;
+  margin: 0 8px 0 0;
   background: color-mix(in oklab, var(--surface) 70%, transparent);
+}
+/* Search in the phone top bar (Reagan 2027-01-02: it was only inside the menu). Pushes the three buttons right. */
+.searchMobile {
+  display: none;
+  margin: 0 8px 0 auto;
 }
 
 /* Full-screen mobile menu: covers the viewport under the fixed header, with big
@@ -132,6 +137,26 @@
   }
   .callBtnMobile {
     display: grid;
+  }
+  .searchMobile {
+    display: block;
+  }
+}
+/* The smallest phones: a 16px side gutter and slightly smaller buttons so the logo keeps its room
+   (the header's padding is inline, hence !important). */
+@media (max-width: 360px) {
+  .header {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+  .burger,
+  .callBtnMobile {
+    width: 38px;
+    height: 38px;
+  }
+  .callBtnMobile,
+  .searchMobile {
+    margin-right: 6px;
   }
 }
 @media (min-width: 861px) {
