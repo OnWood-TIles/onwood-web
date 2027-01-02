@@ -2,15 +2,15 @@ import { NextResponse } from "next/server";
 import { checkRateLimit, canEmailVisitor, RL_FORM } from "../../../lib/rateLimit";
 import { line, text, maskEmail } from "../../../lib/formInput";
 import nodemailer from "nodemailer";
+import { sendToHq, hqAddLinkHtml, mailingListHtml, requestIp } from "../../../lib/hqEnquiry";
 
 export const runtime = "nodejs";
 
-// "Email me my saved selections" lead capture. Same shape as /api/calculator:
-// add to OnConnect (tagged), email the customer their board, notify the
-// showroom. Fails open.
+// "Email me my saved selections". Same shape as /api/calculator: send it to OnWood
+// HQ's Website enquiries (the bell + the Add window; nobody is added to OnConnect
+// or Customers from here), email the customer their board, notify the showroom.
+// Fails open.
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-const ONBASE_API_URL = process.env.ONBASE_API_URL || "https://hq.onwoodtiles.com.au";
-const ONBASE_API_KEY = process.env.ONBASE_API_KEY;
 
 const ZOHO_SMTP_USER = process.env.ZOHO_SMTP_USER || "sales@onwoodtiles.com.au";
 const ZOHO_SMTP_PASS = process.env.ZOHO_SMTP_PASS;
@@ -51,29 +51,21 @@ export async function POST(request: Request) {
         .map((x) => ({ name: line(x.name, 120), colour: line(x.colour, 120) || undefined, href: x.href }))
     : [];
 
-  const parts = name.split(/\s+/).filter(Boolean);
-  const firstName = parts[0] || undefined;
-  const lastName = parts.length > 1 ? parts.slice(1).join(" ") : undefined;
+  const firstName = name.split(/\s+/).filter(Boolean)[0] || undefined;
 
   const marketingConsent = b.marketingConsent === true;
   const consentText = text(b.consentText, 600) || undefined;
-  const consentIp = (request.headers.get("x-forwarded-for")?.split(",")[0] || request.headers.get("x-real-ip") || "").trim() || undefined;
 
-  const tags = ["Saved Board", "Website Lead"];
-  if (marketingConsent) tags.push("Marketing");
-
-  if (ONBASE_API_KEY) {
-    try {
-      const res = await fetch(`${ONBASE_API_URL}/api/v1/onconnect/contacts`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${ONBASE_API_KEY}` },
-        body: JSON.stringify({ email, firstName, lastName, phone: phone || undefined, tags, marketingConsent, consentText, consentSource: "Saved tiles / wishlist (onwoodtiles.com.au/saved)", consentIp }),
-      });
-      if (!res.ok) console.error(`[wishlist] OnConnect ${res.status} for ${maskEmail(email)}: ${await res.text().catch(() => "")}`);
-    } catch (err) { console.error(`[wishlist] OnConnect failed for ${maskEmail(email)}:`, err); }
-  } else {
-    console.error(`[wishlist] ONBASE_API_KEY not set — lead not forwarded. Email: ${maskEmail(email)}`);
-  }
+  const storedId = await sendToHq({
+    form: "SAVED_TILES", name: name || email, email, phone: phone || null, page: "onwoodtiles.com.au/saved",
+    message: [
+      `Emailed themselves ${items.length === 1 ? "1 saved tile" : `${items.length} saved tiles`}:`,
+      ...items.map((i) => `- ${i.name}${i.colour ? ` (${i.colour})` : ""}: ${SITE.replace(/^https?:\/\//, "")}${i.href}`),
+    ].join("\n"),
+    productName: items.length === 1 ? items[0].name : null,
+    tags: ["Saved Board", "Website Lead"],
+    marketingConsent, consentText, consentIp: requestIp(request),
+  }, "wishlist");
 
   if (ZOHO_SMTP_PASS) {
     try {
@@ -86,7 +78,8 @@ export async function POST(request: Request) {
           <h2 style="margin:0 0 8px">New saved-tiles lead</h2>
           <p style="margin:0 0 8px"><strong>${esc(name || "(no name)")}</strong> &middot; ${esc(email)}${phone ? " &middot; " + esc(phone) : ""}</p>
           <ul style="margin:8px 0;padding-left:18px">${list || "<li>(none)</li>"}</ul>
-          <p style="margin:8px 0 0;color:#8a959b">Tags: ${esc(tags.join(", "))}</p></div>`,
+          ${mailingListHtml(marketingConsent)}
+          ${hqAddLinkHtml(storedId)}</div>`,
       });
     } catch (err) { console.error(`[wishlist] email failed for ${maskEmail(email)}:`, err); }
   }

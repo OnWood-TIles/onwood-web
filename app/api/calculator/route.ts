@@ -2,16 +2,15 @@ import { NextResponse } from "next/server";
 import { checkRateLimit, canEmailVisitor, RL_FORM } from "../../../lib/rateLimit";
 import { line, text, num, maskEmail } from "../../../lib/formInput";
 import nodemailer from "nodemailer";
+import { sendToHq, hqAddLinkHtml, mailingListHtml, requestIp } from "../../../lib/hqEnquiry";
 
 export const runtime = "nodejs";
 
-// Tile-calculator lead capture. Mirrors /api/subscribe: add the person to
-// OnConnect (tagged with bucketed project context so the list is segmentable),
+// Tile-calculator "email me my estimate": send it to OnWood HQ's Website enquiries
+// (the bell + the Add window; nobody is added to OnConnect or Customers from here),
 // email them their estimate, and notify the showroom. Everything fails open -
-// a CRM/mail hiccup must never lose the lead or error the user.
+// an HQ/mail hiccup must never lose the lead or error the user.
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-const ONBASE_API_URL = process.env.ONBASE_API_URL || "https://hq.onwoodtiles.com.au";
-const ONBASE_API_KEY = process.env.ONBASE_API_KEY;
 
 const ZOHO_SMTP_USER = process.env.ZOHO_SMTP_USER || "sales@onwoodtiles.com.au";
 const ZOHO_SMTP_PASS = process.env.ZOHO_SMTP_PASS;
@@ -46,44 +45,31 @@ export async function POST(request: Request) {
   const boxes = typeof b.boxes === "number" ? Math.round(num(b.boxes, 0, 100_000, 0)) : null;
   const cost = typeof b.cost === "number" ? num(b.cost, 0, 10_000_000, 0) : null;
 
-  const parts = name.split(/\s+/).filter(Boolean);
-  const firstName = parts[0] || undefined;
-  const lastName = parts.length > 1 ? parts.slice(1).join(" ") : undefined;
+  const firstName = name.split(/\s+/).filter(Boolean)[0] || undefined;
 
   // Marketing consent (express, from the unticked checkbox) + audit data.
   const marketingConsent = b.marketingConsent === true;
   const consentText = text(b.consentText, 600) || undefined;
-  const consentIp = (request.headers.get("x-forwarded-for")?.split(",")[0] || request.headers.get("x-real-ip") || "").trim() || undefined;
 
-  // Everyone is captured (fail-open); only consenters get "Marketing" + a subscribed
-  // status. OnConnect defaults new contacts to unsubscribed unless marketingConsent.
-  const tags = ["Tile Calculator", "Website Lead"];
-  if (marketingConsent) tags.push("Marketing");
+  const lines: [string, string][] = [
+    ["Total area", `${totalArea.toFixed(2)} m²`],
+    [`With ${wastage}% wastage`, `${toOrder.toFixed(2)} m²`],
+    ...(boxes != null ? ([["Boxes to order", `${boxes}`]] as [string, string][]) : []),
+    ...(cost != null ? ([["Rough supply cost", `$${money(cost)}`]] as [string, string][]) : []),
+  ];
 
-  // 1) OnConnect contact (fail-open).
-  if (ONBASE_API_KEY) {
-    try {
-      const res = await fetch(`${ONBASE_API_URL}/api/v1/onconnect/contacts`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${ONBASE_API_KEY}` },
-        body: JSON.stringify({ email, firstName, lastName, phone: phone || undefined, tags, marketingConsent, consentText, consentSource: "Tile Calculator (onwoodtiles.com.au/calculator)", consentIp }),
-      });
-      if (!res.ok) console.error(`[calculator] OnConnect ${res.status} for ${maskEmail(email)}: ${await res.text().catch(() => "")}`);
-    } catch (err) { console.error(`[calculator] OnConnect failed for ${maskEmail(email)}:`, err); }
-  } else {
-    console.error(`[calculator] ONBASE_API_KEY not set — lead not forwarded. Email: ${maskEmail(email)}`);
-  }
+  // 1) OnWood HQ Website enquiries + the bell (fail-open).
+  const storedId = await sendToHq({
+    form: "CALCULATOR", name: name || email, email, phone: phone || null, page: "onwoodtiles.com.au/calculator",
+    message: [roomType ? `Tiling: ${roomType}` : "", ...lines.map(([k, v]) => `${k}: ${v}`)].filter(Boolean).join("\n"),
+    tags: ["Tile Calculator", "Website Lead"],
+    marketingConsent, consentText, consentIp: requestIp(request),
+  }, "calculator");
 
   // 2) Emails (fail-open; dormant until ZOHO_SMTP_PASS is set).
   if (ZOHO_SMTP_PASS) {
     try {
       const t = nodemailer.createTransport({ host: ZOHO_SMTP_HOST, port: ZOHO_SMTP_PORT, secure: ZOHO_SMTP_PORT === 465, auth: { user: ZOHO_SMTP_USER, pass: ZOHO_SMTP_PASS } });
-      const lines: [string, string][] = [
-        ["Total area", `${totalArea.toFixed(2)} m²`],
-        [`With ${wastage}% wastage`, `${toOrder.toFixed(2)} m²`],
-        ...(boxes != null ? ([["Boxes to order", `${boxes}`]] as [string, string][]) : []),
-        ...(cost != null ? ([["Rough supply cost", `$${money(cost)}`]] as [string, string][]) : []),
-      ];
       // Customer estimate (skipped if this address has already had several today)
       if (canEmailVisitor(email)) await t.sendMail({ from: MAIL_FROM, to: email, subject: "Your tile estimate - OnWood Tiles", html: estimateHtml(firstName, lines, roomType) });
       // Showroom lead notification
@@ -94,7 +80,8 @@ export async function POST(request: Request) {
           <p style="margin:0 0 4px"><strong>${esc(name || "(no name)")}</strong> &middot; ${esc(email)}${phone ? " &middot; " + esc(phone) : ""}</p>
           ${roomType ? `<p style="margin:0 0 8px">Tiling: ${esc(roomType)}</p>` : ""}
           <ul style="margin:8px 0;padding-left:18px">${lines.map(([k, v]) => `<li>${esc(k)}: <strong>${esc(v)}</strong></li>`).join("")}</ul>
-          <p style="margin:8px 0 0;color:#8a959b">Tags: ${esc(tags.join(", "))}</p></div>`,
+          ${mailingListHtml(marketingConsent)}
+          ${hqAddLinkHtml(storedId)}</div>`,
       });
     } catch (err) { console.error(`[calculator] email failed for ${maskEmail(email)}:`, err); }
   }

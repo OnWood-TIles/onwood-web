@@ -2,16 +2,15 @@ import { NextResponse } from "next/server";
 import { checkRateLimit, canEmailVisitor, RL_FORM } from "../../../lib/rateLimit";
 import { line, text, maskEmail } from "../../../lib/formInput";
 import nodemailer from "nodemailer";
+import { sendToHq, hqAddLinkHtml, mailingListHtml, requestIp } from "../../../lib/hqEnquiry";
 
 export const runtime = "nodejs";
 
-// Showroom "notify me when you open" + trade-partner early-access capture. Adds the
-// person to OnConnect (tagged so you can work the list on opening day) and emails the
-// shop. Same consent rules as the other forms: captured either way, only marketed to
-// if they tick the box. Fails open — a CRM/mail hiccup must never lose a lead.
+// Showroom "notify me when you open" + trade-partner early-access capture. Sends it to
+// OnWood HQ's Website enquiries (the bell + the Add window, with the OnConnect tags to
+// work the list on opening day; nobody is added to OnConnect or Customers from here)
+// and emails the shop. Fails open: an HQ/mail hiccup must never lose a lead.
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-const ONBASE_API_URL = process.env.ONBASE_API_URL || "https://hq.onwoodtiles.com.au";
-const ONBASE_API_KEY = process.env.ONBASE_API_KEY;
 const ZOHO_USER = process.env.ZOHO_SMTP_USER || "sales@onwoodtiles.com.au";
 const ZOHO_PASS = process.env.ZOHO_SMTP_PASS;
 const ZOHO_HOST = process.env.ZOHO_SMTP_HOST || "smtp.zoho.com.au";
@@ -36,30 +35,22 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "Please add your name and a valid email." }, { status: 400 });
   }
 
-  const parts = name.split(/\s+/).filter(Boolean);
-  const firstName = parts[0] || undefined;
-  const lastName = parts.length > 1 ? parts.slice(1).join(" ") : undefined;
+  const firstName = name.split(/\s+/).filter(Boolean)[0] || undefined;
 
   const marketingConsent = b.marketingConsent === true;
   const consentText = text(b.consentText, 600) || undefined;
-  const consentIp = (request.headers.get("x-forwarded-for")?.split(",")[0] || request.headers.get("x-real-ip") || "").trim() || undefined;
   const tags = ["Showroom Interest", "Website Lead"];
   if (trade) tags.push("Trade Partner Early Access");
-  if (marketingConsent) tags.push("Marketing");
 
-  // 1) OnConnect contact (primary — this is the whole point: build the opening-day list).
-  if (ONBASE_API_KEY) {
-    try {
-      const res = await fetch(`${ONBASE_API_URL}/api/v1/onconnect/contacts`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${ONBASE_API_KEY}` },
-        body: JSON.stringify({ email, firstName, lastName, phone: phone || undefined, businessName: businessName || undefined, tags, marketingConsent, consentText, consentSource: "Showroom interest (onwoodtiles.com.au/showroom)", consentIp }),
-      });
-      if (!res.ok) console.error(`[showroom] OnConnect ${res.status} for ${maskEmail(email)}: ${await res.text().catch(() => "")}`);
-    } catch (err) { console.error(`[showroom] OnConnect failed for ${maskEmail(email)}:`, err); }
-  } else {
-    console.error(`[showroom] ONBASE_API_KEY not set — lead not forwarded. Email: ${maskEmail(email)}`);
-  }
+  // 1) OnWood HQ Website enquiries + the bell.
+  const storedId = await sendToHq({
+    form: "SHOWROOM", name, email, phone: phone || null, company: businessName || null, page: "onwoodtiles.com.au/showroom",
+    message: [
+      "Asked to be emailed when the showroom opens.",
+      trade ? `Also wants Trade Partner early access${businessName ? ` for ${businessName}` : ""}.` : "",
+    ].filter(Boolean).join("\n"),
+    tags, marketingConsent, consentText, consentIp: requestIp(request),
+  }, "showroom");
 
   // 2) Notify the shop (best-effort).
   if (ZOHO_PASS) {
@@ -73,7 +64,8 @@ export async function POST(request: Request) {
 <p><strong>Email:</strong> ${esc(email)}</p>
 ${phone ? `<p><strong>Phone:</strong> ${esc(phone)}</p>` : ""}
 ${trade ? `<p><strong>Trade Partner early access:</strong> YES${businessName ? ` — ${esc(businessName)}` : ""}</p>` : ""}
-<p style="color:#8a959b;font-size:13px">Tags: ${esc(tags.join(", "))}. Marketing consent: ${marketingConsent ? "GIVEN" : "not given"}.</p>`,
+${mailingListHtml(marketingConsent)}
+${hqAddLinkHtml(storedId)}`,
       });
     } catch (err) { console.error(`[showroom] shop email failed for ${maskEmail(email)}:`, err); }
   }

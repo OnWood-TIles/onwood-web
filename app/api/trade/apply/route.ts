@@ -6,9 +6,9 @@ import nodemailer from "nodemailer";
 export const runtime = "nodejs";
 
 // Trade-partner application. Sends it to OnWood HQ for review (Trade applications: approve or decline,
-// rings the bell), emails the showroom the details and adds the person to OnConnect (tagged "Trade
-// Application"). Same consent rules as the other forms: captured either way, only subscribed to marketing
-// if they tick the box (business addresses aren't exempt under the Spam Act). Fails open.
+// rings the bell) and emails the showroom the details. Added to OnConnect (tagged "Trade Application") ONLY
+// if they tick the box to hear from us (Reagan 2027-01-02; business addresses aren't exempt under the Spam
+// Act); approving them in OnWood HQ adds them there too. Fails open.
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const ONBASE_API_URL = process.env.ONBASE_API_URL || "https://hq.onwoodtiles.com.au";
 const ONBASE_API_KEY = process.env.ONBASE_API_KEY;
@@ -45,8 +45,7 @@ export async function POST(request: Request) {
   const marketingConsent = b.marketingConsent === true;
   const consentText = text(b.consentText, 600) || undefined;
   const consentIp = (request.headers.get("x-forwarded-for")?.split(",")[0] || request.headers.get("x-real-ip") || "").trim() || undefined;
-  const tags = ["Trade Application", "Website Lead"];
-  if (marketingConsent) tags.push("Marketing");
+  const tags = ["Trade Application", "Website Lead", "Marketing"];
 
   let emailed = false;
   let stored = false;
@@ -88,8 +87,8 @@ ${stored ? `<p><a href="${ONBASE_API_URL}/trade-applications">Approve or decline
     } catch (err) { console.error(`[trade-apply] email failed for ${maskEmail(email)}:`, err); }
   }
 
-  // 3) OnConnect contact (fail-open).
-  if (ONBASE_API_KEY) {
+  // 3) OnConnect contact (fail-open), only when they ticked the box.
+  if (ONBASE_API_KEY && marketingConsent) {
     try {
       const res = await fetch(`${ONBASE_API_URL}/api/v1/onconnect/contacts`, {
         method: "POST",
@@ -108,7 +107,7 @@ ${stored ? `<p><a href="${ONBASE_API_URL}/trade-applications">Approve or decline
         from: MAIL_FROM, to: email, subject: "We've received your trade application - OnWood Tiles",
         html: `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.7;color:#20303a">
 <p>Hi ${esc(firstName || "there")},</p>
-<p>Thanks for applying for a Trade Partner account with OnWood Tiles. We've received your details for <strong>${esc(businessName)}</strong> We review every application personally and will be in touch within one business day.</p>
+<p>Thanks for applying for a Trade Partner account with OnWood Tiles. We've received your details for <strong>${esc(businessName)}</strong>. We review every application personally and will be in touch within one business day.</p>
 <p>Any questions in the meantime, just reply to this email or call the Baringa showroom.</p>
 <p>The OnWood Tiles team</p></div>`,
       });

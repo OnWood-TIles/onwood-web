@@ -52,13 +52,13 @@ export async function POST(request: Request) {
   // 2) Emails: OnBase sends both (customer acknowledgement + team alert) from the
   //    editable templates in Admin > Email templates > Website requests.
 
-  // 3) OnConnect contact (fails open), tagged for follow-up.
-  try {
+  // 3) OnConnect contact (fails open), ONLY for people who ticked the box to hear from us (Reagan 2027-01-02).
+  if (b.marketingConsent === true) try {
     const parts = name.split(/\s+/).filter(Boolean);
     await fetch(`${ONBASE_API_URL}/api/v1/onconnect/contacts`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${ONBASE_API_KEY}` },
-      body: JSON.stringify({ email, firstName: parts[0], lastName: parts.slice(1).join(" ") || undefined, phone, tags: ["Quote Request", "Website Lead", ...(b.marketingConsent === true ? ["Marketing"] : [])], marketingConsent: b.marketingConsent === true, consentText: typeof b.consentText === "string" ? b.consentText : undefined, consentSource: "Quote request (onwoodtiles.com.au/quote)" }),
+      body: JSON.stringify({ email, firstName: parts[0], lastName: parts.slice(1).join(" ") || undefined, phone, tags: ["Quote Request", "Website Lead", "Marketing"], marketingConsent: true, consentText: typeof b.consentText === "string" ? b.consentText : undefined, consentSource: "Quote request (onwoodtiles.com.au/quote)" }),
     });
   } catch { /* optional */ }
 

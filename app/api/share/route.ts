@@ -9,8 +9,9 @@ import {
   type SharePiece,
 } from "../../../lib/moodboard";
 import { showroomAddress } from "../../../lib/content";
+import { sendToHq, hqAddLinkHtml, mailingListHtml, requestIp } from "../../../lib/hqEnquiry";
 
-// PDF compose + SMTP send + OnBase/OnConnect calls all need the Node runtime, and
+// PDF compose + SMTP send + the OnWood HQ call all need the Node runtime, and
 // image fetching can take a few seconds, so give it headroom.
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -18,11 +19,12 @@ export const dynamic = "force-dynamic";
 
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
-// OnBase / OnConnect (same tenant + key as the coming-soon signup form).
-const ONBASE_API_URL = process.env.ONBASE_API_URL || "https://hq.onwoodtiles.com.au";
-const ONBASE_API_KEY = process.env.ONBASE_API_KEY;
+// The board goes to OnWood HQ's Website enquiries (the bell + the Add window). No
+// customer card or OnConnect contact is made from here (Reagan 2027-01-02): staff
+// choose in the Add window.
 const VISION_TAG = process.env.ONBASE_VISION_TAG || "Vision Board";
-const ONBASE_NOTE = "Customer created a Vision Board on the website.";
+// What each kind of piece is, in the enquiry's notes (AI room shots are counted, not listed).
+const KIND_LABEL: Record<string, string> = { tile: "Tile", bench: "Benchtop", paint: "Paint", timber: "Timber", metal: "Metal finish", styling: "Styling" };
 
 // Zoho SMTP (same mailbox as the welcome email).
 const ZOHO_SMTP_USER = process.env.ZOHO_SMTP_USER || "sales@onwoodtiles.com.au";
@@ -69,7 +71,7 @@ export async function POST(request: Request) {
   // the site's other forms. The PDF still sends whether or not they tick it.
   const consent = body.consent === true;
   const consentText = str(body.consentText, 300) || undefined;
-  const consentIp = (request.headers.get("x-forwarded-for")?.split(",")[0] || request.headers.get("x-real-ip") || "").trim() || undefined;
+  const consentIp = requestIp(request);
 
   const boardIn = (body.board ?? {}) as Record<string, unknown>;
   const piecesIn = Array.isArray(body.pieces) ? body.pieces : [];
@@ -121,7 +123,6 @@ export async function POST(request: Request) {
   }
 
   const firstName = name.split(/\s+/)[0] || undefined;
-  const lastName = name.split(/\s+/).slice(1).join(" ") || undefined;
   const attachments = pdfBuf
     ? [
         {
@@ -132,14 +133,25 @@ export async function POST(request: Request) {
       ]
     : undefined;
 
-  // --- fan out: emails + OnBase card + OnConnect contact -----------------
-  // Each returns a result (never throws) so the response can report exactly what
-  // happened with the email + CRM side of the flow.
+  // --- OnWood HQ first (so the showroom's email can link to it), then the emails --
+  // Each email returns a result (never throws) so the logs show exactly what happened.
+  const named = pieces.filter((p) => p.kind !== "render" && p.name);
+  const renders = pieces.length - pieces.filter((p) => p.kind !== "render").length;
+  const storedId = await sendToHq({
+    form: "VISION_BOARD", name, email, phone, suburb: suburb || null, postcode: postcode || null, page: "onwoodtiles.com.au/vision-board",
+    message: [
+      `Made a vision board${pdfBuf ? " (the PDF is in the showroom's email)" : ""}:`,
+      ...named.map((p) => `- ${KIND_LABEL[p.kind] ?? "Finish"}: ${p.name}${p.sub ? ` (${p.sub})` : ""}`),
+      ...(renders ? [`Plus ${renders} room image${renders === 1 ? "" : "s"}.`] : []),
+      ...(payload.board.backdropName ? [`Backdrop: ${payload.board.backdropName}`] : []),
+    ].join("\n"),
+    tags: [VISION_TAG, "Website Lead"],
+    marketingConsent: consent, consentText, consentIp,
+  }, "share");
+
   const tasks = await Promise.all([
     canEmailVisitor(email) ? sendCustomerEmail(email, firstName, attachments) : Promise.resolve({ name: "customerEmail", ok: false, detail: "daily limit for this address" }),
-    sendSalesEmail(payload, attachments),
-    upsertOnBaseCustomer(payload),
-    addOnConnectContact(email, firstName, lastName, consent, consentText, consentIp),
+    sendSalesEmail(payload, attachments, storedId, consent),
   ]);
   for (const t of tasks)
     if (!t.ok) console.error(`[share] ${t.name} failed: ${t.detail || ""}`);
@@ -181,7 +193,7 @@ async function sendCustomerEmail(email: string, firstName: string | undefined, a
   }
 }
 
-async function sendSalesEmail(payload: SharePayload, attachments: Attach): Promise<Task> {
+async function sendSalesEmail(payload: SharePayload, attachments: Attach, storedId: string | null, consent: boolean): Promise<Task> {
   if (!ZOHO_SMTP_PASS) return { name: "salesEmail", ok: false, detail: "ZOHO_SMTP_PASS not set" };
   try {
     const info = await transporter().sendMail({
@@ -189,77 +201,12 @@ async function sendSalesEmail(payload: SharePayload, attachments: Attach): Promi
       to: SALES_EMAIL,
       replyTo: payload.customer.email,
       subject: `New vision board - ${payload.customer.name}`,
-      html: salesEmailHtml(payload),
+      html: salesEmailHtml(payload, storedId, consent),
       attachments,
     });
     return { name: "salesEmail", ok: true, detail: String(info?.response || "").slice(0, 120) };
   } catch (e) {
     return { name: "salesEmail", ok: false, detail: String(e).slice(0, 300) };
-  }
-}
-
-async function upsertOnBaseCustomer(payload: SharePayload): Promise<Task> {
-  if (!ONBASE_API_KEY) return { name: "onbaseCustomer", ok: false, detail: "ONBASE_API_KEY not set" };
-  const { name, phone, email, suburb, postcode } = payload.customer;
-  try {
-    const res = await fetch(`${ONBASE_API_URL}/api/v1/customers`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${ONBASE_API_KEY}`,
-      },
-      body: JSON.stringify({
-        name,
-        phone,
-        email,
-        suburb,
-        postcode,
-        state: "QLD",
-        note: ONBASE_NOTE,
-      }),
-    });
-    const body = await res.text().catch(() => "");
-    return { name: "onbaseCustomer", ok: res.ok, detail: `${res.status} ${body.slice(0, 180)}` };
-  } catch (e) {
-    return { name: "onbaseCustomer", ok: false, detail: String(e).slice(0, 300) };
-  }
-}
-
-async function addOnConnectContact(
-  email: string,
-  firstName: string | undefined,
-  lastName: string | undefined,
-  consent: boolean,
-  consentText: string | undefined,
-  consentIp: string | undefined,
-): Promise<Task> {
-  if (!ONBASE_API_KEY) return { name: "onconnect", ok: false, detail: "ONBASE_API_KEY not set" };
-  // Everyone is captured as a lead; only a ticked marketing box adds "Marketing" and
-  // records express consent (Spam Act), matching the rest of the site's forms.
-  const tags = [VISION_TAG, "Website Lead"];
-  if (consent) tags.push("Marketing");
-  try {
-    const res = await fetch(`${ONBASE_API_URL}/api/v1/onconnect/contacts`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${ONBASE_API_KEY}`,
-      },
-      body: JSON.stringify({
-        email,
-        firstName,
-        lastName,
-        tags,
-        marketingConsent: consent,
-        consentText: consent ? consentText : undefined,
-        consentSource: "Vision Board (onwoodtiles.com.au)",
-        consentIp: consent ? consentIp : undefined,
-      }),
-    });
-    const body = await res.text().catch(() => "");
-    return { name: "onconnect", ok: res.ok, detail: `${res.status} ${body.slice(0, 200)}` };
-  } catch (e) {
-    return { name: "onconnect", ok: false, detail: String(e).slice(0, 300) };
   }
 }
 
@@ -312,7 +259,7 @@ function customerEmailHtml(firstName: string | undefined, hasPdf: boolean): stri
   );
 }
 
-function salesEmailHtml(payload: SharePayload): string {
+function salesEmailHtml(payload: SharePayload, storedId: string | null, consent: boolean): string {
   const { name, phone, email, suburb, postcode } = payload.customer;
   const count = payload.pieces.length;
   const row = (k: string, v?: string) =>
@@ -323,7 +270,7 @@ function salesEmailHtml(payload: SharePayload): string {
     "NEW VISION BOARD",
     "A new board just landed.",
     `
-    <p style="margin:0 0 18px;font-size:15px;line-height:1.7;color:#3a4750;">A customer built a vision board on the website. Their details are in OnBase (customer card + OnConnect, tagged &ldquo;${escapeHtml(VISION_TAG)}&rdquo;). Please follow up soon.</p>
+    <p style="margin:0 0 18px;font-size:15px;line-height:1.7;color:#3a4750;">A customer built a vision board on the website. It&rsquo;s in OnWood HQ under Website enquiries, where you can add them as a customer, an enquiry and to OnConnect. Please follow up soon.</p>
     <table cellpadding="0" cellspacing="0" border="0" style="margin:0 0 6px;">
       ${row("NAME", name)}
       ${row("PHONE", phone)}
@@ -333,6 +280,8 @@ function salesEmailHtml(payload: SharePayload): string {
       ${row("FINISHES", `${count} piece${count === 1 ? "" : "s"} on the board`)}
     </table>
     <p style="margin:14px 0 0;font-size:14px;line-height:1.6;color:#3a4750;">Their vision board PDF is attached.</p>
+    ${mailingListHtml(consent)}
+    ${hqAddLinkHtml(storedId)}
   `,
   );
 }

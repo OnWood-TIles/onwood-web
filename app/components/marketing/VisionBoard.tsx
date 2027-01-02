@@ -744,8 +744,8 @@ export default function VisionBoard({
   }, [boardTiles]);
 
   // "Share" - capture the customer's details, then POST the board (finishes +
-  // arrangement) to /api/share, which emails a branded Mood Board PDF, files an
-  // OnBase customer card + note, and tags them in OnConnect ("Vision Board").
+  // arrangement) to /api/share, which emails a branded Mood Board PDF and sends the
+  // board to OnWood HQ's Website enquiries (staff add the card / OnConnect from there).
   const [shareOpen, setShareOpen] = useState(false);
   const [shareLoading, setShareLoading] = useState(false);
   const [shareDone, setShareDone] = useState(false);

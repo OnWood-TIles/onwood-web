@@ -4,8 +4,8 @@ import { useState } from "react";
 import MarketingConsent, { MARKETING_CONSENT_TEXT } from "./MarketingConsent";
 
 // Showroom interest + trade-partner early-access capture. POSTs to /api/showroom
-// (adds the person to OnConnect, tagged, + emails the shop). Same consent rules as
-// the other forms. Inline success card on send.
+// (sends it to OnWood HQ's Website enquiries + emails the shop). Same consent rules
+// as the other forms. Inline success card on send.
 
 const field: React.CSSProperties = {
   width: "100%", padding: "14px 16px", borderRadius: 12, border: "1.5px solid var(--line)",

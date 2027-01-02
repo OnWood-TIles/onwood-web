@@ -3,13 +3,15 @@ import { checkRateLimit, canEmailVisitor, RL_FORM } from "../../../lib/rateLimit
 import { line, text } from "../../../lib/formInput";
 import nodemailer from "nodemailer";
 import { showroomAddress } from "../../../lib/content";
+import { sendToHq, hqAddLinkHtml, mailingListHtml, requestIp } from "../../../lib/hqEnquiry";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-// Book-a-Visit submission: emails a professional notification to sales@, sends
-// the customer a designed confirmation email, and records the visit on the
-// OnBase calendar. Each channel fails-open; we only error if everything fails.
+// Book-a-Visit submission: records the visit on the OnWood HQ calendar, sends it to
+// Website enquiries (the bell + the Add window; nobody is added to OnConnect or
+// Customers from here), emails a notification to sales@ and sends the customer a
+// designed confirmation email. Each channel fails-open; we only error if everything fails.
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const ONBASE_API_URL = process.env.ONBASE_API_URL || "https://hq.onwoodtiles.com.au";
 const ONBASE_API_KEY = process.env.ONBASE_API_KEY;
@@ -93,15 +95,37 @@ export async function POST(request: Request) {
   const when = line(b.when, 120), notes = text(b.notes, 2000), startISO = line(b.startISO, 40), endISO = line(b.endISO, 40);
   const marketingConsent = b.marketingConsent === true;
   const consentText = text(b.consentText, 600) || undefined;
-  const consentIp = (request.headers.get("x-forwarded-for")?.split(",")[0] || request.headers.get("x-real-ip") || "").trim() || undefined;
   if (!name || !EMAIL_RE.test(email) || !when) return NextResponse.json({ ok: false, error: "Missing details" }, { status: 400 });
   const first = name.split(/\s+/)[0] || "there";
 
   let salesOk = false, custOk = false, calOk = false;
 
+  // 1) OnWood HQ calendar event
+  let calendarEventId: string | null = null;
+  if (ONBASE_API_KEY && startISO) {
+    try {
+      const res = await fetch(`${ONBASE_API_URL}/api/v1/bookings`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${ONBASE_API_KEY}` },
+        body: JSON.stringify({ name, email, phone, purpose, startISO, endISO, notes }),
+      });
+      calOk = res.ok;
+      if (res.ok) calendarEventId = ((await res.json().catch(() => ({}))) as { id?: string }).id ?? null;
+      else console.error("[book] calendar", res.status);
+    } catch (e) { console.error("[book] calendar failed:", e); }
+  }
+
+  // 2) OnWood HQ Website enquiries + the bell
+  const storedId = await sendToHq({
+    form: "BOOK_VISIT", name, email, phone: phone || null, page: "onwoodtiles.com.au/book",
+    message: [`Visit: ${purpose}`, `When: ${when}`, notes ? `\nTheir notes:\n${notes}` : ""].filter(Boolean).join("\n"),
+    tags: ["Book a Visit", "Website Lead"], calendarEventId,
+    marketingConsent, consentText, consentIp: requestIp(request),
+  }, "book");
+
   if (ZOHO_PASS) {
     const t = nodemailer.createTransport({ host: ZOHO_HOST, port: ZOHO_PORT, secure: ZOHO_PORT === 465, auth: { user: ZOHO_USER, pass: ZOHO_PASS } });
-    // 1) sales notification
+    // 3) sales notification
     try {
       await t.sendMail({
         from: MAIL_FROM, to: SALES_TO, replyTo: email,
@@ -112,11 +136,14 @@ export async function POST(request: Request) {
 ${phone ? `<p><strong>Phone:</strong> ${esc(phone)}</p>` : ""}
 <p><strong>Purpose:</strong> ${esc(purpose)}</p>
 <p><strong>When:</strong> ${esc(when)}</p>
-${notes ? `<p><strong>Notes:</strong> ${esc(notes).replace(/\n/g, "<br>")}</p>` : ""}`,
+${notes ? `<p><strong>Notes:</strong> ${esc(notes).replace(/\n/g, "<br>")}</p>` : ""}
+${calOk ? "" : `<p style="color:#b45309;font-size:13px">This visit didn't make it onto the OnWood HQ calendar, so add it by hand.</p>`}
+${mailingListHtml(marketingConsent)}
+${hqAddLinkHtml(storedId)}`,
       });
       salesOk = true;
     } catch (e) { console.error("[book] sales email failed:", e); }
-    // 2) customer confirmation (skipped if this address has already had several today)
+    // 4) customer confirmation (skipped if this address has already had several today)
     if (canEmailVisitor(email)) try {
       const contact = await getContact();
       await t.sendMail({ from: MAIL_FROM, to: email, replyTo: contact.email || SALES_TO, subject: "Your OnWood Tiles showroom visit is confirmed", html: customerHtml({ first, purpose, when, address: contact.address, phone: contact.phone, email: contact.email }) });
@@ -124,35 +151,7 @@ ${notes ? `<p><strong>Notes:</strong> ${esc(notes).replace(/\n/g, "<br>")}</p>` 
     } catch (e) { console.error("[book] customer email failed:", e); }
   }
 
-  // 3) OnBase calendar event
-  if (ONBASE_API_KEY && startISO) {
-    try {
-      const res = await fetch(`${ONBASE_API_URL}/api/v1/bookings`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${ONBASE_API_KEY}` },
-        body: JSON.stringify({ name, email, phone, purpose, startISO, endISO, notes }),
-      });
-      calOk = res.ok;
-      if (!res.ok) console.error("[book] calendar", res.status);
-    } catch (e) { console.error("[book] calendar failed:", e); }
-  }
-
-  // 4) OnConnect contact (fail-open; not required for success). They're captured
-  //    either way; only a ticked marketing box subscribes them + adds "Marketing".
-  if (ONBASE_API_KEY) {
-    try {
-      const parts = name.split(/\s+/).filter(Boolean);
-      const tags = ["Book a Visit", "Website Lead"];
-      if (marketingConsent) tags.push("Marketing");
-      await fetch(`${ONBASE_API_URL}/api/v1/onconnect/contacts`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${ONBASE_API_KEY}` },
-        body: JSON.stringify({ email, firstName: parts[0], lastName: parts.slice(1).join(" ") || undefined, phone: phone || undefined, tags, marketingConsent, consentText, consentSource: "Book-a-Visit form (onwoodtiles.com.au/book)", consentIp }),
-      });
-    } catch (e) { console.error("[book] onconnect failed:", e); }
-  }
-
-  if (!salesOk && !custOk && !calOk) {
+  if (!salesOk && !custOk && !calOk && !storedId) {
     return NextResponse.json({ ok: false, error: "Sorry - we couldn't record that just now. Please call us or email sales@onwoodtiles.com.au." }, { status: 502 });
   }
   return NextResponse.json({ ok: true });

@@ -48,17 +48,16 @@ export async function POST(request: Request) {
   // 400 / 409 = something the customer can fix (dates just taken, a missing field): pass the message on.
   if (!res.ok) return NextResponse.json({ ok: false, error: res.status < 500 && typeof d.error === "string" ? d.error : CALL_US }, { status: res.status < 500 ? res.status : 502 });
 
-  // OnConnect contact (fail-open). Captured either way; only a ticked marketing box subscribes them.
-  const marketingConsent = b.marketingConsent === true;
-  try {
+  // OnConnect contact (fail-open), ONLY for people who ticked the box to hear from us (Reagan 2027-01-02).
+  if (b.marketingConsent === true) try {
     const parts = name.split(/\s+/).filter(Boolean);
     await fetch(`${ONBASE_API_URL}/api/v1/onconnect/contacts`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${ONBASE_API_KEY}` },
       body: JSON.stringify({
         email, firstName: parts[0], lastName: parts.slice(1).join(" ") || undefined, phone: phone || undefined,
-        tags: ["Tile Cutter Hire", "Website Lead", ...(marketingConsent ? ["Marketing"] : [])],
-        marketingConsent, consentText: text(b.consentText, 600) || undefined,
+        tags: ["Tile Cutter Hire", "Website Lead", "Marketing"],
+        marketingConsent: true, consentText: text(b.consentText, 600) || undefined,
         consentSource: "Tile cutter hire form (onwoodtiles.com.au/tile-cutter-hire)", consentIp: ip || undefined,
       }),
     });

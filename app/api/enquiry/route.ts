@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { checkRateLimit, RL_FORM } from "../../../lib/rateLimit";
 import nodemailer from "nodemailer";
 import { line, text, maskEmail } from "../../../lib/formInput";
+import { sendToHq, hqAddLinkHtml, mailingListHtml, requestIp } from "../../../lib/hqEnquiry";
 
 // Contact-form handler. Unlike signups, an enquiry must NEVER be silently lost
 // (red-team B9): we DOUBLE-WRITE - send it to OnWood HQ (Website enquiries + the
@@ -13,9 +14,6 @@ import { line, text, maskEmail } from "../../../lib/formInput";
 export const runtime = "nodejs";
 
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-
-const ONBASE_API_URL = process.env.ONBASE_API_URL || "https://hq.onwoodtiles.com.au";
-const ONBASE_API_KEY = process.env.ONBASE_API_KEY;
 
 const ZOHO_USER = process.env.ZOHO_SMTP_USER || "sales@onwoodtiles.com.au";
 const ZOHO_PASS = process.env.ZOHO_SMTP_PASS;
@@ -69,32 +67,13 @@ export async function POST(request: Request) {
     );
   }
 
-  const consentIp = (request.headers.get("x-forwarded-for")?.split(",")[0] || request.headers.get("x-real-ip") || "").trim() || undefined;
-
   let emailed = false;
-  let storedId: string | null = null;
 
   // 1) OnWood HQ: the enquiry to add from (customer, enquiry, OnConnect) + the bell. Fail-open.
-  if (ONBASE_API_KEY) {
-    try {
-      const res = await fetch(`${ONBASE_API_URL}/api/v1/website/enquiries`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${ONBASE_API_KEY}`,
-        },
-        body: JSON.stringify({
-          name, email, phone: phone || null, message, productName: product || null, page: "onwoodtiles.com.au/contact",
-          marketingConsent, consentText: marketingConsent ? consentText ?? null : null, consentIp: consentIp ?? null,
-        }),
-      });
-      const j = (await res.json().catch(() => ({}))) as { id?: string };
-      if (res.ok && j.id) storedId = j.id;
-      else console.error(`[enquiry] HQ ${res.status} for ${maskEmail(email)}`);
-    } catch (err) {
-      console.error(`[enquiry] HQ failed for ${maskEmail(email)}:`, err);
-    }
-  }
+  const storedId = await sendToHq({
+    form: "CONTACT", name, email, phone: phone || null, message, productName: product || null, page: "onwoodtiles.com.au/contact",
+    marketingConsent, consentText, consentIp: requestIp(request),
+  }, "enquiry");
 
   // 2) Email the shop inbox (the reliable backstop).
   if (ZOHO_PASS) {
@@ -117,10 +96,8 @@ ${phone ? `<p><strong>Phone:</strong> ${esc(phone)}</p>` : ""}
 ${product ? `<p><strong>About:</strong> ${esc(product)}</p>` : ""}
 <p><strong>Message:</strong></p>
 <p>${esc(message).replace(/\n/g, "<br>")}</p>
-<p style="color:#8a959b;font-size:13px">Mailing list: ${marketingConsent ? "ticked the box to hear from us" : "didn't tick the box"}.</p>
-${storedId
-  ? `<p><a href="${ONBASE_API_URL}/website-enquiries?open=${storedId}">Add them to OnWood HQ</a> (customer, enquiry, OnConnect)</p>`
-  : `<p style="color:#b45309;font-size:13px">This one didn't reach OnWood HQ, so add them there by hand if you need to.</p>`}`,
+${mailingListHtml(marketingConsent)}
+${hqAddLinkHtml(storedId)}`,
       });
       emailed = true;
     } catch (err) {

@@ -45,13 +45,13 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: FAIL }, { status: 502 });
   }
 
-  // OnConnect contact (fails open), tagged for follow-up.
-  try {
+  // OnConnect contact (fails open), ONLY for people who ticked the box to hear from us (Reagan 2027-01-02).
+  if (b.marketingConsent === true) try {
     const parts = name.split(/\s+/).filter(Boolean);
     await fetch(`${ONBASE_API_URL}/api/v1/onconnect/contacts`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${ONBASE_API_KEY}` },
-      body: JSON.stringify({ email, firstName: parts[0], lastName: parts.slice(1).join(" ") || undefined, phone, tags: ["Vanity Build", "Website Lead", ...(b.marketingConsent === true ? ["Marketing"] : [])], marketingConsent: b.marketingConsent === true, consentText: typeof b.consentText === "string" ? b.consentText : undefined, consentSource: "Email me my vanity (onwoodtiles.com.au 3D builder)" }),
+      body: JSON.stringify({ email, firstName: parts[0], lastName: parts.slice(1).join(" ") || undefined, phone, tags: ["Vanity Build", "Website Lead", "Marketing"], marketingConsent: true, consentText: typeof b.consentText === "string" ? b.consentText : undefined, consentSource: "Email me my vanity (onwoodtiles.com.au 3D builder)" }),
     });
   } catch { /* optional */ }
 
