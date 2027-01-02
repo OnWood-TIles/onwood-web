@@ -32,6 +32,9 @@ const DIRECTIVES = {
   "clips-spacers": <ProductStrip label="Shop tile spacers" slugs={["tile-spacers-1-5mm", "tile-spacers-2mm", "tile-spacers-3mm", "tile-spacers-5mm", "tile-wedges"]} />,
   "clips-levelling": <ProductStrip label="Shop the levelling system" slugs={["tile-levelling-clips", "tile-levelling-wedges", "tile-levelling-pliers"]} />,
   "diy-kit-finishing": <ProductStrip label="Shop silicone tools and trims" slugs={["caulking-gun", "silicone-finishing-tools", "10mm-l-angle-tile-trim", "10mm-half-round-tile-trim"]} />,
+  // The tiling over existing tiles guide: trims for the new layer (12, 13 mm) and for both layers (22, 25 mm).
+  "over-tiles-tools": <ProductStrip label="Shop the tools for the job" slugs={["notched-tiling-trowel-panther", "electric-adhesive-mixer", "tile-levelling-clips", "tile-levelling-wedges", "knee-pads"]} />,
+  "over-tiles-trims": <ProductStrip label="Shop trims for the new edges" slugs={["12mm-l-angle-tile-trim", "13mm-l-angle-tile-trim", "22mm-l-angle-tile-trim", "25mm-l-angle-tile-trim"]} />,
 };
 
 type Params = { slug: string };

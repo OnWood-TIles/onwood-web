@@ -132,6 +132,10 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
         q: "Do tiles need sealing?",
         a: "Most porcelain does not need sealing. Natural stone and grout will thank you for it, and we will tell you what your specific selection needs.",
       },
+      {
+        q: "Can I tile over my existing tiles?",
+        a: "Often, yes, if the old tiles are firmly stuck down, flat and dry, and your doors, drains and appliances can take about 12 to 15 mm of extra height. Showers and stairs are the exceptions: strip those back. Our [tiling over existing tiles guide](/blog/tiling-over-existing-tiles) shows how to check yours and prepare the surface.",
+      },
     ],
   },
   {

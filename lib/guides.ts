@@ -39,8 +39,8 @@ export const GUIDE_SECTIONS: HubSection[] = [
   {
     id: "diy",
     title: "Doing it yourself",
-    intro: "The tools you actually need, what to hire instead of buy, and when to call a tiler.",
-    posts: ["diy-tiling-tools-kit", "tile-spacers-and-levelling-clips"],
+    intro: "The tools you actually need, tiling over old tiles, what to hire instead of buy, and when to call a tiler.",
+    posts: ["diy-tiling-tools-kit", "tiling-over-existing-tiles", "tile-spacers-and-levelling-clips"],
     tools: [
       { title: "Tile cutter hire", href: "/tile-cutter-hire", blurb: "Hire our professional tile cutter by the day, weekend or week.", kind: "Tool" },
       { title: "Recommended trades", href: "/recommended-trades", blurb: "Rather have it done for you? Local tilers and trades we know.", kind: "Help" },
